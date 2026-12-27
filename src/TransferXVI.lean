@@ -87,8 +87,4 @@ theorem Lead.misses (l : Lead G P V J p b a c x 0) (pos : 0<c)
   rw [show B'+2=B+1 by omega,show D'+2=a by omega] at d
   have := minimal _ d;omega
 
-#print axioms Finish.Lead.install
-#print axioms Finish.Lead.splice
-#print axioms Finish.move_cap
-#print axioms Finish.Lead.misses
 end WildCycles.Finish

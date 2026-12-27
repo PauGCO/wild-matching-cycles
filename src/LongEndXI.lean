@@ -1,8 +1,8 @@
-import HeavyXI
+import TightXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -75,6 +75,4 @@ theorem elite_end (R : Regions G A V c.Out D) (large : 3≤D)
     (.inr rfl) (.inl hx) (fun e => R.ax _ ha (e.symm ▸ hx)) (rich _ hb) spare
   exact long_end R large ha hb (Ne.symm ba) yb (.inr path)
 
-#print axioms Track.long_end
-#print axioms Track.elite_end
 end WildCycles.Track

@@ -1,9 +1,10 @@
-import PluckXVII
 import BookingXVII
+import PluckXVII
+import SettleXVII
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -94,5 +95,4 @@ theorem Booking.slide (bk : Booking G A V Q N D a b x y z o s)
   · subst r;exact .inl ⟨rfl,fun _ e g0 => (work _ e g0).1⟩
   exact .inr ⟨Y,oneIndex sub intake.2,fun _ e g0 => (work _ e g0).2 (by omega)⟩
 
-#print axioms Finish.Booking.slide
 end WildCycles.Finish

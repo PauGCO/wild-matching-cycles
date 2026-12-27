@@ -1,8 +1,9 @@
+import FlanksXI
 import NearGapXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -120,8 +121,6 @@ theorem abundant {U : Nat}
   exact join_return R px qx pq pos limq (by omega) row poor left right zu
     (finish_body R avail px left right ab good (upper (by omega)) (.inl large) (by omega) limq small)
 
-#print axioms Track.abundant
-
 theorem near_ring {U : Nat}
     (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
     (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
@@ -162,7 +161,6 @@ theorem near_ring {U : Nat}
       (fun b => ok ⟨hy,i,hi,b⟩)
   have mv : m=2*D+w := by unfold w;omega
 
-
   have thin : Covered (k-1) Q := by
     apply restrict_cov (xc.2.erase hx)
     rintro y ⟨oy,i,hi,b⟩
@@ -180,6 +178,4 @@ theorem near_ring {U : Nat}
     exact inj _ _ hi hj (H_injective (G:=G) (c:=c) (mem _ hi).1 (mem _ hj).1 e)
   exact fun _ h => reliable_count h (by omega) (top _ hx) (top _ h.1) (by omega)
 
-#check near_ring
-#print axioms Track.near_ring
 end WildCycles.Track

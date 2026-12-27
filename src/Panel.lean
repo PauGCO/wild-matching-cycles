@@ -1,4 +1,4 @@
-import Assembly
+import Arcs
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles.Ring
@@ -19,21 +19,21 @@ structure Panel (m : Nat) where
 
 variable {m n i x y z u v k : Nat} {G : Game n}
 
-def Triple (m i j : Nat) : Prop :=
-  ∀P : Panel m, (∀a,a<m → P.b a (step m a)) → P.b m 0 → P.b m i → P.b m j → False
-
 theorem transfer {f : Nat → Nat} {E : Adj} (hf : Row (fun j => j<n) n f)
     (h : Has n k (fun i j => E (f i) (f j))) : Has n k E := by
   obtain ⟨c⟩ := h
   exact ⟨⟨fun i => f (c.v i),c.long,fun i hi => hf.mem _ (c.bound _ hi),fun i j hi hj e =>
     c.simple _ _ hi hj (hf.inj _ _ (c.bound _ hi) (c.bound _ hj) e),c.link⟩⟩
 
-theorem transport (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
+theorem relay (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
     (sz : n=m+3) (hx : c.Out x) (hy : c.Out y) (hz : c.Out z) (xy : x≠y)
     (xz : x≠z) (yz : y≠z) (ym : mate y<n)
-    (nr : ¬Has n 9 G.red) (nb : ¬Has n (m+1) G.blue) (test : Triple m u v)
-    (right : u<m) (last : v<m)
-    (a : G.blue x (c.v 0)) (b : G.blue x (c.v u)) (d : G.blue x (c.v v)) : False := by
+    (nr : ¬Has n 9 G.red) (nb : ¬Has n (m+1) G.blue) :
+    ∃P : Panel m,(∀a,a<m → P.b a (step m a)) ∧
+      (∀i,i<m → G.blue x (c.v i) → P.b m i) ∧
+      (∀i,i<m → G.red x (c.v i) → P.r m i) ∧
+      (∀i,i<m → G.red y (c.v i) → P.r (m+1) i) ∧
+      (∀i,i<m → G.red z (c.v i) → P.r (m+2) i) := by
   subst n
   let f := fun j => if j<m then c.v j else if j=m then x else if j=m+1 then y else z
   have sm : ∀i,i<m → f i=c.v i := by intro i hi;exact if_pos hi
@@ -87,15 +87,22 @@ theorem transport (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
     fun {_ _} e => G.rsymm _ _ e,fun {_ _} e => G.bsymm _ _ e,
     fun i j hi hj neq => G.cover _ _ (hf.mem _ hi) (hf.mem _ hj) (ne _ _ hi hj neq),
     mates,single,fun h => nr (transfer hf h),fun h => nb (transfer hf h)⟩
-  apply test P
+  refine ⟨P,?_,?_,?_,?_,?_⟩
   · intro j hj
     change G.blue (f j) (f (step m j))
     rw [sm j hj,sm _ (step_lt hj)]
     exact c.link j hj
-  · change G.blue (f m) (f 0)
-    rw [X,sm 0 (by omega)];exact a
-  · change G.blue (f m) (f u)
-    rw [X,sm _ right];exact b
-  change G.blue (f m) (f v)
-  rw [X,sm _ last];exact d
+  · intro i hi h
+    change G.blue (f m) (f i)
+    rwa [X,sm i hi]
+  · intro i hi h
+    change G.red (f m) (f i)
+    rwa [X,sm i hi]
+  · intro i hi h
+    change G.red (f (m+1)) (f i)
+    rwa [Y,sm i hi]
+  intro i hi h
+  change G.red (f (m+2)) (f i)
+  rwa [Z,sm i hi]
+
 end WildCycles.Ring

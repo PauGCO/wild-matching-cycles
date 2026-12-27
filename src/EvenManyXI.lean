@@ -1,13 +1,14 @@
 import EvenArmsXI
+import InnerXI
+import NearXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
 
 theorem even_return
     (no : ¬ Has n (m+1) G.blue) (ring : ∀v,V v → InTour c v)
@@ -120,7 +121,4 @@ theorem even_many
     (fun e => ab (mate_inj e)) (even_return no (fun _ z => z.1) R ac vc fullP px top
       cost good stock iso scale qq lim size mv slope (by omega) (by omega) (by omega) large left right ab)
 
-#check even_many
-#print axioms Track.even_return
-#print axioms Track.even_many
 end WildCycles.Track

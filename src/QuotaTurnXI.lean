@@ -1,8 +1,9 @@
 import EqualityCountXI
+import ThreeBonusXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -70,7 +71,4 @@ theorem reserve_quota (C : Board (Paint G W) A P V F L p B h a b)
       fun _ _ H' ends' _ hi _ t => distinct_hit C H' ends' mw wp vw ha hb bad hi t⟩
   exact quota_turn C H ends ha hb ok un ht pj (.inl rfl) le hy extra
 
-#print axioms Track.quota_turn
-#print axioms Track.plain_quota
-#print axioms Track.reserve_quota
 end WildCycles.Track

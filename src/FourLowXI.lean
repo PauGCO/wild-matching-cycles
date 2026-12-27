@@ -1,8 +1,10 @@
+import LowXI
+import ReserveXI
 import TieSmallXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -111,6 +113,4 @@ theorem low_four (H : PairedRing (G:=G) c) (hx : c.Out x)
   exact folded_cycle B ac pos en (fun _ h => h.1) (fun _ h t => h.ne t rfl)
     rf cap sizeU.1 (by omega) room bk last
 
-
-#print axioms Track.low_four
 end WildCycles.Track

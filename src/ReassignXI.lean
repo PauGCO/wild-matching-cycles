@@ -1,14 +1,12 @@
-import FlexibleXI
+import PivotXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
-
 
 theorem reassign (H : Frame G A P V F L j f e g)
     (ab : a<b) (bp : b+1<L) (zi : z<j)
@@ -109,6 +107,4 @@ theorem reassign (H : Frame G A P V F L j f e g)
   unfold r reverseV;rw [if_neg (by omega),if_neg (by omega)]
   exact H.bare _ hi clear
 
-
-#print axioms Track.reassign
 end WildCycles.Track

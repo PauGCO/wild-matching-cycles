@@ -1,8 +1,11 @@
 import ChainLinkXI
+import NearXI
+import SoloGapXI
+import SoloXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -44,7 +47,6 @@ theorem first_two
     exact G.otherwise hy.1 (c.bound _ (step_lt hi.1)) (hy.2 _ (step_lt hi.1))
       (fun b => ok ⟨hy,i,hi,b⟩)
   have mv : m=2*D+w := by unfold w;omega
-
 
   have thin : Covered (k-1) Q := by
     apply restrict_cov (xc.2.erase hx)
@@ -112,6 +114,4 @@ theorem first_two
   intro y hy v hv red av
   exact nr (use y hy ⟨v,hv,red,av⟩ (fun u h _ => every _ hy _ h) (fun z hz _ => every _ hz))
 
-#check first_two
-#print axioms Track.first_two
 end WildCycles.Track

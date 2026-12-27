@@ -2,7 +2,7 @@ import TrimEndXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -68,5 +68,4 @@ theorem trim_finish (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=m+k)
   exact trim_seed regions ds xs vs len bound ck hy hx yx (fun _ h _ t => spare _ h t)
     ha hp ne yb hv wp (fun e => avoid (.inr e)) vy vx (rich _ hw)
     (R.red _ _ (sub _ ha) hw (fun e => wp.2 (e ▸ ha)))
-#print axioms Track.trim_finish
 end WildCycles.Track

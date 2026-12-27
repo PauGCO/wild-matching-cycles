@@ -1,4 +1,5 @@
-import ExposeXVI
+import Access
+import TransferXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -109,7 +110,4 @@ theorem quota_lead (lead : Lead G P V J p b a c x j) (nd : p.Nodup)
   rintro z ⟨_,_,t,g⟩
   exact ⟨_,_,t.move pe.symm,g⟩
 
-#print axioms Finish.add_quota
-#print axioms Finish.quota
-#print axioms Finish.quota_lead
 end WildCycles.Finish

@@ -1,8 +1,9 @@
+import ArrestXI
 import EqualArmsXI
 set_option autoImplicit false
 set_option maxHeartbeats 700000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -60,5 +61,4 @@ theorem balance_finish (rf : Row Y (j+1) f) (rg : Row U j g) (edges : Links G j 
   exact bad _ ha a0 (fresh_finish rf rg ha free (by omega) arms
     (fun _ h q => (all _ h q).2.1) rx.1 ry.1 rx.2 ry.2 xy hz fz xz yz)
 
-#print axioms Track.balance_finish
 end WildCycles.Track

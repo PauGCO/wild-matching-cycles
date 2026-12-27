@@ -2,7 +2,7 @@ import JointAnchors
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 variable {D : Nat} {c : Tour n m J.blue}
@@ -77,8 +77,4 @@ theorem choice_or_pin (hx : c.Out x) (no : ¬ Has n (m+1) J.blue)
     exact False.elim (e h)
   omega
 
-#check choice_or_pin
-#print axioms Degree.reliable_count
-#print axioms Degree.common_H
-#print axioms Degree.choice_or_pin
 end WildCycles.Degree

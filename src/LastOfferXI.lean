@@ -1,8 +1,10 @@
-import EvenHighXI
+import MixedXI
+import PathXI
+import TurnXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -42,5 +44,4 @@ theorem last_offer (C : Board G A P V F L p B h a b)
   have fit := rotate_first W (by rwa [ra]) hi.1 hi.2.1 t.2.2
   rw [rb] at fit
   exact ⟨r i,z,W.S.row.mem _ (by have := hi.1;omega),t.1,red,t.2.1,fit⟩
-#print axioms Track.last_offer
 end WildCycles.Track

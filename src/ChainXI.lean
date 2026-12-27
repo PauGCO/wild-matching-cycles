@@ -1,8 +1,9 @@
-import Incoming
+import Links
+import Turn
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h : Nat} {G : Game n}
 variable {P Q X A V : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -130,5 +131,4 @@ theorem chain (S : Pack G A V D p f e g) (ba : ∀a,A a → a<n) (bv : ∀a,V a 
   obtain ⟨l,u,row,t⟩ := used.arc size pool
   exact ⟨l,u,row.mapPred (by rintro _ (⟨i,hi,rfl⟩|h);exact .inl (S.row.mem _ hi);exact .inr h),t⟩
 
-#print axioms Degree.chain
 end WildCycles.Degree

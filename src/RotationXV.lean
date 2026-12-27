@@ -53,24 +53,4 @@ theorem expose_same (sym : ∀u v,E u v → E v u) (h : Run E β p b)
     simpa using (List.reverse_perm (l++[y])).append_right (z::r)
   exact ⟨_,move,perm,perm.symm.nodup simple⟩
 
-/-- When the free side and the requested vertex are on different paths,
-one path loses a suffix and the other acquires it. This includes a suffix
-consisting of a connector and its assigned anchor. -/
-theorem expose_other (h : Run E a p β) (g : Run E t q b)
-    (simple : (p++q).Nodup) (mem : y∈q) (ne : y≠b)
-    (reach : ∀l z r,q=l++y::z::r → E β z) :
-    ∃u v,Run E a u b ∧ Run E t v y ∧ (u++v).Perm (p++q) ∧ (u++v).Nodup := by
-  obtain ⟨l,z,r,eq,left,right,_⟩ := g.cut mem ne
-  have move := h.concat (reach _ _ _ eq) right
-  have perm : ((p++(z::r))++(l++[y])).Perm (p++q) := by
-    rw [eq,List.append_assoc]
-    have aux : ((z::r)++(l++[y])).Perm ((l++[y])++(z::r)) := List.perm_append_comm
-    simpa using aux.append_left p
-  exact ⟨_,_,move,left,perm,perm.symm.nodup simple⟩
-
-#print axioms Finish.Run.concat
-#print axioms Finish.Run.turn
-#print axioms Finish.Run.cut
-#print axioms Finish.expose_same
-#print axioms Finish.expose_other
 end WildCycles.Finish

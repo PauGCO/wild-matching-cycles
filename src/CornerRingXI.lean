@@ -1,13 +1,14 @@
+import EvenManyXI
 import OneTapXI
+import SingleRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
 
 theorem corner_ring
     (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
@@ -106,6 +107,4 @@ theorem corner_ring
   exact one_tap R ac vc full cost (by omega) hy (fun u h _ => rich _ h (fun t => some ⟨u,t⟩))
     miss large rate stock sup ⟨v,hv.1,hv.2,hit⟩
 
-#check corner_ring
-#print axioms Track.corner_ring
 end WildCycles.Track

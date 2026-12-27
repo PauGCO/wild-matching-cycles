@@ -1,13 +1,13 @@
 import FirstGapXI
+import FlanksXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
 
 theorem first_ends {E : Nat}
     (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V)
@@ -74,7 +74,6 @@ theorem first_three
       (fun b => ok ⟨hy,i,hi,b⟩)
   have mv : m=2*D+w := by unfold w;omega
 
-
   have thin : Covered (k-1) Q := by
     apply restrict_cov (xc.2.erase hx)
     rintro y ⟨oy,i,hi,b⟩
@@ -113,5 +112,4 @@ theorem first_three
   apply picks_mono (drop_set (p:=w) vc.1 (miss _ hx) (by omega)) (Nat.le_refl _)
   exact fun _ t => ⟨t.1,Classical.byContradiction (fun u => t.2 ⟨.inr t.1,u⟩)⟩
 
-#print axioms Track.first_three
 end WildCycles.Track

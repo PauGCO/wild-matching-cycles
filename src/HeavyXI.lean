@@ -1,8 +1,9 @@
-import TicketXI
+import Access
+import Alternating
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -74,7 +75,6 @@ theorem strong_insert {d : Nat} (rf : Row X (j+1) f) (rg : Row U j g) (edges : L
   obtain ⟨v,h,nh⟩ := has_extra excess tight (by omega)
   exact nh h
 
-
 theorem seeded {r : Nat} (P : Nat → Prop)
     (size : Picks (2*D+1) V) (stock : Picks r P)
     (hx : X x) (hy : X y) (xy : x≠y) (notx : ¬X a)
@@ -127,5 +127,4 @@ theorem seeded {r : Nat} (P : Nat → Prop)
       (by omega) (by omega) (by omega)
     rwa [fx,fa] at sol
 
-#print axioms Track.seeded
 end WildCycles.Track

@@ -1,4 +1,3 @@
-import Saturation
 import WMSmall
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -45,16 +44,6 @@ theorem inherited (known : Earlier (s+t)) (big : 3≤t) (no : ¬ Has n t G.blue)
   rcases force.mono small (restrict G placement) with r|b
   · exact r
   exact False.elim (no (lift placement b))
-
-theorem red_cost (hs : 10≤s) (ht : s≤t) (ha : 3≤a) (lt : a<s) :
-    cost a t≤target s t := by
-  unfold cost answer target thirds
-  split <;> (try split) <;> (try split) <;> (try split) <;> omega
-
-theorem blue_cost (hs : 10≤s) (ht : s≤t) (ha : 3≤a) (lt : a<t) :
-    cost a s≤target s t := by
-  unfold cost answer target thirds
-  split <;> (try split) <;> (try split) <;> (try split) <;> omega
 
 theorem blue_near (hs : 10≤s) (ht : s≤t) : cost (t-1) s≤evenPart (target s t) := by
   by_cases diag : s=t

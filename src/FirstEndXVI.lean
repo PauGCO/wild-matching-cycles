@@ -1,4 +1,5 @@
-import HarvestXVI
+import ColdXVI
+import ReversedRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -7,7 +8,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
 
-open Critical Degree Folds Track
+open Degree Track
 
 structure Inventory (G : Game n) (C : Tour n m G.blue) (A V : Nat → Prop)
     (s q p : List Nat) (k D w : Nat) : Prop where
@@ -100,6 +101,4 @@ theorem Inventory.red (inv : Inventory G C A V s q p k D w) (gate : Gate G A C.O
       rw [show D+w+p.length+3*(r+1)=(s++(t++p)).length+3*(r+1) by simp;omega]
       exact ans
 
-#print axioms Finish.Inventory.pool
-#print axioms Finish.Inventory.red
 end WildCycles.Finish

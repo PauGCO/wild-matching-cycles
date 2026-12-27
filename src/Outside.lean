@@ -1,4 +1,4 @@
-import Zigzag
+import Assembly
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 namespace WildCycles.Split
@@ -30,35 +30,5 @@ theorem ends_row (hp : Picks k P) (hk : 2 ≤ k) (hx : P x) (hy : P y) (xy : x�
     | exact False.elim (nx _ (by omega) e.symm)
     | exact False.elim (ny _ (by omega) e.symm)
     | (have := inj _ _ (by omega) (by omega) e;omega)
-
-/-- Replace the open forward interval from i to j by j-i new vertices. -/
-theorem detour (c : Tour n m G.blue) (hx : c.Out x) (hy : c.Out y) (xy : x≠y)
-    (lo : i+2 ≤ j) (hi : j<m) (meet : G.blue (c.v i) x) (exitEdge : G.blue y (c.v j))
-    (room : m+(j-i) ≤ n) (clique : ∀ a b, c.Out a → c.Out b → a≠b → G.blue a b) :
-    Has n (m+1) G.blue := by
-  obtain ⟨f,hf,ex,ey⟩ := ends_row (c.outsiders (by omega) room) (by omega) hx hy xy
-  have B : Arc G.swap c.Out (j-i) x y := by
-    refine ⟨by omega,f,hf,fun u hu => (hf.mem u hu).1,ex,ey,?_⟩
-    intro u hu
-    exact clique _ _ (hf.mem _ (by omega)) (hf.mem _ hu)
-      (fun e => by have := hf.inj u (u+1) (by omega) hu e;omega)
-  let C := c.shift hi
-  let L := m+1-(j-i)
-  have A : Arc G.swap (InTour c) L (c.v j) (c.v i) := by
-    have le : L ≤ m := by unfold L;omega
-    refine ⟨by unfold L;omega,C.v,⟨fun u hu => ⟨_,rot_lt hi (by omega : u<m),rfl⟩,
-      fun u v hu hv => C.simple u v (by omega) (by omega)⟩,fun u hu => C.bound u (by omega),?_,?_,?_⟩
-    · change c.v (rotateAt m j 0) = c.v j
-      rw [show rotateAt m j 0 = j by unfold rotateAt;split <;> omega]
-    · change c.v (rotateAt m j (L-1)) = c.v i
-      rw [show rotateAt m j (L-1) = i by unfold rotateAt L;split <;> omega]
-    · intro u hu
-      have e := C.link u (by omega)
-      rw [show step m u=u+1 from if_pos (by omega)] at e
-      exact e
-  have full := A.join B (fun u a b => b.ne a rfl) meet
-  have done := full.close (by unfold L;omega) exitEdge
-  rw [show L+(j-i)=m+1 by unfold L;omega] at done
-  exact done
 
 end WildCycles.Split

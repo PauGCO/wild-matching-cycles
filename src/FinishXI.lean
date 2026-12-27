@@ -1,8 +1,9 @@
+import Order
 import RoutesXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -67,7 +68,6 @@ theorem front_unique (ha : ¬Back g j a) (hb : ¬Back g j b) (e : Atom g j a b) 
     rw [show turn g j a=mate a from if_pos d] at hb
     exact False.elim (hb (by unfold Back;rw [mate_back];exact v))
   exact (show turn g j a=a from if_neg d).symm
-
 
 theorem advance (bx : ∀u,X u → u<n) (sep : Sep X U) (rf : Row X k f) (hi : i+1<k)
     (H : PrefixPath G U g j f i b P) (sub : ∀v,Q v → U v)
@@ -170,5 +170,4 @@ theorem folded_cycle (B : Units G U A g j) (ac : Count r A) (pos : 0<r)
   rw [show 2*k+(2*r+j)=k+(2*r+(k-1)+j)+1 by omega]
   exact sol.close (by omega) (G.rsymm _ _ rv)
 
-#print axioms Folds.folded_cycle
 end WildCycles.Folds

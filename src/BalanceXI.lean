@@ -1,13 +1,14 @@
-import SixXI
+import Alternating
+import JamXI
+import TipXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem used_picks (rg : Row U j g) : Picks j (Used g j) :=
   ⟨g,fun i h => ⟨i,h,rfl⟩,rg.inj⟩

@@ -1,8 +1,9 @@
-import SettleXVII
+import FirstEndXVI
+import ThreeXVI
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -50,10 +51,6 @@ theorem Crew.intake (f0 : Crew G P V J p b a c) (ma : MatchTo G J A)
   rintro ⟨x,j,l,hz⟩
   exact fail (((l.partition ma nd sep incl lab guard).receives hz).lower (by omega))
 
-theorem Intake.supply (in0 : Intake G A P V t p d₀) (sub : ∀z,A z → Y z)
-    (sc : (r:Int)≤d₀-1) : Supply G Y P (fun z => Receives G A P p (d₀-1) z) p r :=
-  ⟨⟨d₀,by omega,in0.1.wider sub⟩,fun _ e => (e.wider sub).lower sc⟩
-
 theorem oneIndex (sub : ∀z,V z → z∉t → U z ∧ z∉o)
     (cap : Covered 1 (fun z => U z ∧ z∉o ∧ ¬Y z)) :
     Adequate G C (FreshIndex C V t) (fun j => Y (C.v j)) := by
@@ -73,6 +70,4 @@ def Arm (G : Game n) (A P : Nat → Prop) (z : Nat) (p : List Nat) (j : Int) :=
 def Plucked (G : Game n) (A P V : Nat → Prop) (t p : List Nat) (z : Nat) (d : Int) :=
   ∃q s u v, (q++s).Perm p ∧ Arm G A P z q u ∧ Intake G A P V (z::t) s v ∧ d≤u+v
 
-#print axioms Finish.Crew.intake
-#print axioms Finish.oneIndex
 end WildCycles.Finish

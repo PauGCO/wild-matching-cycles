@@ -1,8 +1,8 @@
-import NearPairsXI
+import CriticalChoices
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -44,5 +44,4 @@ theorem near_common (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (length : m=3*D-
   exact ⟨_,inside _ v,G.otherwise hx.1 (c.bound _ hi) (hx.2 _ hi)
     (fun h => vz.2 ⟨i,⟨hi,h⟩,by rw [eq]⟩),G.otherwise hy.1 (c.bound _ hi) (hy.2 _ hi)
     (fun h => no_next c stop hy (show Mask G c y i from ⟨hi,h⟩) (by rwa [eq]))⟩
-#print axioms Track.near_common
 end WildCycles.Track

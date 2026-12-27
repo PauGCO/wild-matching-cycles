@@ -1,8 +1,9 @@
-import LinkXI
+import FlanksXI
+import PoolXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -15,7 +16,6 @@ def Slim (G : Game n) (A V Q : Nat → Prop) (q w : Nat) :=
     Arm G A V (f 0) a z i ∧ Arm G A V (f (q-1)) b u l ∧
     Covered B (Loose A V a b) ∧
       (B≤w+q ∨ (B≤w+q+1 ∧ 1≤i-1+(l-1)))
-
 
 theorem slim_cost (scale : k+3=w+2*r) (eq : r=2)
     (rate : B≤w+q ∨ (B≤w+q+1 ∧ 1≤a))
@@ -62,7 +62,6 @@ theorem slim_finish
       (by omega) (fun _ _ ord inc => slim_cost scale eq rate (by omega) pos ord inc)
   exact finish_body R (picks_mono fullP.1 (by omega) (fun _ t => t)) px left right ab good lim
     (by omega) (by omega) (by omega) small
-
 
 theorem many_ends
     (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V)
@@ -120,5 +119,4 @@ theorem many_ends
     choose_ends R only miss large qx qc.1 (by omega) (fun _ => qc.2) off
   exact ⟨f,a,b,z,u,i,l,_,row,ab,zu,left,right,lock_count ac vc none a b,.inl (by omega)⟩
 
-#print axioms Track.many_ends
 end WildCycles.Track

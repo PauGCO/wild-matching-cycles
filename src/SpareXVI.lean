@@ -1,4 +1,5 @@
-import ThreeXVI
+import HarvestXVI
+import SurplusXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -7,7 +8,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
-open Critical Degree Folds Track
+open Degree Folds Track
 
 /-- Start with exactly g-u-q reserved pairs. The ordinary vertices can
 always absorb w positions if we have not booked any exceptional attachments. -/
@@ -94,7 +95,4 @@ theorem Stock.roll (res : Stock G C P B q) (no : ¬ Has n (m+1) G.blue)
     rw [show (↑(r+1-1):Int)-2*↑(r+1)= -2-r by omega]
     exact g.seal.move (pe.symm.append_left _)
 
-#print axioms Finish.growFull
-#print axioms Finish.Prepared.extract
-#print axioms Finish.Stock.roll
 end WildCycles.Finish

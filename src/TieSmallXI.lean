@@ -1,8 +1,9 @@
-import FirstTwoXI
+import Alternating
+import Selection
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -33,7 +34,6 @@ theorem choose_ready (k d : Nat) (P : Nat → Nat → Prop)
       · rw [show i = k by omega]
         exact ne j (by omega)
       · omega
-
 
 theorem unique_end (f : Nat → Nat) (G : Game n)
     (out : ∀i,i<4 → f i<n) (inj : ∀i j,i<4 → j<4 → f i=f j → i=j)
@@ -101,5 +101,4 @@ theorem unique_end (f : Nat → Nat) (G : Game n)
   · exact fun i j hi hj => ⟨sep _ hi _ (hy _ hj).1,fun _ => sep _ hi _ (intern _ (hy _ hj).1)⟩
   exact fun i hi => ⟨(hy _ hi).2.1,(hy _ hi).2.2.1,(hy _ hi).2.2.2.1⟩
 
-#print axioms Track.unique_end
 end WildCycles.Track

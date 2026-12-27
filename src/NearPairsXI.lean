@@ -1,8 +1,12 @@
-import LoneTopXI
+import ClosePair
+import FixedXI
+import Incoming
+import LastSlotXI
+import ReversedRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -42,7 +46,6 @@ theorem near_pairs (no : ¬ Has n (m+1) G.blue) (width : n=m+D) (length : m=3*D-
     exact matched _ hb nb
   exact ⟨_,_,_,hi.2.1,hi.2.2,member x hx,member y hy,xy,xv,yv⟩
 
-
 theorem near_anchor (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (length : m=3*D-1)
     (many : Picks D (Mask G c x)) (localb : LocalCap G c x D) (large : 4≤D) :
     ∃a, After G c x a ∧ Covered D (Avoid G (Rest c (After G c x)) a) := by
@@ -69,6 +72,4 @@ theorem near_anchor (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (length : m=3*D-
   have total := picks_join (W:=V) red over (fun _ r t => t.2 r.2) (fun _ r => r.1) (fun _ r => r.1)
   have := count_le total bound;omega
 
-#print axioms Track.near_pairs
-#print axioms Track.near_anchor
 end WildCycles.Track

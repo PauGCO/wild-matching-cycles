@@ -1,9 +1,11 @@
-import ReserveXI
-import CoverageX
+import Alternating
+import CliqueSum
+import High
+import RoutesXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -51,42 +53,4 @@ theorem power (high : ∀u,A u → Picks ((m-1)/2) (Pure G c u))
       miss _ hi,by rw [if_pos rfl];omega⟩
   exact ⟨_,_,basic,miss _ hi,by rw [if_neg e];omega⟩
 
-theorem low_cycle (H : PairedRing (G:=G) c) (hx : c.Out x)
-    (no : ¬ Has n (m+1) G.blue) (p : Picks D (Mask G c x))
-    (top : ∀u,c.Out u → Covered D (Mask G c u))
-    (size : n=m+k) (hk : 5≤k) (low : 2*D≤d+1) (two : 2≤D)
-    (le : d≤k) (width : k+2*d≤m) (order : 2*k+d≤m+1) :
-    Has n (2*k+d) G.red := by
-  let r := D-1
-  let j := d-2*r
-  have pos : 0<r := by unfold r;omega
-  have eq : d=2*r+j := by unfold j r;omega
-  have room : r+j<k := by unfold j r;omega
-  have num : k+2*D+2*(r+j)≤m+3 := by unfold j r;omega
-  have sizeU : Count m (InTour c) :=
-    ⟨⟨c.v,fun i hi => ⟨i,hi,rfl⟩,c.simple⟩,c.v,fun _ h => h⟩
-  have stock := c.outsiders (k:=k) (by omega) (by omega)
-  have miss := fun u (h : c.Out u) => missed h (top _ h)
-  have balance : m<k+d+2*D → m%2=0 → m<k*D := by
-    intro tight parity
-    have kb : 6≤k := by omega
-    have db : 3≤D := by omega
-    have b := Nat.mul_le_mul_right (D-1) (show 2≤k-4 by omega)
-    rw [Nat.sub_mul,Nat.mul_sub] at b
-    have v := Nat.mul_le_mul_left k (show 1≤D by omega)
-    have a := Nat.mul_le_mul_left 4 (show 1≤D by omega)
-    rw [Nat.mul_sub] at b
-    omega
-  obtain ⟨f,rf,last,save⟩ := last_gap (L:=k+d) sizeU stock (by omega) (by omega)
-    miss (by omega) balance (save_if_internal H top)
-  obtain ⟨A,ac,inside,high⟩ := high_set hx no p two
-  obtain ⟨g,B,bk⟩ := reserve H size top rf ac inside (by omega) room num
-  have cap := fun i (h : i<k) => miss _ (rf.mem _ h)
-  have en := power (d:=d) high inside cap save (by omega) (by omega)
-  rw [eq] at en last ⊢
-  rw [←Nat.add_assoc] at last
-  exact folded_cycle B ac pos en (fun _ h => h.1) (fun _ h t => h.ne t rfl)
-    rf cap sizeU.1 (by omega) room bk last
-
-#print axioms Folds.low_cycle
 end WildCycles.Folds

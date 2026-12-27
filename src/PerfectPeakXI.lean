@@ -1,8 +1,12 @@
+import BalancedXI
 import ExactAnchorXI
+import LongEndXI
+import NoSplitXI
+import PairedFreshXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -52,6 +56,4 @@ theorem perfect_peak (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=4*D)
   have res := long_end R (by omega) ha hb ab yb (.inr path)
   rw [show 2*D+D=3*D by omega] at res
   exact nr res
-#check perfect_peak
-#print axioms Track.perfect_peak
 end WildCycles.Track

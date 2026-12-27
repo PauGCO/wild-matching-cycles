@@ -1,8 +1,8 @@
-import StockXVI
+import PortXVI
 set_option autoImplicit false
 set_option maxHeartbeats 4200000
 namespace WildCycles.Finish
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y a b r v z : Nat} {G : Game n} {C : Tour n m G.blue}
   {p q t w l : List Nat} {A P I F : Nat → Prop} {d s u : Int}
 
@@ -108,8 +108,4 @@ theorem Last.realize {tag : Prop} (fin : Last G A P p s v tag)
   rw [show s+d+1=d+s+1 by omega]
   exact ((take ok).attach g e).move (.cons _ List.perm_append_comm)
 
-#print axioms Finish.Receives.attach
-#print axioms Finish.Adequate.pick
-#print axioms Finish.Ready.pay
-#print axioms Finish.Last.realize
 end WildCycles.Finish

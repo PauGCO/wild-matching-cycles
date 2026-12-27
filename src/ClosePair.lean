@@ -1,8 +1,8 @@
-import CriticalChoices
+import Access
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 variable {U : Tour n m J.blue}
@@ -114,8 +114,4 @@ theorem shared_red (no : ¬ Has n (m+1) J.blue) (hx : U.Out x) (hy : U.Out y)
   obtain ⟨v,hv,rv⟩ := pick a b ha hb right
   exact ⟨i,hi,u,v,hu.imp_right Or.inl,.inr (.inr hv),sep u v hu hv,ru,rv⟩
 
-#print axioms Degree.close_positions
-#print axioms Degree.jump_pair
-#print axioms Degree.both_next
-#print axioms Degree.shared_red
 end WildCycles.Degree

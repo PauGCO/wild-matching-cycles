@@ -5,7 +5,7 @@ import tempfile,subprocess,re,os,sys
 root=Path(__file__).resolve().parents[1]
 src=root/'src'
 def graph():
-    return {p.stem:set(re.findall(r'^import (\w+)$',p.read_text(),re.M))-{'Init','Lean'} for p in sorted(src.glob('*.lean'))}
+    return {p.stem:set(re.findall(r'^import ([\w.]+)$',p.read_text(),re.M))-{'Init','Lean','Lean.Elab.Command'} for p in sorted(src.glob('*.lean'))}
 def order(g):
     out=[]
     while len(out)<len(g):
@@ -21,8 +21,8 @@ def run(dest,previous=None):
         previous={}
         print(subprocess.check_output(['lean','--version'],text=True),end='',flush=True)
     def compile(k):
-        p=subprocess.run(['lean','-j1','-DElab.async=false','-DwarningAsError=true','-o',str(dest/(k+'.olean')),k+'.lean'],cwd=src,env=dict(os.environ,LEAN_PATH=str(dest)),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-        if p.returncode:
+        p=subprocess.run(['lean','-j1','-DmaxHeartbeats=20000000','-DElab.async=false','-DwarningAsError=true','-o',str(dest/(k+'.olean')),k+'.lean'],cwd=src,env=dict(os.environ,LEAN_PATH=str(dest)),text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        if p.returncode or 'PANIC' in p.stdout or 'sorryAx' in p.stdout:
             print(p.stdout,file=sys.stderr,flush=True)
             raise RuntimeError(f'{k} failed with {p.returncode}')
         return p.stdout
@@ -41,7 +41,13 @@ def report(logs):
     print('All modules compiled successfully.')
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as d:
-        from mutation import check
         results=run(Path(d))
-        check(d)
         report(results)
+        if not re.search(r"'WildCycles.Finish.finite' depends on axioms: \[propext, Classical.choice, Quot.sound\]",results['FormulaXVII']):
+            raise RuntimeError('Unexpected final axiom report')
+        from boundary import check
+        check(Path(d))
+        if os.getenv('REPLAY')=='1':
+            subprocess.run(['leanchecker','--fresh','-v','FormulaXVII'],cwd=root,
+                           env=dict(os.environ,LEAN_PATH=str(Path(d).resolve())),check=True)
+            print('Kernel replay completed successfully.')

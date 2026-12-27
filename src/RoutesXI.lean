@@ -2,7 +2,7 @@ import PrivateXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -86,7 +86,6 @@ theorem size_many (dis : ∀i l,i<q → l<q → i≠l → Sep (N i) (N l))
       (fun _ h => cost _ (by omega))) (cost q (by omega))
     rintro u ⟨i,h,t⟩
     exact dis i q (by omega) (by omega) (by omega) u t
-
 
 def PrefixPath (G : Game n) (U : Nat → Prop) (g : Nat → Nat) (j : Nat)
     (f : Nat → Nat) (q b : Nat) (P : Nat → Prop) :=
@@ -194,5 +193,4 @@ theorem best_paths (B : Units G U A g j) (ac : Count r A) (pos : 0<r)
     exact ⟨_,h,.inl e⟩
   exact ⟨_,h,.inr w⟩
 
-#print axioms Folds.best_paths
 end WildCycles.Folds

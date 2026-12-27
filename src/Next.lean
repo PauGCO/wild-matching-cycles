@@ -1,5 +1,7 @@
+import Decagon
+import TightLocalXI
+import Splice
 import NextCases
-import Main
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles
@@ -12,8 +14,10 @@ theorem one_case (R : Regions G A V X D) (big : 4≤D)
     (rx : ∀v,A v → G.red v x)
     (miss : ∀v,X v → Covered D (Missing G A V v))
     (pool : ∀a,A a → V (mate a) ∨ mate a=y ∨ mate a=z)
-    (room : ∀k,k+D≤12 → Picks k V)
-    (light : D=4 → ¬(∀a,A a → ¬G.blue y a) → Covered 3 (fun u => V u ∧ ¬G.red y u))
+    (room : D≤5 → Picks 6 V)
+    (sp : D=4 → Spare G V x y z)
+    (meetY : D=4 → ¬(∀a,A a → ¬G.blue y a) →
+      ∀v,X v → y≠v → ∃u,V u ∧ G.red u v ∧ G.red u y)
     (rz : ∀v,A v → ¬G.blue z v) : Has n 9 G.red := by
   have edges : ∀v,A v → G.red v z := fun v h => G.rsymm _ _
     (G.otherwise (R.bx _ hz) (R.ba _ h) (R.ax.flip.ne hz h) (rz _ h))
@@ -26,26 +30,27 @@ theorem one_case (R : Regions G A V X D) (big : 4≤D)
       rw [e] at w
       exact False.elim (rz _ h (G.bsymm _ _ (G.pair (R.ba _ h) (R.bx _ hz) w).2))
   by_cases small : D=4
-  · have size := room 8 (by omega)
+  · have size := room (by omega)
     by_cases h : ∀a,A a → ¬G.blue y a
     · have py : ∀v,A v → G.red v y := fun v t => G.rsymm _ _
         (G.otherwise (R.bx _ hy) (R.ba _ t) (R.ax.flip.ne hy t) (h _ t))
-      apply full3 R hx hy hz xy xz yz rx edges small size miss _ py
+      apply full3 R hx hy hz xy xz yz rx edges small size (sp small) miss _ py
       intro a t
       apply (spill a t).resolve_right
       intro e
       have w := has_mate a
       rw [e] at w
       exact h _ t (G.bsymm _ _ (G.pair (R.ba _ t) (R.bx _ hy) w).2)
-    exact hit3 R hx hy hz xy xz yz rx edges small size miss (light small h)
+    exact hit3 R hx hy hz xy xz yz rx edges small size (sp small) miss
+      (meetY small h _ hx xy.symm) (meetY small h _ hz yz)
   by_cases touch : Contact G A V y
   · exact one_indirect R big hx hy hz xy xz yz rx edges touch miss spill (by omega)
   by_cases four : D=5
-  · exact case4 R hx hy hz xy xz yz rx edges four (room 6 (by omega)) miss spill touch
+  · exact case4 R hx hy hz xy xz yz rx edges four (room (by omega)) miss spill touch
   exact long_direct R big hx hy hz xy xz yz rx edges (by omega) touch miss spill
 
 theorem large_three (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
-    (nb : ¬ Has n (m+1) G.blue) (eq : n=m+3) (len : 12≤m)
+    (nb : ¬ Has n (m+1) G.blue) (eq : n=m+3) (len : 10≤m) (nr : ¬ Has n 9 G.red)
     (hx : c.Out x) (big : 4≤D) (many : Picks D (Mask G c x))
     (bnd : ∀u,c.Out u → Covered D (Mask G c u)) : Has n 9 G.red := by
   have stop : Stuck G c := fun ⟨d,_⟩ => nb ⟨d⟩
@@ -86,29 +91,24 @@ theorem large_three (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
     obtain ⟨i,hi,e⟩ := hv
     subst v
     exact ⟨i,⟨hi,(G.cover _ _ hu.1 (c.bound i hi) (hu.2 i hi)).resolve_left h.2⟩,rfl⟩
-  have room : ∀k,k+D≤12 → Picks k V := by
-    intro k le
+  have room : D≤5 → Picks 6 V := by
+    intro le
+    by_cases edge : m=10 ∧ D=5
+    · exact False.elim (fiveImpossible c H nr nb eq edge.1 hx (by rwa [edge.2] at many))
     have cv : Covered D A := (bnd _ hx).map (fun i => c.v (step m i))
     have inside : Picks m (InTour c) := ⟨c.v,fun i hi => ⟨i,hi,rfl⟩,c.simple⟩
     exact drop_set inside cv (by omega)
-  have light : ∀u,c.Out u → D=4 → ¬(∀a,A a → ¬G.blue u a) →
-      Covered 3 (fun v => V v ∧ ¬G.red u v) := by
-    intro u hu eq3 hit
-    obtain ⟨a,ha,blue⟩ : ∃a,A a ∧ G.blue u a := by
-      apply Classical.byContradiction;intro no;exact hit (fun a h e => no ⟨a,h,e⟩)
-    obtain ⟨i,hi,rfl⟩ := in_after ha
-    have cov := ((bnd _ hu).map c.v).erase (x:=c.v i) ⟨i,⟨hi,blue⟩,rfl⟩
-    rw [eq3] at cov
-    apply restrict_cov cov
-    rintro v ⟨hv,non⟩
-    refine ⟨?_,R.av.flip.ne hv ha⟩
-    obtain ⟨j,hj,rfl⟩ := hv.1
-    exact ⟨j,⟨hj,(G.cover _ _ hu.1 (c.bound _ hj) (hu.2 _ hj)).resolve_left non⟩,rfl⟩
+  have shared : D=4 → Spare G V x y z := by
+    intro eq4
+    subst D
+    exact spare c H nr nb eq len hx hy hz (Ne.symm yx) (Ne.symm zx) yz many bnd
   by_cases pz : ∀a,A a → ¬G.blue z a
-  · exact one_case R big hx hy hz (Ne.symm yx) (Ne.symm zx) yz xa miss pool room (light _ hy) pz
+  · exact one_case R big hx hy hz (Ne.symm yx) (Ne.symm zx) yz xa miss pool room
+      shared (fun d hit _ h => meet hx nb many bnd (by omega) hy hit h) pz
   by_cases py : ∀a,A a → ¬G.blue y a
   · exact one_case R big hx hz hy (Ne.symm zx) (Ne.symm yx) yz.symm xa miss
-      (fun a h => (pool _ h).imp_right Or.symm) room (light _ hz) py
+      (fun a h => (pool _ h).imp_right Or.symm) room
+      (fun d => (shared d).swap) (fun d hit _ h => meet hx nb many bnd (by omega) hz hit h) py
   have other : ∀u,c.Out u → ¬ (∀a,A a → ¬G.blue u a) →
       ∀i,Mask G c x i → G.red u (c.v (step m (step m i))) := by
     intro u hu notall
@@ -122,11 +122,8 @@ theorem large_three (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
   have ends := Seven.three_access R (by omega) hy hz miss pool
   apply two_poor R big hx hy hz (Ne.symm yx) (Ne.symm zx) yz xa ends
   rotate_left
-  ·
-    intro d _ _ _
-    have stock := room 8 (by omega)
-    have cap : Covered 4 (fun v => V v ∧ ¬G.red x v) := d ▸ cost (miss _ hx)
-    exact first_at (red_overlap (m:=1) stock cap (light _ hy d py) (by decide)) (by decide)
+  · intro d _ _ _
+    exact meet hx nb many bnd (by omega) hy py hx yx
   obtain ⟨f,hf,inj⟩ := many
   refine ⟨fun i => c.v (step m (step m (f i))),?_,?_⟩
   · intro i hi
@@ -141,7 +138,7 @@ end Split.Next
 
 open Split
 variable {t : Nat}
-theorem nine_step (ht : 13≤t) : Extension 9 t := by
+theorem nine_step (ht : 11≤t) : Extension 9 t := by
   apply dense_reduction (by decide) (by omega)
   intro _ G c H no _
   apply Classical.byContradiction
@@ -150,9 +147,17 @@ theorem nine_step (ht : 13≤t) : Extension 9 t := by
   have stop : Stuck G c := fun ⟨d,_⟩ => nb ⟨d⟩
   obtain ⟨D,_,bnd,w⟩ := largest c (fun _ hz => mask_bound (by decide) nr c stop hz)
   by_cases sm : D≤3
-  · have le : D≤allowance 9 t := by unfold allowance doubles bases target thirds;split <;> omega
-    exact nr (sparse_at (by decide) (by omega) le G c H bnd)
+  · by_cases later : 13≤t ∨ D≤2
+    · have le : D≤allowance 9 t := by unfold allowance doubles bases target thirds;split <;> omega
+      exact nr (sparse_at (by decide) (by omega) le G c H bnd)
+    obtain ⟨x,hx,p⟩ := w.resolve_left (by omega)
+    have d : D=3 := by omega
+    subst D
+    have sz : target 9 t=t-1+3 := by unfold target thirds;split <;> omega
+    exact Track.tight_connect (d:=3) hx nb p bnd (by omega) (by decide)
+      (by decide) (by decide) (by omega) (fun hu hv uv path first last =>
+        nr (Track.close_three sz (by omega) H bnd hu hv uv path first last))
   obtain ⟨x,hx,p⟩ := w.resolve_left (by omega)
   exact nr (Next.large_three c H nb (by unfold target thirds;split <;> omega)
-    (by omega) hx (by omega) p bnd)
+    (by omega) nr hx (by omega) p bnd)
 end WildCycles

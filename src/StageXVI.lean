@@ -1,4 +1,5 @@
 import QuotaXVI
+import ResolveXVI
 set_option autoImplicit false
 set_option maxHeartbeats 4500000
 namespace WildCycles.Finish
@@ -98,7 +99,6 @@ theorem Stage.noJoin (st : Stage G P V J p t B b a c) (sep : Sep P V)
   have vz := prop ne h e
   exact stop (st.augment sep vz.1 vz.2.1 (.inr ⟨vz.2.2,d,l,eq,crew⟩))
 
-
 /-- Only use contacts which are not already attachable. -/
 def OpenR (G : Game n) (V J : Nat → Prop) (t : List Nat) (x v : Nat) :=
    Plain V J t v ∧ G.red x v
@@ -130,8 +130,4 @@ theorem DegreeV.extra (deg : DegreeV G V x w) (extra : Picks i (fun z => z∈t �
   have l := h.1.resolve_right h.2
   exact ⟨l.1,h.2,l.2⟩
 
-#print axioms Finish.Stage.augment
-#print axioms Finish.Stage.unmatched
-#print axioms Finish.Stage.block
-#print axioms Finish.DegreeV.extra
 end WildCycles.Finish

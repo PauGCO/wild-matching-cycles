@@ -2,7 +2,7 @@ import AtWidthXVII
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -99,5 +99,4 @@ theorem Half.catchAll (bk : Half G A V Q N D a b x y z s)
   rintro j ⟨e,k0,t0⟩
   exact ⟨⟨e,fun h => k0 (.tail _ h),fun h => t0 (.inl h)⟩,fun eq => t0 (.inr eq)⟩
 
-#print axioms Finish.Half.catchAll
 end WildCycles.Finish

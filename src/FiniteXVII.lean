@@ -156,5 +156,4 @@ theorem readout (h : Labels.Least s t n) : Sharp s t n := by
     exact ⟨_,_,(colour_iff e f).mpr leg,fun a => none (.inl ((cycle_iff e).mp a)),
       fun b => none (.inr ((cycle_iff f).mp b))⟩
 
-#print axioms FiniteBoard.readout
 end WildCycles.FiniteBoard

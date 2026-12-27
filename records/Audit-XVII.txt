@@ -1,2 +1,0 @@
-1002 modules scanned. Imports limited to project modules, Init and Lean in TermInput.
-Lean-XVII.txt has 798 dependency records. 22 axiom-free. Remaining reports use only standard axioms.

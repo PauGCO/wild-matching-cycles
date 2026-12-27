@@ -1,8 +1,8 @@
-import Displace
+import Access
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 variable {U : Tour n m J.blue}
@@ -85,6 +85,4 @@ theorem span_count (p : Span (J:=J) U x a b f) (no : ¬ Has n (m+1) J.blue)
   obtain ⟨_,yes,absent⟩ := cover.miss (n:=m) (by omega)
   exact absent yes
 
-#print axioms Degree.close_span
-#print axioms Degree.span_count
 end WildCycles.Degree

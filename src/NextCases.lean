@@ -1,5 +1,5 @@
-import NextPaths
 import EightCases
+import NextPaths
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles.Split.Next
@@ -17,18 +17,19 @@ theorem bridge3 (eq : D=4) (hu : V u) (hv : V v) (uv : u≠v)
   obtain ⟨c,hc,ac,bc⟩ := third R.size (by omega) a b
   exact linkY R (by omega) ha hb hc hu hv hx hy hz ab ac bc uv xy xz yz (rx _ ha) (rz _ hb) ux uy vy vz
 
-theorem hit3 (eq : D=4) (size : Picks 8 V) (miss : ∀j,X j → Covered D (Missing G A V j))
-    (light : Covered 3 (fun u => V u ∧ ¬G.red y u)) : Has n 9 G.red := by
+theorem hit3 (eq : D=4) (size : Picks 6 V) (sp : Spare G V x y z) (miss : ∀j,X j → Covered D (Missing G A V j))
+    (left : ∃u,V u ∧ G.red u x ∧ G.red u y)
+    (right : ∃v,V v ∧ G.red v z ∧ G.red v y) : Has n 9 G.red := by
   subst D
-  obtain ⟨u,hu,ux,uy⟩ := first_at (red_overlap (m:=1) size (cost (miss _ hx)) light (by decide)) (by decide)
+  obtain ⟨u,hu,ux,uy⟩ := left
   by_cases direct : ∃a,A a ∧ G.red a y
   · obtain ⟨a,ha,ay⟩ := direct
-    obtain ⟨v,hv,vy,vz⟩ := first_at (red_overlap (m:=1) size light (cost (miss _ hz)) (by decide)) (by decide)
+    obtain ⟨v,hv,vz,vy⟩ := right
     by_cases ne : u≠v
     · exact bridge3 R hx hy hz xy xz yz rx rz rfl hu hv ne ux uy vy vz
     have h : u=v := Classical.byContradiction ne
     subst v
-    obtain ⟨v,vu,hv,⟨vx,vy'⟩|⟨vx,vz'⟩|⟨vy',vz'⟩⟩ := shareNext size miss hx hy hz u
+    obtain ⟨v,vu,hv,⟨vx,vy'⟩|⟨vx,vz'⟩|⟨vy',vz'⟩⟩ := sp u
     · exact bridge3 R hx hy hz xy xz yz rx rz rfl hv hu vu vx vy' vy vz
     · obtain ⟨b,hb,ba⟩ := has_extra R.size (one_cover a) (by decide)
       obtain ⟨c,hc,ac,bc⟩ := third R.size (by decide) a b
@@ -42,21 +43,21 @@ theorem hit3 (eq : D=4) (size : Picks 8 V) (miss : ∀j,X j → Covered D (Missi
     has_extra (red_overlap (m:=2) size all (cost (miss _ hz)) (by decide)) (one_cover u) (by decide)
   exact bridge3 R hx hy hz xy xz yz rx rz rfl hu hv (Ne.symm vu) ux uy vy vz
 
-theorem full3 (eq : D=4) (size : Picks 8 V) (miss : ∀j,X j → Covered D (Missing G A V j))
+theorem full3 (eq : D=4) (size : Picks 6 V) (sp : Spare G V x y z) (miss : ∀j,X j → Covered D (Missing G A V j))
     (pool : ∀a,A a → V (mate a)) (ry : ∀v,A v → G.red v y) : Has n 9 G.red := by
   subst D
   by_cases iy : Contact G A V y
   · exact one_indirect R (by decide) hx hy hz xy xz yz rx rz iy miss
-      (fun a h => .inl (pool _ h)) (fun _ => size)
+      (fun a h => .inl (pool _ h)) (fun _ => sp)
   by_cases ix : Contact G A V x
   · exact one_indirect R (by decide) hy hx hz xy.symm yz xz ry rz ix miss
-      (fun a h => .inl (pool _ h)) (fun _ => size)
+      (fun a h => .inl (pool _ h)) (fun _ => sp.flip)
   by_cases iz : Contact G A V z
   · exact one_indirect R (by decide) hx hz hy xz xy yz.symm rx ry iz miss
-      (fun a h => .inl (pool _ h)) (fun _ => size)
+      (fun a h => .inl (pool _ h)) (fun _ => sp.swap)
   obtain ⟨J,many,few,inside,lab⟩ := mates (V:=V) (A:=A) (k:=4)
     (picks_mono R.size (Nat.le_refl _) (fun a h => ⟨h,pool _ h⟩))
-  have vv := drop_set (p:=3) size few (by decide)
+  have vv := drop_set (p:=2) size few (by decide)
   have mx := no_touch (miss _ hx) ix J inside many lab
   have my := no_touch (miss _ hy) iy J inside many lab
   have mz := no_touch (miss _ hz) iz J inside many lab

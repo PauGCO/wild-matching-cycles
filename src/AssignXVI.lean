@@ -1,4 +1,5 @@
 import ScreenXVI
+import SecondXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -8,7 +9,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
 
-open Folds Track
+open Folds
 
 def Ports (V : Nat → Prop) (s : List Nat) (z : Nat) := V z ∧ mate z∈s
 
@@ -37,7 +38,7 @@ theorem Scene.ports (o : Scene G A P V Q H p q k D N w M)
 theorem Scene.short (o : Scene G A P V Q H p q k D N w M)
     (ch : ChoiceQ G A V Q N M a b x y l₁ l₂)
     (al : FullList A ([a,b]++s) D) (size : D=d+g) (ds : 3≤d)
-    (short : p.length+1≤g+(l₁++l₂).length) (big : 5≤k) (room : k≤D) :
+    (short : p.length+1≤g+(l₁++l₂).length) (big : 4≤k) (room : k≤D) :
     Has n (2*k+d) G.red := by
   let j := p.length+d-1-(l₁++l₂).length
   have bound : (l₁++l₂).length≤2 := by have := ch.two;omega
@@ -74,10 +75,10 @@ theorem shrink {w' : Nat} (deg : DegreeV G V x w) (t : List Nat) (le : w' + t.le
 
 theorem Scene.second (o : Scene G A P V Q H p q k D N w M)
     (ch : ChoiceQ G A V Q N M a b x y l₁ l₂)
-    (size : D=d+g) (ds : 3≤d) (big : 5≤k) (room : k≤D) (gap : w+2≤D)
+    (size : D=d+g) (ds : 3≤d) (big : 4≤k) (room : k≤D) (gap : w+2≤D)
     (rate : w+2*g=k+u) (pg : 1≤g) (base : g<N+u) (pairs : M≤N)
     (low : ∀x∈p,DegreeV G V x w)
-    (rich : (M=N ∧ u=0 ∨ N+u=2) → ∃y∈p,DegreeV G V y (w+1)) :
+    (rich : (k=4 → u=0 → (l₁++l₂).length<2) → (M=N ∧ u=0 ∨ N+u=2) → ∃y∈p,DegreeV G V y (w+1)) :
     Has n (2*k+d) G.red := by
   obtain ⟨s,al⟩ := ch.leftovers o.anchors
   by_cases short : p.length+1≤g+(l₁++l₂).length
@@ -105,7 +106,7 @@ theorem Scene.second (o : Scene G A P V Q H p q k D N w M)
     exact fun _ e => ⟨⟨o.sub _ e.1,e.2⟩,e.1⟩
   have richer : (M=N ∧ u=0 ∨ N+u=2) → ∃y∈p,DegreeV G U y (w-α+1) := by
     intro cond
-    obtain ⟨v,h,dv⟩ := rich cond
+    obtain ⟨v,h,dv⟩ := rich (by unfold α at *;omega) cond
     exact ⟨v,h,shrink dv _ (by unfold α at *;omega)⟩
   let i := p.length+1-g-α
   have go := growII (i:=i) (v₀:=N+u-g) (g:=g) (α:=α) (w:=w-α)
@@ -124,7 +125,4 @@ theorem Scene.second (o : Scene G A P V Q H p q k D N w M)
   refine o.change ch al.simple am (List.nodup_append.mp st.simple).1 st.positions ?_
     sm hz vz off recv (by omega) ?_ (by omega) <;> unfold i α at * <;> omega
 
-#print axioms Finish.Scene.ports
-#print axioms Finish.Scene.short
-#print axioms Finish.Scene.second
 end WildCycles.Finish

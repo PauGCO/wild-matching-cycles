@@ -1,9 +1,8 @@
-import LedgerXI
-import PairSpacing
+import ScreenXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -71,7 +70,6 @@ theorem better (vc : Count (D+w) V) (hx : c.Out x)
   refine off ⟨_,⟨⟨hl,(G.cover _ _ hx.1 (c.bound _ hl) (hx.2 _ hl)).resolve_left bad⟩,?_⟩,rfl⟩
   rintro rfl;rw [eq] at bad;exact bad a.1
 
-
 theorem guard_start {E t : Nat}
     (R : Regions G A V c.Out D) (ac : Count D A) (pc : Count p P) (px : ∀u,P u → c.Out u)
     (ec : Covered E (Unclaimed A V)) (ha : A a) (hb : A b) (ne : a≠b)
@@ -100,6 +98,4 @@ theorem guard_start {E t : Nat}
   have fit := grow C ha hb (base_fit ac.1 pc.1 ap ha hb ne large lim) num
   exact unpaint fit mw (fun _ h => vw _ h.1)
 
-#print axioms Track.occupied
-#print axioms Track.guard_start
 end WildCycles.Track

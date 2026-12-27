@@ -2,7 +2,7 @@ import LiftXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -70,5 +70,4 @@ theorem hard_ring {U : Nat}
   · rintro _ _ rfl rfl ne;exact False.elim (ne rfl)
   rintro _ _ _ _ rfl;exact sy
 
-#print axioms Track.hard_ring
 end WildCycles.Track

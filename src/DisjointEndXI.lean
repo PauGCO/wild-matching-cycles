@@ -1,8 +1,9 @@
-import FirstHeavyXI
+import ForkMateXI
+import ReversedRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -93,5 +94,4 @@ theorem separate_start (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=m+
       exact G.otherwise hx.1 (c.bound _ (step_lt hi.1)) (hx.2 _ (step_lt hi.1)) (no_next c stop hx hi)
     exact avoid _ hy ne _ (in_after hv) (fun h => h.1.2 hv)
   exact fun _ h q _ t => avoid _ h q _ (in_after t) (sub _ t).2
-#print axioms Track.separate_start
 end WildCycles.Track

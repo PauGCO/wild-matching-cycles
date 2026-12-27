@@ -191,5 +191,4 @@ theorem equivalence : Forced n s t ↔ Forces n s t := by
 theorem least_iff : Least s t n ↔ Exact s t n := by
   simp only [Least, Exact, equivalence]
 
-#print axioms Labels.least_iff
 end WildCycles.Labels

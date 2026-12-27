@@ -71,5 +71,4 @@ theorem Lead.expose (l : Lead G P V J p b a c x j) (nd : p.Nodup)
   simp only [List.count_reverse,List.count_append,List.count_cons,List.count_nil] at *
   omega
 
-#print axioms Finish.Lead.expose
 end WildCycles.Finish

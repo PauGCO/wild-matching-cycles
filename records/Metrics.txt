@@ -1,0 +1,16 @@
+v1.0.0 OK
+1036 SHA256SUMS
+rc1 OK
+459 SHA256SUMS
+4af24e40bd8e8a8d4d6b5602c5e21d11f19262a5e6bf745526770c94d22c2cee  result-short/Wild-Matching-Lean-Reduced.zip
+Comparison with v1.0.0
+Modules                              1,002 ->         240     76.05% reduction
+Lines                              961,304 ->      28,282     97.06% reduction
+Lean bytes                      98,674,480 ->   1,503,054     98.48% reduction
+External row-14 tree bytes      29,481,706 ->           0    100.00% reduction
+Comparison with candidate I
+Modules                                423 ->         240     43.26% reduction
+Lines                               55,215 ->      28,282     48.78% reduction
+Lean bytes                       4,074,728 ->   1,503,054     63.11% reduction
+External row-14 tree bytes               0 ->           0   unchanged
+Comparison directory differs from the v1.0.0 baseline.

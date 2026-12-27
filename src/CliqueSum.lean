@@ -2,7 +2,7 @@ import EndpointPath
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 theorem span_zero (c : Tour n m J.blue) (hx : c.Out x)
@@ -116,7 +116,4 @@ theorem at_most_one_low (c : Tour n m J.blue) (hx : c.Out x)
   have := clique_sum c hx no a b diff low few
   omega
 
-#print axioms Degree.span_zero
-#print axioms Degree.clique_sum
-#print axioms Degree.at_most_one_low
 end WildCycles.Degree

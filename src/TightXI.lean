@@ -1,8 +1,11 @@
 import EndAugmentXI
+import JamXI
+import Middle
+import ReserveXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -113,7 +116,4 @@ theorem tight_middle (c : Tour n m G.blue) (H : PairedRing (G:=G) c)
   obtain ⟨l,u,r,rest⟩ := arc
   exact ⟨l,u,r.mapPred (by rintro _ (rfl|h);exact hv;exact in_after h.1),rest⟩
 
-#print axioms Track.one_end
-#print axioms Track.tight_close
-#print axioms Track.tight_middle
 end WildCycles.Track

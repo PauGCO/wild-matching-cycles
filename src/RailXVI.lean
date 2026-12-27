@@ -1,4 +1,4 @@
-import SecondXVI
+import AnchorXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -125,7 +125,4 @@ theorem Rail.replace (ra : Rail G H q x y) (aa : A a) (ab : A b)
   simp only [List.count_cons,List.count_append,List.count_nil,List.count_reverse] at *
   omega
 
-#print axioms Finish.railQ
-#print axioms Finish.Rail.stay
-#print axioms Finish.Rail.replace
 end WildCycles.Finish

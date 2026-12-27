@@ -1,4 +1,3 @@
-import High
 import WMSmall
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -222,20 +221,6 @@ theorem linkX (R : Regions G A V X D) (size : 4≤D)
     ⟨R.ba _ ha,R.bx _ hy,R.bv _ hu,R.bx _ hx,R.bv _ hv,R.bx _ hz,R.ba _ hb,R.ba _ hf,R.ba _ hc⟩
     ⟨(R.ax.ne ha hy),(R.av.ne ha hu),(R.ax.ne ha hx),(R.av.ne ha hv),(R.ax.ne ha hz),ab,af,ac,(Ne.symm (R.vx.ne hu hy)),(Ne.symm xy),(Ne.symm (R.vx.ne hv hy)),yz,(Ne.symm (R.ax.ne hb hy)),(Ne.symm (R.ax.ne hf hy)),(Ne.symm (R.ax.ne hc hy)),(R.vx.ne hu hx),uv,(R.vx.ne hu hz),(Ne.symm (R.av.ne hb hu)),(Ne.symm (R.av.ne hf hu)),(Ne.symm (R.av.ne hc hu)),(Ne.symm (R.vx.ne hv hx)),xz,(Ne.symm (R.ax.ne hb hx)),(Ne.symm (R.ax.ne hf hx)),(Ne.symm (R.ax.ne hc hx)),(R.vx.ne hv hz),(Ne.symm (R.av.ne hb hv)),(Ne.symm (R.av.ne hf hv)),(Ne.symm (R.av.ne hc hv)),(Ne.symm (R.ax.ne hb hz)),(Ne.symm (R.ax.ne hf hz)),(Ne.symm (R.ax.ne hc hz)),bf,bc,(Ne.symm cf)⟩
     ⟨eay,(G.rsymm _ _ euy),eux,(G.rsymm _ _ evx),evz,(G.rsymm _ _ ebz),(R.red _ _ hb hf bf),(G.rsymm _ _ (R.red _ _ hc hf cf)),(G.rsymm _ _ (R.red _ _ ha hc ac))⟩
-
-theorem linkZ (R : Regions G A V X D) (size : 4≤D)
-    (ha : A a) (hb : A b) (hc : A c) (hu : V u) (hv : V v) (hx : X x) (hy : X y) (hz : X z)
-    (ab : a≠b) (ac : a≠c) (bc : b≠c) (uv : u≠v) (xy : x≠y) (xz : x≠z) (yz : y≠z)
-    (eay : G.red a y) (ebx : G.red b x) (euy : G.red u y) (euz : G.red u z) (evx : G.red v x) (evz : G.red v z) :
-    Has n 9 G.red := by
-  obtain ⟨f,hf,miss⟩ := has_extra R.size (((one_cover a).add (one_cover b)).add (one_cover c)) (by omega)
-  have af : a≠f := fun e => miss (.inl (.inl e.symm))
-  have bf : b≠f := fun e => miss (.inl (.inr e.symm))
-  have cf : c≠f := fun e => miss (.inr e.symm)
-  exact walk9 a y u z v x b f c
-    ⟨R.ba _ ha,R.bx _ hy,R.bv _ hu,R.bx _ hz,R.bv _ hv,R.bx _ hx,R.ba _ hb,R.ba _ hf,R.ba _ hc⟩
-    ⟨(R.ax.ne ha hy),(R.av.ne ha hu),(R.ax.ne ha hz),(R.av.ne ha hv),(R.ax.ne ha hx),ab,af,ac,(Ne.symm (R.vx.ne hu hy)),yz,(Ne.symm (R.vx.ne hv hy)),(Ne.symm xy),(Ne.symm (R.ax.ne hb hy)),(Ne.symm (R.ax.ne hf hy)),(Ne.symm (R.ax.ne hc hy)),(R.vx.ne hu hz),uv,(R.vx.ne hu hx),(Ne.symm (R.av.ne hb hu)),(Ne.symm (R.av.ne hf hu)),(Ne.symm (R.av.ne hc hu)),(Ne.symm (R.vx.ne hv hz)),(Ne.symm xz),(Ne.symm (R.ax.ne hb hz)),(Ne.symm (R.ax.ne hf hz)),(Ne.symm (R.ax.ne hc hz)),(R.vx.ne hv hx),(Ne.symm (R.av.ne hb hv)),(Ne.symm (R.av.ne hf hv)),(Ne.symm (R.av.ne hc hv)),(Ne.symm (R.ax.ne hb hx)),(Ne.symm (R.ax.ne hf hx)),(Ne.symm (R.ax.ne hc hx)),bf,bc,(Ne.symm cf)⟩
-    ⟨eay,(G.rsymm _ _ euy),euz,(G.rsymm _ _ evz),evx,(G.rsymm _ _ ebx),(R.red _ _ hb hf bf),(G.rsymm _ _ (R.red _ _ hc hf cf)),(G.rsymm _ _ (R.red _ _ ha hc ac))⟩
 
 theorem directXY (R : Regions G A V X D) (size : 5≤D)
     (ha : A a) (hb : A b) (hc : A c) (hd : A d) (hv : V v) (hx : X x) (hy : X y) (hz : X z)

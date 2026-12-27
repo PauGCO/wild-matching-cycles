@@ -1,3 +1,4 @@
+import AnchorXVI
 import LightXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
@@ -95,7 +96,4 @@ theorem growII (nd : p.Nodup) (ord : ∀u∈p,P u) (sep : Sep P V)
       omega
     omega
 
-#print axioms Finish.Stage.hook
-#print axioms Finish.forbidEarly
-#print axioms Finish.growII
 end WildCycles.Finish

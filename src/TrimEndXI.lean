@@ -1,8 +1,9 @@
-import NoEqualXI
+import HeavyXI
+import LongEndXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -94,6 +95,4 @@ theorem trim_seed
   rw [show k-2+2=k by omega] at res
   exact trim_end (by omega) R large ha hb ab xb (.inl res)
 
-#print axioms Track.trim_elite
-#print axioms Track.trim_seed
 end WildCycles.Track

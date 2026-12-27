@@ -1,9 +1,9 @@
-import NineXI
+import EndpointPath
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Track
 open Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 theorem keep_zero (c : Tour n m J.blue) (hx : c.Out x)
@@ -138,5 +138,4 @@ theorem saved_edge {u : Nat} (c : Tour n m J.blue) (hx : c.Out x)
   refine ⟨_,_,.inl rfl,v2,J.otherwise (c.bound _ (step_lt hi)) (path.bd _ (by omega)) ?_ blue,blue⟩
   intro eq;have := path.inj 0 (l+1) (by omega) (by omega) (path.src.trans eq);omega
 
-#print axioms Track.saved_edge
 end WildCycles.Track

@@ -1,6 +1,7 @@
+import BoxesXI
 import ColdXVI
-import TopRingXIII
-import ReductionXV
+import PairSpacing
+import ReversedRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -9,7 +10,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
 
-open Critical Degree Folds Track
+open Degree Folds Track
 
 theorem Stock.stable (res : Stock G C P r q) : ∀u∈q,mate u∈q := by
   induction res with
@@ -105,8 +106,4 @@ theorem partners (sub : ∀v,V v → InTour C v) (vc : Picks (D+w) V)
   have := pair_capacity no oy mo hx (has_mate _) (clean _ oy) (clean _ mo) pk second many
   omega
 
-#print axioms Finish.harvest
-#print axioms Finish.residual
-#print axioms Finish.minimumRed
-#print axioms Finish.partners
 end WildCycles.Finish

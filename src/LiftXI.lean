@@ -1,8 +1,10 @@
 import ArmsXI
+import FlanksXI
+import InnerXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -78,5 +80,4 @@ theorem late_split {U : Nat}
   exact join_return R px qx pq pos limq (by omega) row poor left right zu
     (finish_body R avail px left right ab good lim (.inl large) (by omega) limq small)
 
-#print axioms Track.late_split
 end WildCycles.Track

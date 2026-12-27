@@ -1,8 +1,11 @@
+import ChainLinkXI
+import NearXI
 import TrioGapXI
+import TrioXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -47,7 +50,6 @@ theorem trio_ring
     exact G.otherwise hy.1 (c.bound _ (step_lt hi.1)) (hy.2 _ (step_lt hi.1))
       (fun b => ok ⟨hy,i,hi,b⟩)
   have mv : m=2*4+w := by unfold w;omega
-
 
   have thin : Covered (k-1) Q := by
     apply restrict_cov (xc.2.erase hx)
@@ -131,5 +133,4 @@ theorem trio_ring
     (fun a ha _ => rich _ hy (fun h => some ⟨_,h⟩) _ ha)
     (fun z hz _ => rich _ hz (fun t => some ⟨_,t⟩))
 
-#print axioms Track.trio_ring
 end WildCycles.Track

@@ -1,15 +1,14 @@
 import ExposeXI
+import GuardXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
-
 
 def Allow (W : Nat → Prop) (N j x y : Nat) :=
    (¬W x ∨ ¬W y) ∧ (j+1<N → ¬W x ∧ ¬W y)
@@ -117,5 +116,4 @@ theorem guarded_extra (no : ¬ Has n (m+1) G.blue) (sz : Count (2*B) W)
     · exact False.elim (ne (congrArg f eq))
     exact turn v u lt rv ru yz xz
 
-#print axioms Track.guarded_extra
 end WildCycles.Track

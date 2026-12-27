@@ -2,15 +2,11 @@ import TallyXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
-
-def StopSet (Q V : Nat → Prop) (z u t : Nat) :=
-  Q t ∨ V t ∧ (t=z ∨ t=u)
 
 theorem side (R : Regions G A V X D) (qx : ∀u,Q u → X u)
     (left : Arm G A V x a z i) (right : Arm G A V y b u l) (ne : z≠u)
@@ -105,7 +101,6 @@ theorem make_body (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V)
   · exact .inl (.inr (sub _ h))
   exact .inr h
 
-
 theorem finish_body (R : Regions G A V X D) (pc : Picks (min (k-q) (2*k-r+1-2*q)) P)
     (px : ∀u,P u → X u)
     (left : Arm G A V x a z i) (right : Arm G A V y b u l) (ne : a≠b)
@@ -181,5 +176,4 @@ theorem circuit (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V)
   have done := (body.join back dis start).close (by omega) fin
   rwa [eq] at done
 
-#print axioms Track.circuit
 end WildCycles.Track

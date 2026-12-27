@@ -1,8 +1,10 @@
-import BalancedXI
+import Access
+import Outside
+import SaturatedX
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -71,5 +73,4 @@ theorem three_blocks (cP : RedBlock G P D) (cQ : RedBlock G Q D) (cT : RedBlock 
   rw [show 3*D=D+D+D by omega]
   exact path.close (by omega) (G.pair (cT.2.1 _ hv) (cP.2.1 _ hw) vw).1
 
-#print axioms Track.three_blocks
 end WildCycles.Track

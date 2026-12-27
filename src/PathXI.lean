@@ -1,8 +1,9 @@
 import JamXI
+import Outside
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -96,6 +97,4 @@ theorem cost_bound (hq : 1≤q) (top : q≤k)
   have := Nat.mul_le_mul_left a (show 1≤w-a-i by omega)
   omega
 
-#print axioms Track.frame_arc
-#print axioms Track.cost_bound
 end WildCycles.Track

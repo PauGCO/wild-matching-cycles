@@ -1,3 +1,6 @@
+import HarvestXVI
+import Incoming
+import SpokesXI
 import SurplusXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
@@ -8,7 +11,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
 
-open Critical Degree Folds Track
+open Degree Folds Track
 
 theorem prepareQ (W : Window n m k d D g w u)
     (pair : PairedRing (G:=G) C) (top : ∀y,C.Out y → Covered D (Mask G C y))
@@ -108,7 +111,4 @@ theorem secondCase (W : Window n m k d D g w u)
     (by have := W.unit;have := W.positive;omega)
   exact o.second W base
 
-#check secondCase
-#print axioms Finish.prepareQ
-#print axioms Finish.secondCase
 end WildCycles.Finish

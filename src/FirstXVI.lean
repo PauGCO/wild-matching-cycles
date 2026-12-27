@@ -98,7 +98,4 @@ theorem Stage.saturated (st : Stage G P V J p t B b a c) (sep : Sep P V)
     (by split <;> omega) (.inl hz)
   exact ⟨x,j,f,hit.resolve_right (fun l => sep _ (st.ordinary _ l.2.1) hz.1)⟩
 
-#print axioms Finish.advance_cost
-#print axioms Finish.reachFirst
-#print axioms Finish.Stage.saturated
 end WildCycles.Finish

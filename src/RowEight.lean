@@ -1,4 +1,5 @@
 import Eight
+import Seed88
 import Seed89
 
 set_option autoImplicit false

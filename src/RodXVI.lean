@@ -1,4 +1,4 @@
-import ResolveXVI
+import CloseXVI
 set_option autoImplicit false
 set_option maxHeartbeats 4500000
 namespace WildCycles.Finish
@@ -133,8 +133,4 @@ theorem Crew.extract (h : Crew G P V J p b a c)
     obtain ⟨_,_,_,_,_,_,_,w,h0,h1,q1,q2,q3⟩ := ih yes
     exact ⟨_,_,_,_,_,_,_,e.symm.trans w,h0,h1,q1,q2,q3⟩
 
-#print axioms Finish.Rod.splice
-#print axioms Finish.Rod.unpin
-#print axioms Finish.Crew.casesAt
-#print axioms Finish.Crew.extract
 end WildCycles.Finish

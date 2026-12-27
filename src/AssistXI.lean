@@ -2,13 +2,12 @@ import AllowXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem new_pivot (H : Frame G A P V F L j f e g)
     (ab : a<b) (bp : b+1<L) (openA : ¬Used e j a) (openB : ¬Used e j b)
@@ -101,7 +100,6 @@ theorem new_pivot (H : Frame G A P V F L j f e g)
   unfold r reverseV;rw [if_neg (by omega),if_neg (by omega)]
   exact H.bare _ hi clear
 
-
 theorem touch (no : ¬ Has n (m+1) G.blue) (mw : Mates W) (wx : ∀v,W v → c.Out v)
     (some : ∃u,W u)
     (ring : ∀v,V v → InTour c v) (stock : Picks h V) (dense : m<3*h) :
@@ -153,6 +151,4 @@ theorem assist (H : Frame G A P V F L j f e g) (ends : Ends f L a b)
   obtain ⟨r,s,t,w,y,z,eq,rest⟩ := new_pivot H lt hi.1 op hi.2.1 hv.1 hv.2.2 red hv.2.1 ok.flip (.inr hi.2.2)
   exact ⟨r,s,t,w,y,z,.inl (by rwa [eq.1]),rest⟩
 
-#print axioms Track.touch
-#print axioms Track.assist
 end WildCycles.Track

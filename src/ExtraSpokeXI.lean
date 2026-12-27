@@ -1,8 +1,10 @@
-import QuotaTurnXI
+import PairSpacing
+import ReversedRingXI
+import SpokesXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -53,5 +55,4 @@ theorem stock_extra {E : Nat}
   have bot := pair_capacity no (px y h) out hx (has_mate y) (clean _ h) (clean _ mateP)
     (contacts y h hy) (contacts _ mateP (fun g => hy (by rw [←mate_back y];exact mw _ g))) many
   omega
-#print axioms Track.stock_extra
 end WildCycles.Track

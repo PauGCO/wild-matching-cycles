@@ -1,8 +1,8 @@
-import EndXI
+import JamXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -120,5 +120,4 @@ theorem mixed_jam (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f e
   have z := twice_ready C (rev H) flip ha hb bad small ht cv wc.1
   omega
 
-#print axioms Track.mixed_jam
 end WildCycles.Track

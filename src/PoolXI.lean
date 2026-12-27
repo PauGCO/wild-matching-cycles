@@ -1,8 +1,8 @@
-import HardXI
+import ArmsXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -77,7 +77,6 @@ theorem pool_path (R : Regions G A V X D) (ac : Count D A)
   exact ⟨j,g,by unfold j p N;omega,rg,by rw [eq];exact ⟨h,e,re.mapPred
     (by rintro _ ((h|h)|h);exact .inl (.inl h);exact .inl (.inr (sub _ h));exact .inr h),t⟩⟩
 
-
 def Edges (G : Game n) (A V Q : Nat → Prop) (q w r : Nat) :=
   ∃f a b z u i l B,Row Q q f ∧ a≠b ∧ z≠u ∧
     Arm G A V (f 0) a z i ∧ Arm G A V (f (q-1)) b u l ∧
@@ -125,5 +124,4 @@ theorem finish_border
   exact finish_body R (picks_mono fullP.1 (by omega) (fun _ t => t)) px left right ab good lim
     (by omega) (by omega) (by omega) small
 
-#print axioms Track.finish_border
 end WildCycles.Track

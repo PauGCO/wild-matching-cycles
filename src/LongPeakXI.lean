@@ -2,7 +2,7 @@ import LongCapXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -34,27 +34,4 @@ theorem walk_peak
   have := hu.1
   unfold mate at bx bu;split at bx <;> split at bu <;> omega
 
-theorem tied11 (later : RingTest 11 11 4) : RingTest 11 11 3 := by
-  intro J c H no ⟨x,hx,p⟩ _
-  apply Classical.byContradiction;intro nr
-  have stop : ¬Has (target 11 11) (11-1+1) J.blue := no
-  have cap : ∀U : Tour (target 11 11) (11-1) J.blue,
-      PairedRing (G:=J) U → ∀u,U.Out u → Covered 3 (Mask J U u) := by
-    intro C h u hu
-    apply (pick_or_cover 3 _).resolve_left;intro four
-    have cov : ∀v,C.Out v → Covered (11-1) (Mask J C v) :=
-      fun _ _ => ⟨id,fun i t => ⟨i,t.1,rfl⟩⟩
-    obtain ⟨j,_,ub,w⟩ := largest C cov
-    have ge := count_le four (ub _ hu)
-    obtain ⟨a,ha,att⟩ := w.resolve_left (by omega)
-    have half := half_ring C ha (fun ⟨c,_⟩ => stop ⟨c⟩) att
-    have test : RingTest 11 11 j := by
-      rcases (by omega : j=4 ∨ j=5) with rfl|rfl
-      · exact later
-      exact edge_test (by decide) (by decide) (by decide)
-    exact nr (test J C h no ⟨a,ha,att⟩ ub)
-  exact nr (walk_peak (k:=4) H hx stop (by decide) p cap (by decide) (by decide) (by decide) (by decide))
-
-#print axioms Track.walk_peak
-#print axioms Track.tied11
 end WildCycles.Track

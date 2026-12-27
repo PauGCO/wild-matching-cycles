@@ -1,8 +1,10 @@
+import HeavyXI
 import LongEndXI
+import TicketXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -75,5 +77,4 @@ theorem one_peak
   exact line_seed R large xs vs small bound cap hx hy (Ne.symm yx) (fun _ h ne _ => rem _ h ne)
     ha hb (Ne.symm ba) xb hv hw vw xv yv yw aw
 
-#print axioms Track.one_peak
 end WildCycles.Track

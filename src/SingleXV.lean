@@ -2,7 +2,7 @@ import ClosePair
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles.Finish
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y : Nat} {G : Game n} {C : Tour n m G.blue}
 variable {P F : Nat → Prop}
 
@@ -50,6 +50,4 @@ theorem one_missing (no : ¬ Has n (m+1) G.blue) (hx : C.Out x) (hy : C.Out y)
   obtain ⟨l,r⟩ := blue _ hj t
   exact ⟨i,hi,both_before no hx hy w (bd _ hi) l r near⟩
 
-#print axioms Finish.both_before
-#print axioms Finish.one_missing
 end WildCycles.Finish

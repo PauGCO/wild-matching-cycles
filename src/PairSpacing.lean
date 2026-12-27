@@ -2,7 +2,7 @@ import ClosePair
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 variable {U : Tour n m J.blue}
@@ -17,15 +17,6 @@ theorem separated_blue (no : ¬ Has n (m+1) J.blue) (hx : U.Out x) (hy : U.Out y
   · exact ⟨no_next U stop hx hi,no_next U stop hy other⟩
   exact ⟨fun h => no (jump_pair hy hx w.2.symm (J.bsymm _ _ edge) hi.1 other.2 h),
     fun h => no (jump_pair hx hy w.2 edge hi.1 hi.2 h)⟩
-
-theorem common_cap (no : ¬ Has n (m+1) J.blue) (hx : U.Out x) (hy : U.Out y)
-    (w : Wild x y) : Covered (m/3) (fun i => Mask J U x i ∧ Mask J U y i) := by
-  rcases pick_or_cover (m/3) (fun i => Mask J U x i ∧ Mask J U y i) with many|few
-  · obtain ⟨i,⟨a,b⟩,h⟩ := close_positions many (fun _ z => z.1.1) (by omega)
-    rcases h with p|p
-    · exact False.elim ((separated_blue no hx hy w a b (.inl rfl)).1 p.1.2)
-    exact False.elim ((separated_blue no hx hy w a b (.inr rfl)).1 p.1.2)
-  exact few
 
 def Shifted (m : Nat) (P : Nat → Prop) (j : Nat) : Prop := ∃i,P i ∧ step m i=j
 
@@ -112,8 +103,4 @@ theorem pair_capacity (no : ¬ Has n (m+1) J.blue) (hx : U.Out x) (hy : U.Out y)
   obtain ⟨_,yes,absent⟩ := has_extra all cap lt
   exact absent yes
 
-#print axioms Degree.separated_blue
-#print axioms Degree.common_cap
-#print axioms Degree.compact
-#print axioms Degree.pair_capacity
 end WildCycles.Degree

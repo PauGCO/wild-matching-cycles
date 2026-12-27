@@ -1,8 +1,9 @@
+import FlexibleXI
 import ReassignXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -61,5 +62,4 @@ theorem expose (H : Frame G A P V F L j f e g) (ends : Ends f L a b)
     exact flip_ready h (by unfold Ends;rw [x,z];exact ends) room op (u.trans target) ny
   exact flip_ready H ends (by omega : v-1+1<L) used (by rwa [show v-1+1=v by omega]) ny
 
-#print axioms Track.expose
 end WildCycles.Track

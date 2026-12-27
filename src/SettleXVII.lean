@@ -1,8 +1,9 @@
-import StallXVII
+import FirstEndXVI
+import SpareXVI
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -19,14 +20,6 @@ theorem Receives.keep (f0 : Receives G A P p d₀ z) (lay : Lay G A P q d₁) :
     intro u
     have := List.perm_iff_count.mp pe u
     simp only [List.count_append] at *;omega
-
-theorem Supply.move (h0 : Supply G A P Y p r) (pe : p.Perm q) : Supply G A P Y q r :=
-  ⟨h0.1.move pe,fun _ e => (h0.2 _ e).move pe⟩
-
-theorem Supply.add (h0 : Supply G A P Y p r) (piece : Piece G A P q d₀)
-    (bound : (k:Int)≤d₀+r) : Supply G A P Y (q++p) k := by
-  obtain ⟨d₂,e,lay⟩ := h0.1
-  exact ⟨⟨_,by omega,lay.add piece⟩,fun _ h => ((h0.2 _ h).keep (Lay.single piece)).lower (by omega)⟩
 
 def Endgame (G : Game n) (C : Tour n m G.blue) (A P V H : Nat → Prop)
     (a b r : Nat) (s t q p : List Nat) :=
@@ -109,5 +102,4 @@ theorem Scene.settle (f0 : Scene G A P V Q H p q k D N w M)
   simp only [List.count_append] at *
   omega
 
-#print axioms Finish.Scene.settle
 end WildCycles.Finish

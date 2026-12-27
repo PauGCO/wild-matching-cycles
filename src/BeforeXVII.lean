@@ -2,7 +2,7 @@ import ReleaseXVII
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -88,5 +88,4 @@ theorem Booking.before (bk : Booking G A V Q N D a b x y z o s)
   simp only [J,U,same] at tmp pool bl each lead
   exact bk.reverse.pay f0 tmp (by omega) cap pool bl each lead h
 
-#print axioms Finish.Booking.before
 end WildCycles.Finish

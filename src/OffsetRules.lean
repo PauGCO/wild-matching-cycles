@@ -1,4 +1,4 @@
-import TagCycle
+import WMCore
 set_option autoImplicit false
 set_option maxHeartbeats 80000000
 set_option maxRecDepth 8192
@@ -6,11 +6,7 @@ namespace WildCycles.Offset
 variable (G : Game 12)
 theorem r0_1 : G.red 0 1 := (G.pair (a:=0) (b:=1) (by decide) (by decide) ⟨rfl,by decide⟩).1
 theorem b0_1 : G.blue 0 1 := (G.pair (a:=0) (b:=1) (by decide) (by decide) ⟨rfl,by decide⟩).2
-theorem r1_0 : G.red 1 0 := (G.pair (a:=1) (b:=0) (by decide) (by decide) ⟨rfl,by decide⟩).1
-theorem b1_0 : G.blue 1 0 := (G.pair (a:=1) (b:=0) (by decide) (by decide) ⟨rfl,by decide⟩).2
 theorem r2_0 : G.red 0 2 → G.red 2 0 := G.rsymm _ _
-theorem b2_0 : G.blue 0 2 → G.blue 2 0 := G.bsymm _ _
-theorem r2_1 : G.red 1 2 → G.red 2 1 := G.rsymm _ _
 theorem b2_1 : G.blue 1 2 → G.blue 2 1 := G.bsymm _ _
 theorem r2_3 : G.red 2 3 := (G.pair (a:=2) (b:=3) (by decide) (by decide) ⟨rfl,by decide⟩).1
 theorem b2_3 : G.blue 2 3 := (G.pair (a:=2) (b:=3) (by decide) (by decide) ⟨rfl,by decide⟩).2
@@ -22,18 +18,15 @@ theorem r3_2 : G.red 3 2 := (G.pair (a:=3) (b:=2) (by decide) (by decide) ⟨rfl
 theorem b3_2 : G.blue 3 2 := (G.pair (a:=3) (b:=2) (by decide) (by decide) ⟨rfl,by decide⟩).2
 theorem r4_0 : G.red 0 4 → G.red 4 0 := G.rsymm _ _
 theorem b4_0 : G.blue 0 4 → G.blue 4 0 := G.bsymm _ _
-theorem r4_1 : G.red 1 4 → G.red 4 1 := G.rsymm _ _
 theorem b4_1 : G.blue 1 4 → G.blue 4 1 := G.bsymm _ _
 theorem r4_2 : G.red 2 4 → G.red 4 2 := G.rsymm _ _
 theorem b4_2 : G.blue 2 4 → G.blue 4 2 := G.bsymm _ _
 theorem r4_3 : G.red 3 4 → G.red 4 3 := G.rsymm _ _
-theorem b4_3 : G.blue 3 4 → G.blue 4 3 := G.bsymm _ _
 theorem r4_5 : G.red 4 5 := (G.pair (a:=4) (b:=5) (by decide) (by decide) ⟨rfl,by decide⟩).1
 theorem b4_5 : G.blue 4 5 := (G.pair (a:=4) (b:=5) (by decide) (by decide) ⟨rfl,by decide⟩).2
 theorem r5_0 : G.red 0 5 → G.red 5 0 := G.rsymm _ _
 theorem b5_0 : G.blue 0 5 → G.blue 5 0 := G.bsymm _ _
 theorem r5_1 : G.red 1 5 → G.red 5 1 := G.rsymm _ _
-theorem b5_1 : G.blue 1 5 → G.blue 5 1 := G.bsymm _ _
 theorem r5_2 : G.red 2 5 → G.red 5 2 := G.rsymm _ _
 theorem b5_2 : G.blue 2 5 → G.blue 5 2 := G.bsymm _ _
 theorem r5_3 : G.red 3 5 → G.red 5 3 := G.rsymm _ _
@@ -49,7 +42,6 @@ theorem b6_2 : G.blue 2 6 → G.blue 6 2 := G.bsymm _ _
 theorem r6_3 : G.red 3 6 → G.red 6 3 := G.rsymm _ _
 theorem b6_3 : G.blue 3 6 → G.blue 6 3 := G.bsymm _ _
 theorem r6_4 : G.red 4 6 → G.red 6 4 := G.rsymm _ _
-theorem b6_4 : G.blue 4 6 → G.blue 6 4 := G.bsymm _ _
 theorem r6_5 : G.red 5 6 → G.red 6 5 := G.rsymm _ _
 theorem b6_5 : G.blue 5 6 → G.blue 6 5 := G.bsymm _ _
 theorem r6_7 : G.red 6 7 := (G.pair (a:=6) (b:=7) (by decide) (by decide) ⟨rfl,by decide⟩).1
@@ -75,7 +67,6 @@ theorem b8_1 : G.blue 1 8 → G.blue 8 1 := G.bsymm _ _
 theorem r8_2 : G.red 2 8 → G.red 8 2 := G.rsymm _ _
 theorem b8_2 : G.blue 2 8 → G.blue 8 2 := G.bsymm _ _
 theorem r8_3 : G.red 3 8 → G.red 8 3 := G.rsymm _ _
-theorem b8_3 : G.blue 3 8 → G.blue 8 3 := G.bsymm _ _
 theorem r8_4 : G.red 4 8 → G.red 8 4 := G.rsymm _ _
 theorem b8_4 : G.blue 4 8 → G.blue 8 4 := G.bsymm _ _
 theorem r8_5 : G.red 5 8 → G.red 8 5 := G.rsymm _ _
@@ -100,7 +91,6 @@ theorem r9_5 : G.red 5 9 → G.red 9 5 := G.rsymm _ _
 theorem b9_5 : G.blue 5 9 → G.blue 9 5 := G.bsymm _ _
 theorem r9_6 : G.red 6 9 → G.red 9 6 := G.rsymm _ _
 theorem b9_6 : G.blue 6 9 → G.blue 9 6 := G.bsymm _ _
-theorem r9_7 : G.red 7 9 → G.red 9 7 := G.rsymm _ _
 theorem b9_7 : G.blue 7 9 → G.blue 9 7 := G.bsymm _ _
 theorem r9_8 : G.red 9 8 := (G.pair (a:=9) (b:=8) (by decide) (by decide) ⟨rfl,by decide⟩).1
 theorem b9_8 : G.blue 9 8 := (G.pair (a:=9) (b:=8) (by decide) (by decide) ⟨rfl,by decide⟩).2
@@ -112,7 +102,6 @@ theorem r10_2 : G.red 2 10 → G.red 10 2 := G.rsymm _ _
 theorem b10_2 : G.blue 2 10 → G.blue 10 2 := G.bsymm _ _
 theorem r10_3 : G.red 3 10 → G.red 10 3 := G.rsymm _ _
 theorem b10_3 : G.blue 3 10 → G.blue 10 3 := G.bsymm _ _
-theorem r10_4 : G.red 4 10 → G.red 10 4 := G.rsymm _ _
 theorem b10_4 : G.blue 4 10 → G.blue 10 4 := G.bsymm _ _
 theorem r10_5 : G.red 5 10 → G.red 10 5 := G.rsymm _ _
 theorem b10_5 : G.blue 5 10 → G.blue 10 5 := G.bsymm _ _
@@ -140,7 +129,6 @@ theorem r11_5 : G.red 5 11 → G.red 11 5 := G.rsymm _ _
 theorem b11_5 : G.blue 5 11 → G.blue 11 5 := G.bsymm _ _
 theorem r11_6 : G.red 6 11 → G.red 11 6 := G.rsymm _ _
 theorem b11_6 : G.blue 6 11 → G.blue 11 6 := G.bsymm _ _
-theorem r11_7 : G.red 7 11 → G.red 11 7 := G.rsymm _ _
 theorem b11_7 : G.blue 7 11 → G.blue 11 7 := G.bsymm _ _
 theorem r11_8 : G.red 8 11 → G.red 11 8 := G.rsymm _ _
 theorem b11_8 : G.blue 8 11 → G.blue 11 8 := G.bsymm _ _
@@ -161,7 +149,6 @@ theorem e9 : G.red 0 11 ∨ G.blue 0 11 := G.cover 0 11 (by decide) (by decide) 
 theorem e10 : G.red 1 2 ∨ G.blue 1 2 := G.cover 1 2 (by decide) (by decide) (by decide)
 theorem e11 : G.red 1 3 ∨ G.blue 1 3 := G.cover 1 3 (by decide) (by decide) (by decide)
 theorem e12 : G.red 1 4 ∨ G.blue 1 4 := G.cover 1 4 (by decide) (by decide) (by decide)
-theorem e13 : G.red 1 5 ∨ G.blue 1 5 := G.cover 1 5 (by decide) (by decide) (by decide)
 theorem e14 : G.red 1 6 ∨ G.blue 1 6 := G.cover 1 6 (by decide) (by decide) (by decide)
 theorem e15 : G.red 1 7 ∨ G.blue 1 7 := G.cover 1 7 (by decide) (by decide) (by decide)
 theorem e16 : G.red 1 8 ∨ G.blue 1 8 := G.cover 1 8 (by decide) (by decide) (by decide)
@@ -180,11 +167,9 @@ theorem e28 : G.red 3 4 ∨ G.blue 3 4 := G.cover 3 4 (by decide) (by decide) (b
 theorem e29 : G.red 3 5 ∨ G.blue 3 5 := G.cover 3 5 (by decide) (by decide) (by decide)
 theorem e30 : G.red 3 6 ∨ G.blue 3 6 := G.cover 3 6 (by decide) (by decide) (by decide)
 theorem e31 : G.red 3 7 ∨ G.blue 3 7 := G.cover 3 7 (by decide) (by decide) (by decide)
-theorem e32 : G.red 3 8 ∨ G.blue 3 8 := G.cover 3 8 (by decide) (by decide) (by decide)
 theorem e33 : G.red 3 9 ∨ G.blue 3 9 := G.cover 3 9 (by decide) (by decide) (by decide)
 theorem e34 : G.red 3 10 ∨ G.blue 3 10 := G.cover 3 10 (by decide) (by decide) (by decide)
 theorem e35 : G.red 3 11 ∨ G.blue 3 11 := G.cover 3 11 (by decide) (by decide) (by decide)
-theorem e36 : G.red 4 6 ∨ G.blue 4 6 := G.cover 4 6 (by decide) (by decide) (by decide)
 theorem e37 : G.red 4 7 ∨ G.blue 4 7 := G.cover 4 7 (by decide) (by decide) (by decide)
 theorem e38 : G.red 4 8 ∨ G.blue 4 8 := G.cover 4 8 (by decide) (by decide) (by decide)
 theorem e39 : G.red 4 9 ∨ G.blue 4 9 := G.cover 4 9 (by decide) (by decide) (by decide)

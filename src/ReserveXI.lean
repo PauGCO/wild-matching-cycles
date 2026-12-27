@@ -1,8 +1,10 @@
+import Alternating
 import FinishXI
+import Outside
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -85,7 +87,6 @@ theorem internal_even (pp : Count k P) (intern : ∀v,P v → P (mate v)) : k%2=
         exact .inl (by rw [←mate_back u,eq,mate_back]))
     omega
 
-
 theorem missed (hx : c.Out x) (cap : Covered D (Mask G c x)) :
     Covered D (Avoid G (InTour c) x) := by
   apply restrict_cov (cap.map c.v)
@@ -161,6 +162,4 @@ theorem last_gap (size : Count m U) (out : Picks k X) (pos : 2≤k) (hd : 1≤D)
   obtain ⟨_,h,t⟩ := has_extra too size.2 over
   exact t h
 
-#print axioms Folds.reserve
-#print axioms Folds.last_gap
 end WildCycles.Folds

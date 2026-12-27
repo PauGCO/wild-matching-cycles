@@ -1,8 +1,8 @@
-import EvenHighXI
+import OpenJoinXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -72,5 +72,4 @@ theorem var_join (R : Regions G A V X D) (px : ∀u,P u → X u)
   have done := (body.join back dis start).close (by omega) fin
   rwa [show D+p+j+(i-1+(q+(q-1))+(l-1))=D+(2*k-r) by omega] at done
 
-#print axioms Track.var_join
 end WildCycles.Track

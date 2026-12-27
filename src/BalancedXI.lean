@@ -1,8 +1,9 @@
+import EndAugmentXI
 import LastSlotXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -80,5 +81,4 @@ theorem balance_path (xs : Covered D X) (size : Picks (2*D) U)
     rw [st,last] at path
     exact ⟨b,pb,path⟩
 
-#print axioms Track.balance_path
 end WildCycles.Track

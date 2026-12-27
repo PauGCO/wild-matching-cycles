@@ -3,13 +3,12 @@ import ClosePair
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 def Mates (W : Nat → Prop) := ∀x,W x → W (mate x)
 
@@ -80,7 +79,6 @@ theorem shared (no : ¬ Has n (m+1) G.blue) (sz : Count (2*B) W)
   have yes : ∀u,u=x ∨ u=mate x ∨ u=y ∨ u=mate y → Y u := by
     rintro u (rfl|rfl|rfl|rfl) <;> assumption
   exact ⟨u,v,c.v i,yes u uu,yes v vv,d,hi.2,ru,rv⟩
-
 
 def Guard (G : Game n) (A P V W : Nat → Prop) (L N i a b : Nat) :=
   ∃f e g F,Frame G A P V F L i f e g ∧ Ends f L a b ∧
@@ -157,5 +155,4 @@ theorem guarded (no : ¬ Has n (m+1) G.blue) (sz : Count (2*B) W)
     · exact False.elim (ne (congrArg f eq))
     exact turn v u lt rv ru yz xz
 
-#print axioms Track.guarded
 end WildCycles.Track

@@ -2,7 +2,7 @@ import Anchors
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 variable {c : Tour n m J.blue} {T : Nat → Prop}
@@ -53,19 +53,6 @@ theorem three_choices (hx : c.Out x) (stop : Stuck J c) (cap : Cap J m r)
   · exact ⟨i,v,⟨hi,hv,h⟩,ia,ib⟩
   exact ⟨j,v,⟨hj,hv,h⟩,ja,jb⟩
 
-theorem two_choices (hx : c.Out x) (stop : Stuck J c) (cap : Cap J m r)
-    (many : Picks 4 (Mask J c x)) (inside : ∀v,T v → Rest c (After J c x) v)
-    (large : Picks (r+1) T)
-    (two : Picks 2 (fun i => Mask J c x i ∧ T (Hpos (J:=J) c i))) :
-    AvoidsOne (Edge J c x T) := by
-  intro a
-  obtain ⟨i,⟨hi,hit⟩,ia⟩ := has_extra two (one_cover a) (by decide)
-  obtain ⟨j,hj,off⟩ := has_extra many ((one_cover a).add (one_cover i)) (by decide)
-  have ne : i≠j := fun e => off (.inr e.symm)
-  rcases anchor_pair hx stop cap hi hj ne inside large hit with ⟨v,hv,h⟩|⟨v,hv,h⟩
-  · exact ⟨i,v,⟨hi,hv,h⟩,ia⟩
-  exact ⟨j,v,⟨hj,hv,h⟩,fun e => off (.inl e)⟩
-
 theorem H_inj (c : Tour n m J.blue) (a : i<m) (b : j<m)
     (e : Hpos (J:=J) c i=Hpos (J:=J) c j) : i=j :=
   step_inj a b (step_inj (step_lt a) (step_lt b)
@@ -92,20 +79,4 @@ theorem column_bound (hx : c.Out x) (stop : Stuck J c) (cap : Cap J m r)
   · exact .inr eq
   exact .inl ⟨inside _ hv,off_blue hi (inside _ hv) (fun h => eq (pin _ _ ⟨hi,hv,h⟩))⟩
 
-theorem simultaneous (hx : c.Out x) (stop : Stuck J c) (cap : Cap J m r)
-    (many : Picks 4 (Mask J c x)) (inside : ∀v,T v → Rest c (After J c x) v)
-    (large : Picks (r+2) T) (common : ∀i,Mask J c x i → T (Hpos (J:=J) c i))
-    {R : Adj} (first : AvoidsOne R) : Compatible R (Edge J c x T) := by
-  apply Classical.byContradiction;intro no
-  have other := three_choices hx stop cap many inside (picks_mono large (by omega) (fun _ h => h)) common
-  obtain ⟨z,pin⟩ := one_column first other no
-  have cover := column_bound hx stop cap many inside common (fun i v h => pin i v (.inr h))
-  obtain ⟨_,yes,absent⟩ := has_extra large cover (by omega)
-  exact absent yes
-
-#print axioms Degree.one_column
-#print axioms Degree.two_choices
-#print axioms Degree.three_choices
-#print axioms Degree.column_bound
-#print axioms Degree.simultaneous
 end WildCycles.Degree

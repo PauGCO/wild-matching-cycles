@@ -1,4 +1,4 @@
-import Zigzag
+import Arcs
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles.Split

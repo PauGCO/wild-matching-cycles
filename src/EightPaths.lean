@@ -1,4 +1,5 @@
 import EightWalks
+import SevenAccess
 import SevenCases
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

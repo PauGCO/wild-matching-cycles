@@ -1,8 +1,9 @@
-import SharpXI
+import Order
+import SpokesXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -65,5 +66,4 @@ theorem plain_link (R : Regions G A V X D) (xc : Picks k X)
   apply picks_mono (drop_set (p:=k-2) (sub _ hx) few (by omega)) (Nat.le_refl _)
   exact fun _ t => ⟨t.1.1.1,t.1.2,Classical.byContradiction (fun h => t.2 ⟨t.1.1,h⟩)⟩
 
-#print axioms Track.plain_link
 end WildCycles.Track

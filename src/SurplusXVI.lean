@@ -1,4 +1,5 @@
 import AssignXVI
+import ReductionXV
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -8,7 +9,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
 
-open Critical Degree Folds Track
+open Degree Folds
 
 /-- A weak ordinary vertex either belongs to an ordinary pair with a rich
 partner or is paid for by a nonanchored exception or the singleton. -/
@@ -47,7 +48,7 @@ theorem weakCovered (par : n%2=u) (qc : Count N Q) (pc : ∀y,P y → C.Out y)
 theorem richOrdinary (pc : Count (k-N) P)
     (bound : Covered (N-M+u) (fun y => P y ∧ ¬DegreeV G V y (w+1) ∧ ¬P (mate y)))
     (two : ∀y,P y → P (mate y) → ¬DegreeV G V y (w+1) → DegreeV G V (mate y) (w+1))
-    (full : FullList P p (k-N)) (big : 5≤k) (small : N<k)
+    (full : FullList P p (k-N)) (big : 4≤k) (small : N<k) (pay : k=4 → u=0 → 0<M)
     (cond : M=N ∧ u=0 ∨ N+u=2) : ∃y∈p,DegreeV G V y (w+1) := by
   apply Classical.byContradiction
   intro neg
@@ -80,8 +81,15 @@ theorem Prepared.second (o : Prepared G C A P V Q H p q k D N w M u)
     o.off f.common f.sub f.red f.loose W.margin
   exact f.second ch W.shift W.short W.big W.room W.margin (balances W).1
     W.positive base o.pairs (fun _ z => o.low _ ((f.ordinary.exacts _).mp z))
-    (richOrdinary o.pc o.few o.two f.ordinary W.big f.small)
+    (fun short => richOrdinary o.pc o.few o.two f.ordinary W.big f.small (by
+       intro ke ue
+       have away : ¬V (mate a) := by
+         intro h
+         have z := ch.backL h
+         rw [ch.firstDirect (short ke ue)] at z
+         exact List.not_mem_nil z
+       obtain ⟨_,bound⟩ := o.direct.2
+       obtain ⟨i,hi,_⟩ := bound a ⟨ch.left,away⟩
+       omega))
 
-#print axioms Finish.weakCovered
-#print axioms Finish.Prepared.second
 end WildCycles.Finish

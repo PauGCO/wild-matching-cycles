@@ -1,8 +1,9 @@
+import InnerXI
 import OneMateXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -56,5 +57,4 @@ theorem one_tap {E : Nat}
       (has_mate _)).1⟩⟩
   exact one_mate R ac vc bound pc (fun _ h => h.1) hy (fun t => t.2 rfl)
     ⟨ha,red,.inl ⟨rfl,rfl⟩⟩ right ne (fun u h => rich u h.1 h.2) contacts large rate one
-#print axioms Track.one_tap
 end WildCycles.Track

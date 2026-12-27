@@ -1,8 +1,10 @@
 import BeforeXVII
+import SpaceXVI
+import ThirdXVII
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -143,10 +145,4 @@ theorem Prepared.unrestricted (f0 : Prepared G C A P V Q H p q k D N w M u)
     exact f0.spacious (r:=0) (i:=0) win no (by omega) (by omega) (by omega) (by omega)
   exact f0.spacious (r:=g-(N+u)) (i:=w) win no (by omega) (by omega) (by omega) (by omega)
 
-#print axioms Finish.Prepared.zeroWidth
-#print axioms Finish.Prepared.unrestricted
-
-#print axioms Finish.growReserve
-#print axioms Finish.Reserve.finish
-#print axioms Finish.Prepared.general
 end WildCycles.Finish

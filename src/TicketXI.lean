@@ -1,8 +1,11 @@
+import FixedXI
+import Incoming
+import JamXI
 import SavedEdgeXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -101,6 +104,4 @@ theorem elite (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (size : m=3*D+1)
   have := count_le total (far_bound (fun _ h => in_after h) (regions_of c stop hx many).1.size (by omega))
   omega
 
-#print axioms Track.coupon
-#print axioms Track.elite
 end WildCycles.Track

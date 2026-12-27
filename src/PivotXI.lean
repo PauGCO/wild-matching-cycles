@@ -1,8 +1,9 @@
-import SmallXI
+import Links
+import Turn
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -127,5 +128,4 @@ theorem rev (H : Frame G A P V F L j f e g) :
     exact (H.bare _ (by omega) orig).symm
   intro i h;dsimp only;rw [(eq i h).1,(eq i h).2];exact (H.paid _ h).flip
 
-#print axioms Track.pivot
 end WildCycles.Track

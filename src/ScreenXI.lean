@@ -1,14 +1,14 @@
 import GuardXI
+import LockXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 def Paint (G : Game n) (W : Nat → Prop) : Game n where
   red := fun u v => G.red u v ∧ ((¬W u ∧ ¬W v) ∨ Wild u v)
@@ -88,5 +88,4 @@ theorem prepare (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V)
       (Paint G W).rsymm _ _ ((Paint G W).pair (R.bv _ h.1) (R.ba _ mv) (has_mate _)).1⟩
   have fit := grow C left.1 right.1 (base_fit ac.1 pc.1 ap left.1 right.1 ne large lim) num
   exact unpaint fit mw (fun _ h => vw _ h.1)
-#print axioms Track.prepare
 end WildCycles.Track

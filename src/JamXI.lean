@@ -1,8 +1,9 @@
+import BlockXI
 import PivotXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -89,7 +90,6 @@ theorem open_only (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f e
       ⟨fun t => False.elim (lock t),fun t => False.elim (t.2 al)⟩⟩
   exact incompatible H ends bad hi last op (fun w => hi.2.2 (w.symm ▸ al)) hv ok (eql.symm ▸ red)
 
-
 theorem one_direction (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f e g)
     (ends : Ends f L a b) (ha : A a) (hb : A b) (bad : ¬Fit G A P V F L (j+1) a b)
     (cost : Covered u (Cost A f e j)) (paid : Picks w (fun l => l<j ∧ F (g l))) :
@@ -159,5 +159,4 @@ theorem jam (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f e g)
   rw [Nat.add_mul,Nat.add_mul,Nat.mul_assoc] at mx
   omega
 
-#print axioms Track.jam
 end WildCycles.Track

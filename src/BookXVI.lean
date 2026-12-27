@@ -1,3 +1,4 @@
+import BlockXI
 import RailXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
@@ -7,7 +8,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 
-open Folds Track
+open Folds
 
 structure ChoiceQ (G : Game n) (A V Q : Nat → Prop) (N M a b x y : Nat)
     (l₁ l₂ : List Nat) : Prop where
@@ -90,6 +91,4 @@ theorem ChoiceQ.leftovers (o : ChoiceQ G A V Q N M a b x y l₁ l₂) (ac : Coun
     simp at h;rcases h with rfl|rfl;exact o.left;exact o.right)
   exact ⟨s,fl.change pe⟩
 
-#print axioms Finish.selectQ
-#print axioms Finish.ChoiceQ.leftovers
 end WildCycles.Finish

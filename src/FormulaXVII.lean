@@ -1,28 +1,12 @@
+import Direct
 import FiniteXVII
-import FourthXVII
-import RemainingXVI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 
 namespace WildCycles.Finish
 
-/-- This discharges the last hypothesis of sufficient16, with room to spare. -/
-theorem solveWindow : RestrictedExtension := by
-  intro n m k d D g w u N M W _ _ _ small _ _ _ G C _ _ x _ _ A P V H p q f no
-  exact f.unrestricted W no small
-
-/-- Every cycle length, with no restriction on the outstanding families. -/
-theorem viaRestricted : FullFormula := sufficient16 solveWindow
-
-/-- The complete local extension statement from Note XV, even at zero width. -/
-theorem extension : LocalExtension := by
-  apply reduceLocal.mpr
-  intro n m k d D g w u N W pos le G C pair top x hx peak qc no
-  obtain ⟨_,_,_,_,_,_,_,o⟩ := prepareQ W pair top hx peak no qc pos
-  exact o.unrestricted W no le
-
-/-- A direct route which needs no separate proof of row fifteen. -/
-theorem verified : FullFormula := sufficient extension
+/-- Strong induction with a single extension theorem for all s ≥ 10. -/
+theorem verified : FullFormula := Direct.formula
 
 /-- The least forcing order in the wild-matching model. -/
 theorem ramsey (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
@@ -71,21 +55,6 @@ theorem finite (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
       else t + (s + 2) / 3 - 1) :=
   FiniteBoard.readout (arbitrary s t hs ht)
 
-#check Prepared.general
-#check Prepared.unrestricted
-#check solveWindow
-#check extension
-#print axioms Finish.extension
-#print axioms Finish.viaRestricted
-#check verified
-#check ramsey
-#check arbitrary
-#check arbitraryOrder
 #check finite
 #print axioms Finish.finite
-#print axioms Finish.arbitrary
-#print axioms Finish.arbitraryOrder
-#print axioms Finish.solveWindow
-#print axioms Finish.verified
-#print axioms Finish.ramsey
 end WildCycles.Finish

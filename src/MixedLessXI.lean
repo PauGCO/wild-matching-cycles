@@ -1,13 +1,12 @@
-import ExtraSpokeXI
+import EqualityCountXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem twice_more (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f e g)
     (ends : Ends f L a b) (ha : A a) (hb : A b) (bad : ¬Fit G A P V F L (j+1) a b)
@@ -87,5 +86,4 @@ theorem mixed_less (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f 
   have z := twice_more C (rev H) flip ha hb bad small ht un cv wc.1
   omega
 
-#print axioms Track.mixed_less
 end WildCycles.Track

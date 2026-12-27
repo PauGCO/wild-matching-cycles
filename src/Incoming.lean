@@ -1,8 +1,10 @@
-import SaturatedX
+import Alternating
+import CriticalChoices
+import Order
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h : Nat} {G : Game n}
 variable {P Q X A V : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -94,7 +96,6 @@ theorem ends_for (no : ¬ Has n (m+1) G.blue) (hx : c.Out x) (hy : c.Out y) (xy 
   rintro _ ⟨i,hi,rfl⟩
   exact G.rsymm _ _ (G.otherwise hy.1 (c.bound _ (step_lt hi.1)) (hy.2 _ (step_lt hi.1))
     (fun b => q ⟨hy,i,hi,b⟩))
-
 
 /-- The order puts all positions that can be displaced first.
 For a fixed position, the second successor belonging to the next
@@ -195,28 +196,4 @@ theorem linked_arc (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (many : Picks D (
   exact ⟨g 0,f (D-1),⟨len,seq,members.mapPred
     (by rintro _ (a|v);exact in_after a;exact v.1),links⟩,first,rf.mem _ (by omega)⟩
 
-theorem middle_local (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
-    (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
-    (cap : LocalCap G c x r) (le : D≤r) (out : m+k≤n) (hk : 2≤k)
-    (lo : D≤d) (hi : d+2≤2*D)
-    (wide : 2*D+d+3≤m) (long : D+k+d≤m) (room : 2*r+d+1≤m) :
-    Has n (2*k+d) G.red := by
-  obtain ⟨y,hy,ne⟩ := has_extra (c.outsiders (k:=2) (by decide) (by omega)) (one_cover x) (by decide)
-  obtain ⟨u,v,hu,hv,uv,first,last⟩ := ends_for no hx hy (Ne.symm ne)
-  obtain ⟨a,b,path,ua,hb⟩ := linked_arc (p:=d+1-D) hx no many top cap le (by omega)
-    (by omega) (by omega) hu first
-  rw [show D+(d+1-D)=d+1 by omega] at path
-  exact close_gap c hv hu uv.symm out hk top wide long path ua (last _ hb)
-theorem middle_with_cap (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
-    (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
-    (cap : Cap G m r) (le : D≤r) (out : m+k≤n) (hk : 2≤k)
-    (lo : D≤d) (hi : d+2≤2*D)
-    (wide : 2*D+d+3≤m) (long : D+k+d≤m) (room : 2*r+d+1≤m) :
-    Has n (2*k+d) G.red := by
-  exact middle_local hx no many top (fun U a sw _ _ => cap U a sw.1) le out hk lo hi wide long room
-
-#print axioms Degree.middle_local
-#print axioms Degree.arrivals
-#print axioms Degree.linked_arc
-#print axioms Degree.middle_with_cap
 end WildCycles.Degree

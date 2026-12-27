@@ -3,7 +3,7 @@ import OffersXV
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Finish
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y a b r v z : Nat} {G : Game n} {C : Tour n m G.blue}
   {p q t w l : List Nat} {A P I : Nat → Prop} {d s u : Int}
 
@@ -67,31 +67,6 @@ theorem Loose.extend (h : Loose G A P p s x) (hy : P y) (e : G.red x v) (b : G.r
   exact ⟨hy,a,u,y::v::f,l,d,c,.push (fun _ => b) (.push (fun _ => G.rsymm _ _ e) r),
     t,.cons _ (.cons _ pe),z⟩
 
-theorem Loose.anchor (h : Loose G A P p s x) (ha : A a) (e : G.red x v) (b : G.red a v) :
-    Lay G A P (a::v::p) (s+1) := by
-  obtain ⟨_,y,u,f,l,d,c,r,t,pe,z⟩ := h
-  have one : Piece G A P (a::v::f) u := ⟨a,y,1,u,_,.inl ⟨ha,rfl⟩,c,
-    .push (fun _ => b) (.push (fun _ => G.rsymm _ _ e) r),.refl _,by omega⟩
-  rw [show s+1=u+d by omega]
-  exact (t.add one).move (.cons _ (.cons _ pe))
-
-theorem Loose.join (h : Loose G A P p s x) (g : Loose G A P q d y)
-    (e : G.red x v) (b : G.red y v) : Lay G A P (v::(p++q)) (s+d+1) := by
-  obtain ⟨_,a,u,f,l,s0,c,r,t,pe,z⟩ := h
-  obtain ⟨_,a',u',f',l',d0,c',r',t',pe',z'⟩ := g
-  have one : Piece G A P (f ++ (v::f')) (u+u'-1) := by
-    refine ⟨a,a',u,u',_,c,c',(r.turn (flipLink G)).concat (y:=a') (x:=v)
-      (fun _ => e) (.push (fun _ => G.rsymm _ _ b) r'),?_,rfl⟩
-    exact (List.reverse_perm _).append_right _
-  rw [show s+d+1=u+u'-1+(s0+d0) by omega]
-  apply ((t.both t').add one).move
-  apply List.perm_iff_count.mpr
-  intro i
-  have h1 := List.perm_iff_count.mp pe i
-  have h2 := List.perm_iff_count.mp pe' i
-  simp only [List.count_cons,List.count_append] at *
-  omega
-
 /-- One member has a free end and the other is still an isolated singleton. -/
 def Ready (G : Game n) (C : Tour n m G.blue) (A P : Nat → Prop)
     (p : List Nat) (s : Int) :=
@@ -122,7 +97,6 @@ theorem Ready.keep (f : Ready G C A P p s) (b : Lay G A P q d) :
   refine ⟨_,_,l++q,a,t,w,h,?_,?_⟩
   · rw [show s+d+1=s+1+d by omega];exact y.collect b
   exact pe.append_right q
-
 
 theorem choices (h : Loose G A P l (s+1) x) (g : P y) (pe : (y::l).Perm p) :
     Loose G A P p s x ∧ Loose G A P p s y := by
@@ -168,7 +142,4 @@ theorem Ready.step (f : Ready G C A P p s) (no : ¬ Has n (m+1) G.blue)
   apply done.move
   apply List.perm_iff_count.mpr;intro j;simp only [List.count_cons,List.count_append,List.count_nil];omega
 
-#print axioms Finish.Loose.join
-#print axioms Finish.Loose.anchor
-#print axioms Finish.Ready.step
 end WildCycles.Finish

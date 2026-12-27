@@ -1,8 +1,9 @@
+import FlanksXI
 import PoolXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -80,7 +81,6 @@ theorem capped_one (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (cap : Cap G m D)
   exact ⟨f,a,b,v,u,2,2,_,⟨mem,inj⟩,ab,vu,⟨⟨_,hi,rfl⟩,hv.2,.inr ⟨rfl,hv.1,ri⟩⟩,
     ⟨⟨_,hj,rfl⟩,hu.2,.inr ⟨rfl,hu.1,rj⟩⟩,lock_count ac vc cost a b,.inr (by omega)⟩
 
-
 theorem capped_none (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (cap : Cap G m D)
     (many : Picks D (Mask G c x)) (large : 4≤D) (extra : D<w)
     (cost : Covered 0 (fun u => After G c x u ∧ ¬Rest c (After G c x) (mate u)))
@@ -108,7 +108,4 @@ theorem capped_none (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (cap : Cap G m D
     fun e => av _ (e.symm ▸ hb) hz,⟨ha,xz,.inr ⟨rfl,hz,az⟩⟩,⟨hb,xb,.inl ⟨rfl,rfl⟩⟩,
     lock_count ac vc cost a b,.inl (by omega)⟩
 
-#print axioms Track.capped_two
-#print axioms Track.capped_one
-#print axioms Track.capped_none
 end WildCycles.Track

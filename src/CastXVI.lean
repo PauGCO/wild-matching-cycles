@@ -1,4 +1,5 @@
-import FirstXVI
+import PortXVI
+import TransferXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -87,7 +88,4 @@ theorem Lead.place (f : Lead G P V J p b a c x j) (ma : MatchTo G J A)
   apply List.Perm.trans _ (pe.symm.append_left _)
   apply List.perm_iff_count.mpr;intro z;simp only [List.count_append];omega
 
-#print axioms Finish.Rod.place
-#print axioms Finish.Crew.place
-#print axioms Finish.Lead.place
 end WildCycles.Finish

@@ -1,13 +1,12 @@
-import ExtraSpokeXI
+import QuotaTurnXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem single_bonus {E t : Nat}
     (no : ¬ Has n (m+1) G.blue) (ring : ∀v,V v → InTour c v)
@@ -68,5 +67,4 @@ theorem single_bonus {E t : Nat}
     (fun _ h => R.bx _ (px _ h)) (fun _ h t => R.av _ h t.1)
     (fun _ h t => R.vx _ t.1 (px _ h)) R.red rich
 
-#print axioms Track.single_bonus
 end WildCycles.Track

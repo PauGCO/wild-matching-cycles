@@ -1,14 +1,17 @@
+import ExtraSpokeXI
+import ExtraXI
+import RescueXI
 import SingleBonusXI
 import SingleMiddleXI
+import VacantXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem single_arms
     (no : ¬ Has n (m+1) G.blue) (ring : ∀v,V v → InTour c v)
@@ -92,5 +95,4 @@ theorem single_arms
   have big := Nat.mul_le_mul_left (E-i) (show 2≤w+1-2-i by omega)
   omega
 
-#print axioms Track.single_arms
 end WildCycles.Track

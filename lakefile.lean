@@ -1,9 +1,9 @@
 import Lake
 open Lake DSL
 package wildCycles where
-  version := v!"1.0.0"
+  version := v!"2.0.0"
 
-/-- Run the full certificate decoder, Lean compiler, controls and audit. -/
+/-- Compile in a clean directory and check the statement and axioms. -/
 script verify do
   let child ← IO.Process.spawn { cmd := "bash", args := #["verify.sh"] }
   child.wait

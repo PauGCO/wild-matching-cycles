@@ -1,5 +1,4 @@
 import EightCases
-import Main
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles

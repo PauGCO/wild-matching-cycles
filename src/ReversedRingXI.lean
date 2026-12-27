@@ -1,8 +1,10 @@
-import ForkMateXI
+import Alternating
+import High
+import SaturatedX
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -59,5 +61,4 @@ theorem avoid_mate (hx : c.Out x) (sub : ∀v,U v → InTour c v)
   intro h;have pair := G.pair hx.1 h.bd (has_mate x)
   exact (crowded hx sub top tight _ ⟨h,pair.2⟩).2 pair.1
 
-#print axioms Track.reverse_block
 end WildCycles.Track

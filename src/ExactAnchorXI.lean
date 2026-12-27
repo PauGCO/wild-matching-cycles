@@ -1,8 +1,10 @@
-import PairedFreshXI
+import FixedXI
+import Incoming
+import JamXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -67,5 +69,4 @@ theorem anchor_exact (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=4*D)
   obtain ⟨i,hi,ij⟩ := first_at set (by omega)
   exact ⟨_,⟨_,hj,rfl⟩,tight,_,twin c stop hx hi,fixed_red hx stop hi (fixed _ hi) hj ij,
     fixed_x hx hi (fixed _ hi)⟩
-#print axioms Track.anchor_exact
 end WildCycles.Track

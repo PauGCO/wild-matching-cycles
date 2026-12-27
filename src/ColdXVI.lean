@@ -101,8 +101,4 @@ theorem Stock.last (gate : Gate G A P) (res : Stock G C P (r+1) q)
     exact C.bound _ (pool.bound _ h)
   exact bd _ e
 
-#print axioms Finish.Partner.some
-#print axioms Finish.Stage.offers
-#print axioms Finish.Stock.plain
-#print axioms Finish.Stock.last
 end WildCycles.Finish

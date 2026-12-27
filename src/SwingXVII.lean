@@ -1,8 +1,10 @@
 import ExtendXVII
+import HalfXVII
+import SlideXVII
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -111,5 +113,4 @@ theorem Booking.swing (bk : Booking G A V Q N D a b x y z o s)
     ((cr.realize ma tail.simple sep incl sl).wider am) (by omega) (by omega)
   exact ⟨end0.1,fun e => end0.2 (receiveAt cr ma sl tail.simple sep incl am (by omega) e)⟩
 
-#print axioms Finish.Booking.swing
 end WildCycles.Finish

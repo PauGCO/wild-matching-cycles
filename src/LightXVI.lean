@@ -1,4 +1,4 @@
-import CaseIXVI
+import AdvanceXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5600000
 namespace WildCycles.Finish
@@ -72,8 +72,4 @@ theorem thirdCost (pv : 1≤v) (pos : 1≤F) (cap : M≤F)
   split at H <;> omega
 
 end
-#print axioms Finish.light
-#print axioms Finish.earlyCost
-#print axioms Finish.indirectCost
-#print axioms Finish.thirdCost
 end WildCycles.Finish

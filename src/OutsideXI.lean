@@ -1,8 +1,9 @@
 import AssistXI
+import ScreenXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -69,5 +70,4 @@ theorem outside_touch (C : Board (Paint G W) A P V F L p B h a b)
   exact ⟨fun h => False.elim (nx h),fun _ => slot.symm,
      fun h => ⟨nx,by rw [slot];exact loose.mp h⟩,fun h => loose.mpr (by rw [←slot];exact h.2)⟩
 
-#print axioms Track.outside_touch
 end WildCycles.Track

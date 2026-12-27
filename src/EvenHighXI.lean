@@ -1,13 +1,13 @@
+import EvenManyXI
 import SingleRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
 
 theorem even_high
     (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
@@ -65,6 +65,4 @@ theorem even_high
   exact single_ring H hx no many top lim large scale size half slope rr gk hk hy
     (fun u t => False.elim (some ⟨u,t⟩)) sy
 
-#check even_high
-#print axioms Track.even_high
 end WildCycles.Track

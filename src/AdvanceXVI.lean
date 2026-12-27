@@ -1,3 +1,4 @@
+import ExposeXVI
 import StageXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
@@ -99,7 +100,4 @@ theorem Stage.breach (st : Stage G P V J p t B b a 0) (sep : Sep P V)
   subst d
   exact st.sharp sep stop low le t1 f (deg.left (by omega))
 
-#print axioms Finish.Crew.minimum
-#print axioms Finish.Stage.crowd
-#print axioms Finish.Stage.breach
 end WildCycles.Finish

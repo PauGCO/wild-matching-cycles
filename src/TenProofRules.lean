@@ -1,4 +1,0 @@
-import TenProofRules00
-import TenProofRules01
-import TenProofRules02
-import TenProofRules03

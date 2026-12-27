@@ -2,7 +2,7 @@ import PortXVI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Finish
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y a b r v z : Nat} {G : Game n} {C : Tour n m G.blue}
   {p q t w l : List Nat} {A P I : Nat → Prop} {d s u : Int}
 
@@ -92,7 +92,4 @@ theorem Ready.finish (H : Gate G A P) (f : Ready G C A P p s)
     exact C.bound _ (pool.bound _ hi)
   exact bd _ hp
 
-#print axioms Finish.Pool.take
-#print axioms Finish.Ready.grow
-#print axioms Finish.Ready.finish
 end WildCycles.Finish

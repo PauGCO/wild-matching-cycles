@@ -2,7 +2,7 @@ import RateXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -85,5 +85,4 @@ theorem border_ring
   exact capped_two R ac vc miss only large (Count.single x) (by rintro _ rfl;exact hx)
     (by omega) (fun _ h u => False.elim (some ⟨_,(off _ h u).1⟩))
 
-#print axioms Track.border_ring
 end WildCycles.Track

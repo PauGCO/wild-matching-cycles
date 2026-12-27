@@ -1,13 +1,16 @@
+import BalancedXI
+import LoneTopXI
+import LongEndXI
 import NearJoinerXI
+import NearPairsXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem smaller_cap (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=m+D)
     (length : m=3*D-1) (large : 4≤D)
@@ -92,7 +95,4 @@ theorem smaller_peak (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+
   have := hx.1
   have := hu.1
   unfold mate at bx bu;split at bx <;> split at bu <;> omega
-#check smaller_peak
-#print axioms Track.smaller_cap
-#print axioms Track.smaller_peak
 end WildCycles.Track

@@ -1,4 +1,4 @@
-import WMSmall
+import WMCore
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles

@@ -1,13 +1,13 @@
+import MixedXI
 import TurnXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem from_first (C : Board G A P V F L p B h a b)
     (H : Frame G A P V F L j f e g) (start : f 0=a) (last : f (L-1)=b)
@@ -60,7 +60,6 @@ theorem terminal_bound (C : Board G A P V F L p B h a b)
       fun i z hi hz h => inj _ _ hi hz (H.S.ways.inj _ _ (mem _ hi).1 (mem _ hz).1 h)⟩
   exact count_le (picks_join both old (fun _ l r => l.2 r.2) (fun _ t => t.1) (fun _ t => t.1)) C.pool
 
-
 theorem terminal_jam (C : Board G A P V F L p B h a b)
     (H : Frame G A P V F L j f e g) (start : f 0=a) (last : f (L-1)=b)
     (ha : A a) (hb : A b) (bad : ¬Fit G A P V F L (j+1) a b)
@@ -96,5 +95,4 @@ theorem terminal_jam (C : Board G A P V F L p B h a b)
   rw [Nat.add_mul,Nat.add_mul,Nat.mul_assoc] at mx
   omega
 
-#print axioms Track.terminal_jam
 end WildCycles.Track

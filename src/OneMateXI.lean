@@ -1,9 +1,11 @@
-import VarJoinXI
 import LastOfferXI
+import SpokesXI
+import TerminalFitXI
+import VarJoinXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -58,5 +60,4 @@ theorem one_mate (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V)
     row poor lhs right' (fun e => hv.2 (.inr e)) rich _ (by decide) (by omega)
   exact fit_change fit (fun _ h => ⟨h.1.1,fun t => t.elim h.2 (fun z => h.1.2 (.inr z))⟩)
 
-#print axioms Track.one_mate
 end WildCycles.Track

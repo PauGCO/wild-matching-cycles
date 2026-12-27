@@ -1,8 +1,10 @@
-import NoSplitXI
+import ClosePair
+import LastSlotXI
+import ReversedRingXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -41,5 +43,4 @@ theorem fresh_from_pairs (no : ¬ Has n (m+1) G.blue) (width : n=4*D) (length : 
     exact matched _ hb
   exact ⟨_,_,_,hi.2.1,hi.2.2,member x hx,member y hy,xy,xv,yv⟩
 
-#print axioms Track.fresh_from_pairs
 end WildCycles.Track

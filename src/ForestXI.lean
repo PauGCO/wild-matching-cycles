@@ -2,7 +2,7 @@ import BlockXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -133,5 +133,4 @@ theorem halt (B : Units G U A g j) (ac : Count r A) (pos : 0<r) :
     intro i l x y v hi hl ne a b hv fr xv yv
     obtain ⟨J,W,Y,K⟩ := Forest.merge B H hi hl ne a b hv fr xv yv
     exact no (ih (t+1) (by omega) J W Y K)
-#print axioms Folds.halt
 end WildCycles.Folds

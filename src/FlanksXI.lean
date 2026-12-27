@@ -1,8 +1,10 @@
 import CircuitXI
+import Incoming
+import ReserveXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -97,7 +99,6 @@ theorem partitioned (R : Regions G A V X D) (ac : Count D A) (vc : Count (D+w) V
     apply picks_mono (drop_set (p:=w) vc.1 (miss _ h.1) (by omega)) (Nat.le_refl _)
     exact fun _ t => ⟨t.1,Classical.byContradiction (fun u => t.2 ⟨.inr t.1,u⟩)⟩
 
-
   have avail : Picks (min (k-q) (2*k-r+1-2*q)) P := by
     rcases cap with done|cv
     · unfold h at done;exact ⟨id,by intro i hi;omega,by intro i hi;omega⟩
@@ -182,8 +183,6 @@ theorem longer (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.b
     Has n (D+(2*k-r)) G.red :=
   broad H hx no many top size lim large g3 gk (fun h => .inl (surplus h)) half
 
-#print axioms Track.broad
-
 theorem long_ring (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
     (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
     (size : m+k≤n) (lim : k≤D) (large : 5≤D)
@@ -191,6 +190,4 @@ theorem long_ring (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) 
     Has n (D+(2*k-r)) G.red := by
   exact longer H hx no many top size lim large (.inl g3) gk surplus half
 
-#print axioms Track.longer
-#print axioms Track.long_ring
 end WildCycles.Track

@@ -1,8 +1,9 @@
 import Displace
+import High
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
+open Split
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
 
 variable {c : Tour n m J.blue} {T : Nat → Prop}
@@ -41,29 +42,4 @@ theorem anchor_pair (hx : c.Out x) (stop : Stuck J c) (cap : Cap J m r)
   obtain ⟨v,hv,miss⟩ := has_extra large count (by omega)
   exact miss ⟨inside _ hv,off_blue hi (inside _ hv) (fun h => no (.inl ⟨v,hv,h⟩))⟩
 
-theorem full_after_erase (hx : c.Out x) (stop : Stuck J c) (cap : Cap J m r)
-    (hi : Mask J c x i) (hj : Mask J c x j) (ne : i≠j)
-    (inside : ∀v,T v → Rest c (After J c x) v) (large : Picks (r+1) T)
-    (special : T (Hpos (J:=J) c i)) (off : Hpos (J:=J) c i≠z)
-    (unique : ∀v,T v → ∀b,Mask J c x b → J.red (c.v (step m b)) v → v=z)
-    (hv : Rest c (After J c x) v) (fresh : ¬T v) :
-    J.red (c.v (step m i)) v := by
-  have bridge := J.bsymm _ _ (off_blue hj (inside _ special)
-    (fun h => off (unique _ special j hj h)))
-  have count := displaced_bound hx stop cap hi hj ne bridge
-  by_cases red : J.red (c.v (step m i)) v
-  · exact red
-  have reduced := count.erase (x:=v) ⟨hv,off_blue hi hv red⟩
-  have pos : 0<r := by
-    obtain ⟨_,cov⟩ := count
-    obtain ⟨_,lt,_⟩ := cov v ⟨hv,off_blue hi hv red⟩
-    omega
-  obtain ⟨a,ha,miss⟩ := has_extra large (reduced.add (one_cover z)) (by omega)
-  have missz : a≠z := fun e => miss (.inr e)
-  exact False.elim (miss (.inl ⟨⟨inside _ ha,off_blue hi (inside _ ha)
-    (fun h => missz (unique _ ha i hi h))⟩,fun e => fresh (e ▸ ha)⟩))
-
-#print axioms Degree.displaced_bound
-#print axioms Degree.anchor_pair
-#print axioms Degree.full_after_erase
 end WildCycles.Degree

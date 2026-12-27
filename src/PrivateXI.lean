@@ -2,7 +2,7 @@ import ForestXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -114,5 +114,4 @@ theorem private_offers (B : Units G U A g j) (H : Forest G U A g j r t I S F)
     exact safe _ hv hw l
   exact (show turn g j v=v from if_neg off).symm
 
-#print axioms Folds.private_offers
 end WildCycles.Folds

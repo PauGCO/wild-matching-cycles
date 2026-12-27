@@ -1,5 +1,5 @@
-import RotationXV
 import Arcs
+import RotationXV
 set_option autoImplicit false
 set_option maxHeartbeats 4200000
 namespace WildCycles.Finish
@@ -141,7 +141,6 @@ theorem Deck.thread (H : Gate G A P) (t : Deck G A P p k s) (non : 0<k)
       rw [List.append_assoc];exact e.trans (f.append_left q)
     exact ih (reduced.perm goal.symm) (by omega) room
 
-
 theorem Run.memL (t : Run E x p y) : x∈p := by
   obtain ⟨_,rfl⟩ := t.head
   simp
@@ -176,9 +175,4 @@ theorem Deck.close (H : Gate G A P) (t : Deck G A P p k s)
     omega
   exact arc.close big (H.edge b a (by omega) ne)
 
-#print axioms Finish.Piece.cancel
-#print axioms Finish.Deck.signed
-#print axioms Finish.Deck.thread
-#print axioms Finish.Run.toArc
-#print axioms Finish.Deck.close
 end WildCycles.Finish

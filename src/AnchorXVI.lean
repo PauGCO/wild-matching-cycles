@@ -1,4 +1,5 @@
 import CastXVI
+import FirstXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -102,8 +103,4 @@ theorem Crew.accept (f : Crew G P V J p b a c) (ma : MatchTo G J A)
   apply List.Perm.trans _ ((List.perm_cons_erase lm).symm.append_left _)
   apply List.perm_iff_count.mpr;intro w;simp only [List.count_append,List.count_cons];omega
 
-#print axioms Finish.takeFull
-#print axioms Finish.Crew.realize
-#print axioms Finish.Lead.realize
-#print axioms Finish.Crew.accept
 end WildCycles.Finish

@@ -10,7 +10,7 @@
 \definecolor{bcol}{HTML}{285992}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{teal}FORMAL PROOF GUIDE \enspace / \enspace RAMSEY CYCLES}
-\fancyhead[R]{\small\sffamily\color{ink}DECEMBER 2026}
+\fancyhead[R]{\small\sffamily\color{ink}DIRECT PROOF / DEC 2026}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}Review copy \enspace / \enspace AI-assisted \enspace / \enspace Awaiting independent review}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
@@ -39,7 +39,7 @@
 \vspace{11pt}
 {\color{ink}\huge\bfseries Wild-matching Ramsey numbers\\[4pt]for cycles\par}
 \vspace{5pt}
-{\large\itshape A guide to the Lean proof \enspace / \enspace Project contact: Pau Gallego Chacón\par}
+{\large\itshape A guide to the Lean proof \enspace / \enspace Project contact Pau Gallego Chacón\par}
 \vspace{8pt}
 In the complete graph \(K_n\), give every edge of a maximum matching both colours. Give each other edge exactly one colour, red or blue. Let \(\RM(C_s,C_t)\) be the least \(n\) that guarantees a red cycle of length \(s\) or a blue cycle of length \(t\). Cycles are simple and may have chords.
 
@@ -54,13 +54,11 @@ In the complete graph \(K_n\), give every edge of a maximum matching both colour
 \]
 The two lengths can be interchanged by swapping colours. The result holds for every placement of the matching.}
 
-\sub{What completes the proof}
-The earlier reduction left five infinite families. In each, a hypothetical counterexample contains a long blue cycle. The problem is to build the required red cycle from its vertices and the vertices outside it.
+\sub{One choice that removes many cases}
+Suppose both cycles are absent. For \(s\ge10\), induction supplies a blue cycle one vertex short of the desired length. Choose such a cycle and a vertex outside it together, maximising the number of blue edges between them. The resulting upper bound still holds for a new eligible cycle after a vertex exchange. This is what lets us treat all these lengths by one extension theorem.
 
-Two steps finish that construction. First, count the free ends of red paths, giving even a vertex with no unused red neighbour a place in the count. Second, when an exceptional path needs a new end, temporarily count one ordinary connection as an attachment to the clique. A counting argument forces that connection to remain an attachment after any permitted rearrangement. It can therefore be expanded back into the exceptional path.
-
-\sub{How to read this note}
-Pages 2--7 state the inherited reductions and explain the construction. Pages 8--13 give the uniform argument for the two outstanding cases. The last pages connect the proof to the exact statement and describe how to check it. The full proofs are in Lean. This guide summarises several reductions. See the accompanying review brief for attribution, related work and verification details.
+\sub{How to read this guide}
+Pages 2--3 explain the lower bounds and induction. Pages 4--14 describe the most involved local construction. Pages 15--19 give the precise statement, examples, the small lengths and the verification procedure. Some arguments are summarised. The complete proof is in the Lean files.
 \file{For a direct statement on finite vertex sets, see \texttt{WildCycles.Finish.finite} in \texttt{FormulaXVII.lean}. Page 15 gives the exact quantifiers and a worked example.}
 
 \sect{01 \enspace / \enspace MODEL AND LOWER BOUNDS}{Why each term is necessary}
@@ -82,37 +80,30 @@ From odd order delete the unmatched vertex. From even order delete any vertex. T
 \key{A useful boundary check is \(\RM(C_3,C_4)=4<5=\RM(C_3,C_3)\). On four vertices the ordinary edges form two edge-disjoint perfect matchings. In the \((3,4)\) problem, any two ordinary red edges sharing a vertex complete a red triangle with a wild edge. If there is no red triangle, one whole ordinary matching is blue, giving a blue four-cycle with the wild matching.}
 \file{\texttt{WMCore.lean} defines \texttt{Game}, \texttt{Tour} and \texttt{Exact}. See \texttt{all\_lowers} in \texttt{WMSmall.lean}, and \texttt{Labels.least\_iff} in \texttt{LabelsXVII.lean}.}
 
-\sect{02 \enspace / \enspace GLOBAL REDUCTION}{The five families and the blue ring}
-\prophead{Reduction used here.} By the earlier global reduction, it suffices to rule out the following obstruction for \(s\ge15\) in the five families listed below. Here \(k=\lceil s/3\rceil\), \(m=t-1\), \(d=s-2k\), \(u=m-k-2d\).
-\begin{center}
-\begin{tabular}{@{}cccccc@{}}
-\toprule
-\((s,t)\)&\((3k,3k+1)\)&\((3k,3k+2)\)&\((3k-1,3k-1)\)&\((3k-1,3k)\)&\((3k-2,3k-2)\)\\
-\midrule
-\((k-d,u)\)&\((0,0)\)&\((0,1)\)&\((1,0)\)&\((1,1)\)&\((2,1)\)\\
-\bottomrule
-\end{tabular}
-\end{center}
-More precisely, if the full formula fails we may take an obstruction on \(n=m+k\) vertices with a blue cycle \(U\) of length \(m\). Every vertex of \(U\) has a matching partner somewhere on the board. There is no blue \(C_{m+1}\) and no red \(C_{2k+d}\).
-
-Let \(D\) be the largest number of blue neighbours on \(U\) of a vertex outside it, attained by \(x\). The reduction takes a maximiser over eligible rings as well. Put \(g=D-d\) and \(w=m-2D\). The inequalities available in the reduced problem are
+\sect{02 \enspace / \enspace GLOBAL REDUCTION}{Choosing the cycle and the outsider}
+Induct on \(s+t\), using the small rows for \(s\le9\). For \(10\le s\le t\) put \(n=F(s,t)\), \(m=t-1\). In this part of the proof \(k=n-m\) counts outsiders. It equals \(\lceil s/3\rceil\) except when \(s=t\) is divisible by three, when it is one larger. Set
 \[
- \begin{gathered}
- n=m+k,\quad m=2D+w=k+2d+u,\quad D=d+g,\\
- k\ge5,\quad k-2\le d\le k,\quad 1\le g<k,\quad u\in\{0,1\},\\
- D\ge k,\qquad D-w\ge2,\qquad \lfloor m/3\rfloor\le d+u.
- \end{gathered}
+ d=s-2k,\qquad u=m-k-2d.
 \]
-The earlier argument used a further degree bound to exclude \(w=0\). We will prove the local extension for every integer \(w\ge0\) under the displayed conditions. This also covers the two cases with \(s=15\) directly.
+The formula gives \(4\le k\), \(2\le d\le k\le d+3\), \(u\ge0\), and \(2k+d\le m+1\). If \(k=d+3\), then \(u=2\).
 
-\key{We shall normally use every outsider, \(D\) vertices of the ring called anchors, and \(e=k-g\) further ring positions. The identities
+\sub{The extremal choice}
+On the largest even prefix of the board the matching is perfect. Its size is at least \(F(\min(s,t-1),\max(s,t-1))\). If the red target is absent, induction gives a blue \(m\)-cycle there. Call any blue \(m\)-cycle eligible if all its vertices have partners somewhere on the board.
+
+Choose an eligible cycle \(U\) and outsider \(x\) maximising the number \(D\) of its blue neighbours on \(U\). Every other eligible cycle has the same upper bound for every outsider. No two contacts are consecutive, so \(2D\le m\).
+
+\sub{Which part of the proof follows}
+For \(D\le d\) use the sparse and short-path arguments of \fn{Direct.low}. For \(D>d\) the same path method closes if \(2D+d+2\le m\) and \(D+k+d\le m\). Otherwise the proof splits at \(u=3\). The long rings and several boundary geometries are handled in \fn{Direct.lean} by earlier local lemmas. Page 16 illustrates the boundary arithmetic.
+
+\key{Pages 4--14 treat the remaining branch of \fn{shortRing}. Put \(g=D-d\) and \(w=m-2D\). The additional conditions are
 \[
- k+u=w+2g,\qquad e=w+g-u<D,\qquad D+k+e=2k+d
+\begin{gathered}
+d\ge3,\quad k\le d+2,\quad u\in\{0,1\},\quad 1\le g<k,\\
+D\ge k,\quad D-w\ge2,\quad \lfloor m/3\rfloor\le d+u.
+\end{gathered}
 \]
-explain both the target length and the budget of positions.}
-\sub{Where the reduction is proved}
-The global arguments in the Lean sources include construction of the ring, the small rows and the degree bounds. See \texttt{CaseIXVI.lean} and \texttt{CaseIIXVI.lean} for Cases I and II. The implication from the local extension to the global formula needs no inductive assumption about another unresolved pair.
-\file{\texttt{Track.last\_window} in \texttt{LastBoundXIII.lean}, \texttt{Finish.parameters} and \texttt{Finish.sufficient} in \texttt{ReductionXV.lean}.}
+Here \(k+u=w+2g\). We aim to use \(D\) anchors, \(k\) outsiders and \(e=k-g=w+g-u<D\) other positions. Their sum is \(2k+d=s\).}
+\file{\fn{Shorter.lean}, \fn{Direct.maximum}, \fn{Direct.extend}, \fn{Direct.step}, \fn{Finish.Window}.}
 
 \sect{03 \enspace / \enspace LOCAL GEOMETRY}{What a missing blue cycle forces}
 Orient \(U\), write \(i^+\) for the next vertex, and let \(B_y\) be the blue neighbours on \(U\) of each outsider \(y\). With the maximiser \(x\) on page 3 put
@@ -198,7 +189,7 @@ If \(B>0\), one more ordinary step would leave \(B-1\) reserve steps. If it fail
 \sub{Case II \quad \(q+u>g\)}
 Put \(v_0=q+u-g\). Book as many direct sides as possible, up to two, and \(\alpha=2-\min(2,M)\) indirect ones. The budget before the late connectors is \(R=w+1-v_0\). If \(R\le\alpha\), use \(p+d+1-\alpha\) anchors and insert the ordinary vertices in distinct gaps on a path between the specified anchors.
 
-Otherwise seek \(R-\alpha\) steps on the \(p\) vertices. Now \(L=g+\alpha+v-v_0\). For \(v>v_0\), (2) gives \((g+\alpha)(v_0+1)\le M+\alpha\le v_0+g-u+\alpha\). This forces \(g=1\), \(\alpha=u=0\), \(M=q\). A rich vertex breaks equality. At \(v=v_0\) switch a direct side to a fresh position of \(H\) if possible. Failure adds at least \(D-w+v\) unseen positions to (1). Thus \((g+\alpha)v+D-w\le M+\alpha\), contradicting \(D-w\ge2\) and \(M\le v+g-u\). When no side is direct, \(M=0\), \(\alpha=2\), and (2) forces \(g=v=1\). Exposure again breaks equality. The detailed switch is in Note XVI, page 6.
+Otherwise seek \(R-\alpha\) steps on the \(p\) vertices. Now \(L=g+\alpha+v-v_0\). For \(v>v_0\), (2) gives \((g+\alpha)(v_0+1)\le M+\alpha\le v_0+g-u+\alpha\). This forces \(g=1\), \(\alpha=u=0\), \(M=q\). A rich vertex breaks equality. At \(v=v_0\) switch a direct side to a fresh position of \(H\) if possible. Failure adds at least \(D-w+v\) unseen positions to (1). Thus \((g+\alpha)v+D-w\le M+\alpha\), contradicting \(D-w\ge2\) and \(M\le v+g-u\). When no side is direct, \(M=0\), \(\alpha=2\), and (2) forces \(g=v=1\). Exposure again breaks equality. The switch is detailed in \fn{CaseIIXVI.lean}.
 \sub{The two smallest widths when \(q\ge1\) and \(q+u\le g\)}
 Write \(B=g-q-u\). If \(B>0\) and \(w\le1\), reserve \(B\) ordinary pairs and spend \(w\) ordinary steps. At \(w=1\) a stall in (2) forces \(M=q+u\), so a rich active vertex breaks equality. Now choose two indirect assignments and use \(B-1\) reserve steps. If \(B=0,w=1\), just choose the two indirect assignments. If \(i\) ordinary steps precede these assignments, then \(|H\cap J|-i\ge D-w-M-i\ge2\) by \(d\ge3\), \(M\le q\) and \(i\le B\).
 
@@ -368,9 +359,9 @@ Give each path score equal to its number of anchor sides minus one. The scores a
 The short constructions on page 7 already close on their chosen anchors. For every other construction, pair paths of opposite score and join across one anchor side. Each combined path has score zero. Orient the remaining paths with an anchor on the left, concatenate them in red and close from the last end to the first. Distinctness follows from disjointness and use of each vertex just once. The result is a red simple cycle of length \(D+k+e=2k+d=s\).
 
 \key{\textbf{The logical conclusion.} Cases III and IV prove \texttt{Prepared.general} for \(w\ge2\). Page 7 supplies widths zero and one, giving \texttt{Prepared.unrestricted}. For any prepared instance with \(1\le q\), \(q+u\le g\) and no blue \(C_{m+1}\), this produces a red \(C_{2k+d}\). Cases I and II remove the two restrictions on \(q\).}
-\sub{Two routes to the exact formula}
-The theorem \texttt{extension} proves the full \texttt{LocalExtension} proposition. Applying \texttt{sufficient} rules out the obstruction on page 3 and combines the upper and lower bounds. As a cross-check, \texttt{solveWindow} also discharges the narrower hypothesis of \texttt{sufficient16}. Both routes give \texttt{FullFormula}. Relabelling and colour exchange give the result for arbitrary matchings in either order.\donepf
-\file{\texttt{Scene.settle}, \texttt{Deck.close}, \texttt{Prepared.unrestricted}, \texttt{extension}, \texttt{verified}, \texttt{viaRestricted}.}
+\sub{The route to the exact formula}
+The theorem \fn{extension} proves \fn{LocalExtension} in \fn{EarlyExtensionXVII.lean}. The hypotheses in \fn{Window} come from the final branch of \fn{Direct.shortRing}. This closes the last case in \fn{Direct.extend}. Induction in \fn{Direct.formula} combines this with the small rows and the lower bounds. Relabelling and exchanging colours give the result in either order.
+\file{\fn{Scene.settle}, \fn{Deck.close}, \fn{Prepared.unrestricted}, \fn{Direct.formula}, \fn{Finish.verified}.}
 
 \sect{14 \enspace / \enspace THE EXACT STATEMENT}{A finite graph formulation}
 Use vertices \(\{0,\dots,n-1\}\), denoted by \fn{Fin n}. A colouring is a pair of symmetric loopless relations \(R,B\) on this set. Every pair of distinct vertices belongs to at least one relation. Write \(W=R\cap B\).
@@ -392,7 +383,7 @@ The closing edge occurs when \(i=m-1\). This definition allows arbitrary chords.
 \item For each \(\ell<n\) there exists a legal colouring on \(\ell\) vertices with neither \(\mathcal C_s(R)\) nor \(\mathcal C_t(B)\).
 \end{enumerate}}
 \sub{A complete block of the former exceptions}
-Taking \(k=7\) in the five families on page 3 shows how the theorem works beyond all earlier finite checks.
+Here are five examples with \(\lceil s/3\rceil=7\).
 \begin{center}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
@@ -406,31 +397,97 @@ First forcing order &25&26&27&28&29\\
 For example, at \((20,21)\), use \(20+6=26\) vertices in the first lower construction on page 2. A red cycle has length at most \(18\). A blue cycle has length at most \(20\). On \(27\) vertices the theorem forces the required red \(20\)-cycle or blue \(21\)-cycle. At \((21,21)\), the exceptional diagonal formula gives \(28\).
 \file{The definitions \texttt{Colouring}, \texttt{Cycle} and \texttt{Sharp} occupy the opening of \texttt{FiniteXVII.lean}. Theorem \texttt{FiniteBoard.readout} transports both quantifiers to this formulation.}
 
-\sect{15 \enspace / \enspace VERIFICATION}{What the certificate proves}
-\sub{Inspect the statement first}
-Start with \fn{FiniteXVII.lean} and \fn{FormulaXVII.lean}. The theorem \fn{WildCycles.Finish.finite} has only the numbers \(s,t\) and the inequalities \(3\le s\le t\) as inputs. The intermediate \fn{arbitraryOrder} theorem handles either order of the lengths. Inspect \fn{LabelsXVII.lean} for relabelling and \fn{WMCore.lean} for the internal graph and cycle definitions.
 
-As a separate model check, \fn{checks/examplesXVII.py} enumerates all \(17{,}043{,}735\) colourings on boards of orders zero through eight with a fixed maximum matching. All 189 combinations of board order and target lengths in that test agree with the formula. The theorem does not use this enumeration.
+\sect{15 \enspace / \enspace SMALL ROWS}{Extending the local argument}
+For \((10,10)\) we have \((n,m,k,d,u)=(13,9,4,2,1)\). The low branch handles \(D\le2\). At \(D=3\), the inequalities \(2D+d+1\le m\le3D\) and \(k\le D+1\) allow \fn{trim\_peak}, using the bound over all eligible cycles. At \(D=4\) use \fn{penultimate\_ring}. This accounts for every possibility since \(2D\le9\). Other short lengths enter the local construction on page 3.
 
-\sub{Reproduce the check}
-From the root of the extracted archive, use Lean 4.28.0 and Python 3.10 or later. The full command regenerates the finite proof data and checks all sources. No external mathematical library is required.
+\sub{Why four outsiders suffice}
+Write \(N=q\) for the exceptional count. Of the \(k-N>0\) ordinary outsiders, one must be rich in the part of Case II that needs it. Suppose otherwise. An ordinary outsider cannot have an ordinary partner, because one of the two would be rich. The bound \fn{weakCovered} now gives
+\[
+ 0 < k-N \le N-M+u.
+\]
+The request for a rich outsider occurs only when \(M=N, u=0\) or \(N+u=2\). The former would give an upper bound of zero. In the latter we have
+\[
+ 4\le k \le 2N-M+u = 4-u-M .
+\]
+Thus \(k=4\), \(N=2\), and \(M=u=0\).
+
+The request is made only after the short construction has failed. If \(\alpha\) is the total length of the two attachment lists, this failure gives \(3=(k-N)+1>g+\alpha\). Since \(g\ge1\), we have \(\alpha<2\). The attachment rule \fn{firstDirect} makes the first list empty. If the first anchor's mate were in the available part of the ring, the rule \fn{backL} would put it in this empty list. The mate must therefore be outside and the anchor contributes to \(M\), contradicting \(M=0\).
+
+\sub{Four applications}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\((s,t)\)&\(m\)&\(k\)&\(d\)&\(D\)&\(g\)&\(w\)&\(u\)\\
+\midrule
+\((11,11)\)&10&4&3&4&1&2&0\\
+\((12,13)\)&12&4&4&5&1&2&0\\
+\((12,14)\)&13&4&4&5&1&3&1\\
+\((14,14)\)&13&5&4&5&1&3&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows illustrate admissible inputs to the local lemma. The main induction obtains the necessary inequalities directly.
+\file{\fn{Direct.lean}, \fn{AssignXVI.lean}, \fn{SurplusXVI.lean}.}
+
+\sect{16 \enspace / \enspace FINITE ARGUMENTS}{Short rows and paired paths}
+\sub{An order on the matched pairs}
+Permute the matched pairs and independently reverse the two ends of any pair. This transports a colouring to an equivalent one, with any unmatched vertex fixed. The inverse permutation certifies injectivity, and a cycle in the new labelling pulls back to one in the original labelling.
+
+On six matched pairs, \fn{Five.fivePairs} proves that one can traverse five pairs using four intervening ordinary edges of a single colour. The proof makes finite colour choices and exhibits the required path in every branch. A normal form for the path is
+\[
+ (9,8),\ (3,2),\ (0,1),\ (5,4),\ (6,7).
+\]
+Here every bracket is a wild pair. In the symmetric problem \((9,9)\) we can exchange colours freely. In \((9,10)\) exchanging colours also interchanges the lengths, so both orientations are treated. In \((8,9)\) the unmatched vertex may be inserted between the second and third pairs.
+
+\sub{A single extension for red lengths four and five}
+For \(t\ge6\), work on a blue cycle of length \(m=t-1\) with two outsiders \(x,y\). In the absence of the required cycles, both have at most two blue contacts. Indeed, the successors of the contacts and the outsider form a red clique. For length five the possibility of three contacts needs an additional argument using the mates of the successors, given in \fn{notes/SHORT-ROWS.md}.
+
+There are at least two common red neighbours on the cycle. This follows by counting when \(m\ge6\). At \(m=5\) one outsider has a mate on the cycle, so it misses at most one position in red. Two common neighbours already give a red four-cycle.
+
+For length five call an edge between two ring vertices \(ab\) usable when \(x,a,b,y\) is a red path. Every common red neighbour must be an endpoint of every usable edge. Otherwise it closes the path. A usable matched pair exists, so all usable edges have exactly that same pair of endpoints.
+
+If \(x\) has two contacts, their successors form a red-only edge. Both successors see \(x\) in red, so neither can see \(y\) in red. Thus both are blue contacts of \(y\), which now also has two contacts. Applying the same argument to \(y\) shows that the union of the two contact sets is closed under the cyclic successor. It is nonempty but has size at most four, impossible for \(m\ge5\). Hence each outsider has at most one contact, leaving at least three common red neighbours, enough to close any usable edge.
+\file{\fn{Common.lean}, \fn{PairBases.lean}, \fn{FivePairs.lean}, \fn{OffsetPerm.lean}.}
+
+\sect{17 \enspace / \enspace THREE OUTSIDERS}{The nine-cycle row without mask tables}
+After the two bases \((9,9)\) and \((9,10)\), the same extension applies at every \(t\ge11\). Again \(m=t-1\). There are three outsiders. Let \(D\) be the largest blue contact count on the chosen cycle. The sparse argument handles \(D\le2\). Two boundary arguments explain why the extension reaches \(m=10\).
+
+\sub{Three contacts and the closing path}
+The local exchange argument gives a red path \(P=abcd\) on the ring with red edges \(xa,dy\) to distinct outsiders. The six remaining positions at \(m=10\) suffice. Each outsider sees at least three of them in red. The normal closure uses distinct common red neighbours of \(x,z\) and \(z,y\), where \(z\) is the third outsider. The lemma \fn{six\_positions} also permits changing the middle outsider when the endpoints allow it.
+
+The obstruction is an outsider \(z\) sharing no remaining red neighbour with either other outsider. Counting then splits the six positions into two triples, one red to \(x,y\), the other red to \(z\). All three outsiders have spent their entire blue allowance on blue-only edges. They see all of \(P\) in red. Every ring vertex has its mate on the ring.
+
+Choose \(q\) in the first triple with mate \(q'\) avoiding \(b,c\), and choose another member \(r\) distinct from \(q,q'\). If \(zq'\) is red, take a three-vertex subpath \(uvw\) of \(P\) avoiding \(q'\). The red cycle is \(x,q,q',z,u,v,w,y,r,x\). Otherwise \(q'\) is in the first triple and the cycle is \(x,q,q',y,a,b,z,c,d,x\).
+
+\sub{Four or five contacts}
+At four contacts remove their successors and one reserved position. If the rest contains no position shared in red by two outsiders, every remaining position sees two outsiders in blue. Consecutive positions would allow a blue insertion. Thus \(2(m-5)\le m\). At equality these five positions alternate around the decagon. This forces the four-contact arrangement analysed in \fn{FanFour.lean}. Five contacts themselves alternate at \(m=10\), giving the second matching argument in \fn{FanFive.lean}. Both use explicit short cycles. The remaining lengths and degrees are treated by the common construction.
+\file{\fn{Next.lean}, \fn{Splice.lean}, \fn{Isolated.lean}, \fn{Decagon.lean}, \fn{notes/NINE.md}.}
+
+\sect{18 \enspace / \enspace VERIFICATION}{What is checked}
+\sub{The public theorem}
+The theorem \fn{WildCycles.Finish.finite} takes only the lengths and the inequalities \(3\le s\le t\). See \fn{FiniteXVII.lean} for the definitions. The file \fn{audit/FixedMatching.lean} shows that we can prescribe any maximum matching at a smaller order before choosing an avoiding colouring. It normalises the prescribed matching by transpositions and transports a witness along the resulting permutation.
+
+\sub{A seven-vertex check}
+Take \(A=\{0,1,2,3,4\}\), \(B=\{5,6\}\), and give \(06,15,24\) both colours. All other edges within \(A\) are red, and every remaining edge is blue. In red, the two vertices of \(B\) each have degree one. A red cycle lies in \(A\), so has length at most five.
+
+In blue, at most four distinct edges of any cycle are incident with \(B\), even allowing both \(06\) and \(15\). A six-cycle would need two distinct blue edges within \(A\), but only \(24\) is present. The proof in \fn{audit/K7.lean} uses precisely the public cycle and colouring definitions.
+
+\sub{Reproducing the proof}
+Use Lean 4.28.0 and Python 3.10 or later. Run the following commands at the root of the archive. The optional enumeration also needs a C++17 compiler.
 \begin{center}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Purpose & Command\\
 \midrule
 Check the archived files & \fn{sha256sum -c SHA256SUMS}\\
-Only the uniform local step & \fn{python3 checks/localXVII.py}\\
-Local step with fresh replay & \fn{python3 checks/localXVII.py --replay}\\
-Complete theorem & \fn{JOBS=2 bash verify.sh}\\
+Compile the proof and audit & \fn{JOBS=2 bash verify.sh}\\
+Independent enumeration & \fn{sh audit/run.sh}\\
+Sensitivity to changed definitions & \fn{python3 audit/negative.py}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The full run has 1,002 Lean modules. It uses the inherited finite proofs for small lengths. For the large fourteenth-row computation, the decoder submits ordinary proof terms to Lean. The check includes a valid example and a corrupted cycle with one vertex repeated. The latter must be rejected. The separate numerical tests for rows 17 and 18 from Note XVI play no role in this proof.
+The main proof has no external proof trees. The audit checks the three-label version with the wild edge count stated explicitly. The arithmetic comparison with the classical formula depends on a separate classical theorem for its interpretation as a comparison of Ramsey numbers.
 
-\sub{Scope of the result}
-The theorem dependencies reported by Lean for the final formula are propositional extensionality, classical choice and quotient soundness. The audit checks 798 distinct dependency reports and the final statements. The short build extracts local declarations and checks the extension argument in isolation. The complete build checks the global reduction, finite bases, both bounds and relabelling together.
-
-A reader should check the model against the intended problem before drawing conclusions beyond it. This note makes no priority claim. The proof was produced with AI. Independent review is pending.
-\file{See \texttt{records/Lean-XVII.txt}, \texttt{records/Uniform-XVII.txt} and the archive's \texttt{README.md}.}
+The listed dependencies of the final result are propositional extensionality, classical choice and quotient soundness. The project was developed with AI. This guide makes no claim of priority or independent peer review.
 \end{document}

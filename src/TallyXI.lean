@@ -2,13 +2,12 @@ import ScreenXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem credit {U : Nat}
     (scale : k+U=w+2*r) (six : 6≤U) (rr : U≤r) (hq : 1≤q) (alpha : a≤2)
@@ -89,5 +88,4 @@ theorem packed {U : Nat}
     (fun _ h => R.bx _ (px _ (yp _ h))) (fun _ h t => R.av _ h t.1)
     (fun _ h t => R.vx _ t.1 (px _ (yp _ h))) R.red (fun _ t => rich _ (yp _ t))
   exact ⟨g,rg,hh,e,row.mapPred (fun _ t => t.imp_left (fun h => h.imp_right (yp _))),rest⟩
-#print axioms Track.packed
 end WildCycles.Track

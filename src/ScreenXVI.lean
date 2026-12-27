@@ -7,7 +7,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 
-open Folds Track
+open Folds
 
 structure Scene (G : Game n) (A P V Q H : Nat → Prop)
     (p q : List Nat) (k D N w M : Nat) : Prop where
@@ -124,7 +124,4 @@ theorem Scene.change (o : Scene G A P V Q H p q k D N w M)
   refine ⟨d,by omega,g.move ?_⟩
   apply List.perm_iff_count.mpr;intro v;simp only [List.count_append,List.count_cons,List.count_nil];omega
 
-#print axioms Finish.Scene.close
-#print axioms Finish.Scene.fixed
-#print axioms Finish.Scene.change
 end WildCycles.Finish

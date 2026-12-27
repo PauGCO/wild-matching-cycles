@@ -1,49 +1,10 @@
+import Overlap
 import NextWalks
-import EightCases
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 namespace WildCycles.Split.Next
 open Eight
 variable {n k D m a b c d e u v w x y z : Nat} {G : Game n} {P Q X A V : Nat → Prop}
-theorem shared (vv : Picks 7 V)
-    (miss : ∀u,X u → Covered 4 (Missing G A V u)) (hx : X x) (hy : X y) (hz : X z) :
-    ∃v,V v ∧ ((G.red v x ∧ G.red v y) ∨ (G.red v x ∧ G.red v z) ∨
-      (G.red v y ∧ G.red v z)) := by
-  obtain ⟨f,hf,inj⟩ := vv
-  let L := Used f 7
-  let N := fun t v => L v ∧ G.red v t
-  have inside : ∀v,L v → V v := by rintro _ ⟨i,hi,rfl⟩;exact hf _ hi
-  have stock : Picks 7 L := ⟨f,fun i hi => ⟨i,hi,rfl⟩,inj⟩
-  have two : ∀u,X u → Picks 3 (N u) := by
-    intro u hu
-    apply picks_mono (drop_set (p:=3) stock (miss u hu) (by decide)) (Nat.le_refl _)
-    rintro v ⟨h,g⟩
-    exact ⟨h,G.rsymm _ _ (Classical.byContradiction (fun e => g ⟨.inr (inside _ h),e⟩))⟩
-  apply Classical.byContradiction
-  intro no
-  have a : Sep (N x) (N y) := fun v h g => no ⟨v,inside _ h.1,.inl ⟨h.2,g.2⟩⟩
-  have b : Sep (fun v => N x v ∨ N y v) (N z) := by
-    rintro v (h|h) g
-    · exact no ⟨v,inside _ h.1,.inr (.inl ⟨h.2,g.2⟩)⟩
-    · exact no ⟨v,inside _ h.1,.inr (.inr ⟨h.2,g.2⟩)⟩
-  have p := picks_join (W:=fun v => N x v ∨ N y v) (two _ hx) (two _ hy) a
-    (fun _ h => .inl h) (fun _ h => .inr h)
-  have excess := picks_join (W:=L) p (two _ hz) b
-    (fun _ h => h.elim And.left And.left) (fun _ h => h.1)
-  obtain ⟨v,h,g⟩ := has_extra excess (used_cov f 7) (by decide)
-  exact g h
-
-theorem shareNext (size : Picks 8 V) (miss : ∀j,X j → Covered 4 (Missing G A V j))
-    (hx : X x) (hy : X y) (hz : X z) (u : Nat) :
-    ∃v, v≠u ∧ Share G V x y z v := by
-  let W := fun v => V v ∧ v≠u
-  have cap : ∀j,X j → Covered 4 (Missing G A W j) := by
-    intro j h
-    apply restrict_cov (miss _ h)
-    exact fun _ t => ⟨t.1.imp_right And.left,t.2⟩
-  obtain ⟨v,⟨hv,ne⟩,s⟩ := shared (drop_set size (one_cover u) (by decide)) cap hx hy hz
-  exact ⟨v,ne,hv,s⟩
-
 variable (R : Regions G A V X D) (big : 4≤D)
     (hx : X x) (hy : X y) (hz : X z) (xy : x≠y) (xz : x≠z) (yz : y≠z)
     (rx : ∀v,A v → G.red v x)
@@ -79,7 +40,7 @@ include rz
 theorem one_indirect (ind : Contact G A V y)
     (miss : ∀v,X v → Covered D (Missing G A V v))
     (pool : ∀a,A a → V (mate a) ∨ mate a=y)
-    (small : D=4 → Picks 8 V) : Has n 9 G.red := by
+    (small : D=4 → Spare G V x y z) : Has n 9 G.red := by
   obtain ⟨a,ha,hu,uy⟩ := ind
   have au := (G.pair (R.ba _ ha) (R.bv _ hu) (has_mate _)).1
   obtain ⟨b,⟨hb,by'⟩,ba⟩ := Seven.avoid R (by omega) hy (miss _ hy) (b:=a) (fun a h _ => pool a h)
@@ -89,7 +50,7 @@ theorem one_indirect (ind : Contact G A V y)
   · have byy := G.rsymm _ _ t
     by_cases eq : D=4
     · obtain ⟨v,vu,hv,⟨vx,vy⟩|⟨vx,vz⟩|⟨vy,vz⟩⟩ :=
-        shareNext (small eq) (by rwa [eq] at miss) hx hy hz (mate a)
+        small eq (mate a)
       · exact startXY R (by omega) ha hb hc hu hv hx hy hz ab ac bc vu.symm xy xz yz au (rx _ hb) (rz _ hb) (rz _ hc) uy vx vy
       · exact startXZ R (by omega) ha hb hc hu hv hx hy hz ab ac bc vu.symm xy xz yz au (rx _ hb) byy (rz _ hc) uy vx vz
       · exact startYZ R (by omega) ha hb hc hu hv hx hy hz ab ac bc vu.symm xy xz yz au (rx _ hb) (rz _ hb) (rx _ hc) uy vy vz

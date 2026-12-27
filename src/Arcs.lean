@@ -18,9 +18,6 @@ structure Row (P : Nat → Prop) (l : Nat) (f : Nat → Nat) : Prop where
   mem : ∀ i, i < l → P (f i)
   inj : ∀ i j, i < l → j < l → f i = f j → i = j
 
-theorem Row.first {f : Nat → Nat} (h : Row P L f) (le : k ≤ L) : Row P k f :=
-  ⟨fun i hi => h.mem i (by omega),fun i j hi hj => h.inj i j (by omega) (by omega)⟩
-
 theorem Row.mapPred {f : Nat → Nat} (h : Row P L f)
     (pq : ∀ u, P u → Q u) : Row Q L f :=
   ⟨fun i hi => pq _ (h.mem i hi),h.inj⟩

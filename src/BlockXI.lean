@@ -1,8 +1,9 @@
-import FixedXI
+import ChainXI
+import SaturatedX
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Folds
-open Split Critical Degree
+open Split Degree
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
@@ -60,12 +61,6 @@ theorem twice (g : Nat → Nat) (j v : Nat) : turn g j (turn g j v)=v := by
   · have t : Double g j (mate v) := by unfold Double;rw [mate_back];exact Or.symm h
     simp only [turn,if_pos h,if_pos t,mate_back]
   simp only [turn,if_neg h]
-
-theorem turns (g : Nat → Nat) (j : Nat) {a b : Nat} (h : turn g j a=turn g j b) : a=b := by
-  simpa only [twice] using congrArg (turn g j) h
-
-theorem atom_same (g : Nat → Nat) (j v : Nat) : Atom g j v v := .inl rfl
-theorem atom_next (g : Nat → Nat) (j v : Nat) : Atom g j v (turn g j v) := .inr rfl
 
 theorem atom_symm (h : Atom g j x y) : Atom g j y x := by
   rcases h with rfl|rfl
@@ -192,6 +187,4 @@ theorem raw (c : Count a (Paid g j S)) (all : ∀v,Back g j v → S v) : Count (
 
 end Units
 
-#print axioms Folds.Units.walk
-#print axioms Folds.Units.unit_cost
 end WildCycles.Folds

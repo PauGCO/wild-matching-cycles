@@ -1,6 +1,6 @@
+import Access
 import SevenWalks
 import Turn
-import SevenAccess
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 namespace WildCycles.Split.Seven

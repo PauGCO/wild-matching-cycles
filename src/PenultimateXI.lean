@@ -1,8 +1,10 @@
-import PeaksXI
+import FlanksXI
+import InnerXI
+import PoolXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -84,8 +86,6 @@ theorem penultimate
   exact join_return R px qx pq pos limq (by omega) row poor left right zu
     (finish_body R avail px left right ab good lim (by omega) (by omega) limq small)
 
-#print axioms Track.penultimate
-
 theorem penultimate_ring
     (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
     (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
@@ -149,5 +149,4 @@ theorem penultimate_ring
   · rintro _ _ rfl rfl ne;exact False.elim (ne rfl)
   rintro _ _ _ _ rfl;exact sy
 
-#print axioms Track.penultimate_ring
 end WildCycles.Track

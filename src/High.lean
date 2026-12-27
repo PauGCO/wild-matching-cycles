@@ -138,23 +138,4 @@ end Split
 open Split
 variable {n m s : Nat} {G : Game n}
 
-def highCap (s : Nat) := max (s-thirds s-1) (max 5 ((s+3)/2))
-
-theorem improved_mask (hs : 7 ≤ s) (no : ¬ Has n s G.red)
-    (c : Tour n m G.blue) (room : m+thirds s ≤ n) (stuck : Stuck G c)
-    (caseH : ¬ Has n (m+1) G.blue ∨ 2*s+2 ≤ m) :
-    ∀ y, c.Out y → Covered (highCap s) (Mask G c y) := by
-  obtain ⟨D,sml,bnd,w⟩ := largest c (fun _ hz => mask_bound (by omega) no c stuck hz)
-  have le : D ≤ highCap s := by
-    unfold highCap
-    apply Nat.le_of_not_gt
-    intro l
-    obtain ⟨x,hx,p⟩ := w.resolve_left (by omega)
-    have h : ¬ Has n (m+1) G.blue ∨ 2*(D+(s-D))+2 ≤ m := by
-      rwa [show D+(s-D)=s by omega]
-    have red := high_cycle c stuck hx p bnd (r:=s-D) (by omega) (by omega) (by omega) h
-    rw [show D+(s-D)=s by omega] at red
-    exact no red
-  exact fun y hy => (bnd y hy).weaken le
-
 end WildCycles

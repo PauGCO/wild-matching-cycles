@@ -1,4 +1,6 @@
+import FirstEndXVI
 import SpareXVI
+import ThreeXVI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -7,7 +9,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {M α L v₀ H₀ N : Nat} {H Q X : Nat → Prop} {l₁ l₂ t₁ t₂ : List Nat} {d₀ : Int}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
-open Critical Degree Folds Track
+open Degree Folds Track
 
 /-- Two indirect assignments can wait until all ordinary operations are
 complete. This argument works for either amount of spare ordinary matching. -/
@@ -120,5 +122,4 @@ theorem Prepared.spacious (o : Prepared G C A P V Q H p q k D N w M u)
   simp only [List.count_cons,List.count_append,List.count_nil] at *
   omega
 
-#print axioms Finish.Prepared.spacious
 end WildCycles.Finish

@@ -1,8 +1,10 @@
+import Access
+import Alternating
 import TipXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -119,6 +121,4 @@ theorem loose_augment (rf : Row X (j+1) f) (rg : Row U j g) (edges : Links G j f
   obtain ⟨v,h,nh⟩ := has_extra excess (cap _ ha) (by omega)
   exact nh h
 
-#print axioms Track.loose_augment
-#print axioms Track.strict_augment
 end WildCycles.Track

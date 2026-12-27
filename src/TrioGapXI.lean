@@ -1,8 +1,9 @@
-import TrioXI
+import ArmsXI
+import MixedXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -63,5 +64,4 @@ theorem trio_gap
   exact ⟨j,g,by unfold j;omega,rg,by
     rw [show 4+(2*4-2)-(2-1+(1+(1-1))+(l-1))=4+3+j by unfold j;omega];exact arc⟩
 
-#print axioms Track.trio_gap
 end WildCycles.Track

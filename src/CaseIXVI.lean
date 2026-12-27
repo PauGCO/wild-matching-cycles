@@ -1,4 +1,8 @@
+import CriticalChoices
 import FirstEndXVI
+import HarvestXVI
+import ReductionXV
+import SpokesXI
 set_option autoImplicit false
 set_option maxHeartbeats 5500000
 namespace WildCycles.Finish
@@ -7,7 +11,7 @@ variable {n b c a j k i l u v x y z f g e r w B m D : Nat} {G : Game n}
   {p q s h t : List Nat} {P V J Y A : Nat → Prop} {R : Adj}
 variable {C : Tour n m G.blue} {I : Nat → Prop} {d : Nat}
 
-open Critical Degree Folds Track
+open Degree Folds Track
 
 /-- Case I of the local extension: no exceptional outsider. -/
 theorem firstCase (W : Window n m k d D g w u)
@@ -83,7 +87,4 @@ theorem everyPeak (W : Window n m k d D g w u)
   intro neg
   exact abs (firstCase W H top hx peak no (fun y z => neg ⟨y,z⟩))
 
-#check firstCase
-#print axioms Finish.firstCase
-#print axioms Finish.everyPeak
 end WildCycles.Finish

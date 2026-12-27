@@ -2,12 +2,11 @@ import DistinctXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem counted (C : Board (Paint G W) A P V F L p B h a b)
     (H : Frame (Paint G W) A P V F L j f e g) (ends : Ends f L a b)
@@ -34,7 +33,6 @@ theorem counted (C : Board (Paint G W) A P V F L p B h a b)
     exact ⟨fun i => g (l i),fun i hi => ⟨(mem _ hi).2,_,(mem i hi).1,rfl⟩,
       fun i z hi hz h => inj _ _ hi hz (H.S.ways.inj _ _ (mem _ hi).1 (mem _ hz).1 h)⟩
   exact count_le (picks_join both old (fun _ l r => l.2 r.2) (fun _ t => t.1) (fun _ t => t.1)) C.pool
-
 
 theorem counted_both (C : Board (Paint G W) A P V F L p B h a b)
     (H : Frame (Paint G W) A P V F L j f e g) (ends : Ends f L a b)
@@ -67,5 +65,4 @@ theorem counted_both (C : Board (Paint G W) A P V F L p B h a b)
   have z := counted C (rev H) flip mw wp vw ha hb bad ok act high cv wc.1
   omega
 
-#print axioms Track.counted_both
 end WildCycles.Track

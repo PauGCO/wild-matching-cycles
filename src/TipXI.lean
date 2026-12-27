@@ -1,13 +1,12 @@
-import FourLowXI
+import Turn
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem to_end (rf : Row X (j+1) f) (rg : Row U j g) (edges : Links G j f g)
     (il : i<j) (ha : X a) (newA : ¬ Used f (j+1) a)
@@ -67,5 +66,4 @@ theorem direct_end (rf : Row X (j+1) f) (rg : Row U j g) (edges : Links G j f g)
     if_pos (show t+1<j+1 by omega)]
   exact edges _ (by omega)
 
-#print axioms Track.to_end
 end WildCycles.Track

@@ -1,8 +1,8 @@
-import ThirdXI
+import JamXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -63,5 +63,4 @@ def Opened (G : Game n) (A P V F : Nat → Prop) (L j b y : Nat) :=
   ∃u z, (A u ∨ P u) ∧ V z ∧ G.red y z ∧ G.red u z ∧
      Fit G A P (fun v => V v ∧ v≠z) F L j u b
 
-#print axioms Track.rotate_first
 end WildCycles.Track

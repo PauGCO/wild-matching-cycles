@@ -1,13 +1,15 @@
 import AllArmsXI
+import ArmsXI
+import FlanksXI
+import InnerXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
 
 theorem odd_easy
     (scale : k+3=w+2*r) (rr : 3≤r) (alpha : a≤2)
@@ -115,8 +117,6 @@ theorem odd_split
   exact join_return R px qx pq pos limq (by omega) row poor left right zu
     (finish_body R avail px left right ab good lim (.inl large) (by omega) limq small)
 
-
-#print axioms Track.odd_split
 theorem third_ring
     (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue)
     (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
@@ -179,5 +179,4 @@ theorem third_ring
   · rintro _ _ rfl rfl ne;exact False.elim (ne rfl)
   rintro _ _ _ _ rfl;exact sy
 
-#print axioms Track.third_ring
 end WildCycles.Track

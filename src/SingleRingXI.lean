@@ -1,13 +1,14 @@
+import ArmsXI
+import InnerXI
 import SingleArmsXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
-
 
 theorem single_return
     (no : ¬ Has n (m+1) G.blue) (ring : ∀v,V v → InTour c v)
@@ -110,6 +111,4 @@ theorem single_ring
       cost good stock iso scale rfl lim size mv slope hx many clean outside
       (fun a h f => (off a h f).1.1) (by omega) rr large left right ab)
 
-#print axioms Track.single_return
-#print axioms Track.single_ring
 end WildCycles.Track

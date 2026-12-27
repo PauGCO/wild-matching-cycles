@@ -1,10 +1,8 @@
-import TenthGlobal
+import WMCore
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 namespace WildCycles.Degree
-open Split Critical
 variable {n m k i j x y z u v s t a b d r p q : Nat} {J : Game n} {P Q W : Nat → Prop} {f : Nat → Nat}
-
 
 def Replaces (c C : Tour n m J.blue) (a x : Nat) : Prop :=
   C.Out a ∧ InTour C x ∧ (∀v,InTour c v → v≠a → InTour C v) ∧
@@ -132,6 +130,4 @@ theorem displace (c : Tour n m J.blue) (hx : c.Out x) (stop : Stuck J c)
   · exact .inl ⟨_,rot_lt hi ht,rfl⟩
   exact .inr eq
 
-#print axioms Degree.displace_zero
-#print axioms Degree.displace
 end WildCycles.Degree

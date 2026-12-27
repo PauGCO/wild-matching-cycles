@@ -2,7 +2,7 @@ import BalanceXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -74,5 +74,4 @@ theorem jam_all (rf : Row X (j+1) f) (rg : Row U j g) (edges : Links G j f g)
   apply Classical.byContradiction;intro no
   rw [←endF] at r
   exact final (direct_end rF rH es ha unused h (fun u => no ((same v).mpr u)) r q)
-#print axioms Track.jam_all
 end WildCycles.Track

@@ -1,8 +1,9 @@
-import RescueXI
+import AssistXI
+import ScreenXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -94,5 +95,4 @@ theorem distinct_hit (C : Board (Paint G W) A P V F L p B h a b)
   exact ⟨fun h => False.elim (nx h),fun h => False.elim (hl.2.2 h),
     fun _ => ⟨nx,hl.2.2⟩,fun _ => loose⟩
 
-#print axioms Track.distinct_hit
 end WildCycles.Track

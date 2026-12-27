@@ -1,8 +1,9 @@
 import FixedXVII
+import SlideXVII
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds Track
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -109,5 +110,4 @@ theorem Prepared.minimumPairs (f0 : Prepared G C A P V Q H p q k D N w M u)
   · exact hv.1
   exact (List.mem_append.mp e).elim (src _) (fun h => (st.positions _ h).1)
 
-#print axioms Finish.Prepared.minimumPairs
 end WildCycles.Finish

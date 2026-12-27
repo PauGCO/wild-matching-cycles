@@ -1,8 +1,8 @@
-import MixedXI
+import SpokesXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
@@ -80,6 +80,4 @@ theorem extra_contacts {E : Nat}
   exact ⟨pv,fun h => R.vx _ mv (px _ (wp _ (mw _ h))),
     better vc (px _ pv) ring (top _ (px _ pv)) mv⟩
 
-#print axioms Track.one_empty
-#print axioms Track.extra_contacts
 end WildCycles.Track

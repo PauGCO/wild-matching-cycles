@@ -1,13 +1,14 @@
+import FixedXI
+import Incoming
 import TrimArcXI
 set_option autoImplicit false
 set_option maxHeartbeats 9600000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
-
 
 theorem trim_paired (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=m+k)
     (many : Picks D (Mask G c x)) (top : ∀u,c.Out u → Covered D (Mask G c u))
@@ -95,7 +96,4 @@ theorem trim_peak (H : PairedRing (G:=G) c) (hx : c.Out x) (no : ¬ Has n (m+1) 
   have := hx.1
   have := hu.1
   unfold mate at bx bu;split at bx <;> split at bu <;> omega
-#check trim_peak
-#print axioms Track.trim_paired
-#print axioms Track.trim_peak
 end WildCycles.Track

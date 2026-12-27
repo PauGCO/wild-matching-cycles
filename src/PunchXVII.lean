@@ -1,3 +1,4 @@
+import LedgerXVII
 import MustXVII
 set_option autoImplicit false
 set_option maxHeartbeats 4500000
@@ -53,7 +54,6 @@ theorem Stage.noJoinAt (st : Stage G P V J p t B b a c) (sep : Sep P V)
   have vz := prop ne h e
   obtain ⟨_,_,_,f0⟩ := st.augmentAt sep vz.1 vz.2.1 (.inr ⟨vz.2.2,d,l,eq,crew⟩)
   exact stop _ _ _ _ f0
-
 
 variable {m M N F D : Nat} {C : Tour n m G.blue} {X I : Nat → Prop}
 
@@ -132,5 +132,4 @@ theorem Stage.tally (st : Stage G P V J p t B b a c) (sep : Sep P V)
   rintro rfl
   exact ⟨st.crew,st.simple,apart,cut,each⟩
 
-#print axioms Finish.Stage.tally
 end WildCycles.Finish

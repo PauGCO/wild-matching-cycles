@@ -1,15 +1,13 @@
-import MixedStartXI
+import MixedXI
 set_option autoImplicit false
 set_option maxHeartbeats 6200000
 namespace WildCycles.Track
-open Split Critical Degree Folds
+open Split Degree Folds
 variable {n m k i j x y z u v s t a b d r p q w L D h l : Nat} {G : Game n}
 variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat → Nat}
 
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B : Nat}
-
-
 
 def Flexible (G : Game n) (A : Nat → Prop) (f e g : Nat → Nat) (L j : Nat) :=
   ∃i, Ready A f e L j i ∧ ∀l,l<j → G.red (f i) (g l)
@@ -79,5 +77,4 @@ theorem can_turn (C : Board G A P V F L p B h a b) (H : Frame G A P V F L j f e 
   have z := stiff C (rev H) flip ha hb bad (fun t => no ⟨_,_,rev H,flip,t⟩) high cv wc.1
   omega
 
-#print axioms Track.can_turn
 end WildCycles.Track

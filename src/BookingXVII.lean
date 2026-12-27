@@ -1,8 +1,8 @@
-import SettleXVII
+import SurplusXVI
 set_option autoImplicit false
 set_option maxHeartbeats 6500000
 namespace WildCycles.Finish
-open Split Critical Degree Folds Track
+open Split Degree Folds
 variable {n b c a j k i l u v x y z f g e r w B m D d δ ρ σ T F M α L N : Nat} {G : Game n}
   {p q s h t o l₁ l₂ t₁ t₂ : List Nat} {P V J Y A H Q X U I Z : Nat → Prop} {R : Adj}
   {C : Tour n m G.blue} {d₀ d₁ : Int}
@@ -94,5 +94,4 @@ theorem Booking.ports (bk : Booking G A V Q N D a b x y z o s)
   have ha := (bk.full.exacts _).mp (List.mem_append.mpr (.inr e.2))
   exact (G.pair (f0.regions.ba _ ha) (f0.regions.bv _ e.1.1) (has_mate _).symm).1
 
-#print axioms Finish.Prepared.book
 end WildCycles.Finish
