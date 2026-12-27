@@ -44,6 +44,12 @@ El certificado `SevenWitness.witness` verifica la legalidad y las dos exclusione
 
 En las dos últimas cotas superiores se puede asignar a cada comodín un color ordinario arbitrario y aplicar el teorema clásico. El ciclo hallado sigue siendo válido al restaurar los comodines. Los recuentos comprueban también esas cotas sin recurrir al teorema clásico.
 
+## Comprobación del enunciado activo
+
+Desde la raíz, `python3 checks/boundary.py` compara la definición activa de `Claim` con el tipo de `WildCycles.Finish.finite`. La firma comentada de `Statement.lean` solo se conserva como referencia histórica. El script también contrasta las huellas SHA-256 de los cuatro archivos que contienen el modelo, la fórmula y los enunciados de revisión con las de v2.0.1.
+
+Las pruebas de `python3 checks/test_boundary.py` modifican copias temporales. Cambian el valor para dos triángulos de 5 a 4 en `Claim`, en el teorema y en ambos a la vez. Otra prueba excluye los triángulos de la definición de ciclo. El comando `bash verify.sh` ejecuta estas pruebas y comprueba por separado en Lean que el teorema tiene el tipo de `Claim`.
+
 ## Controles negativos opcionales
 
 Ejecuta `python3 negative.py`. En directorios temporales se comprueba que la traducción funciona con el original y deja de compilar al introducir por separado cuatro alteraciones que sí compilan por sí solas. Se excluyen los triángulos, se elimina el cierre, se permite que el vértice cero quede fuera de la condición de cobertura o se exigen ambos ciclos simultáneamente. Es una prueba de sensibilidad de esta traducción. Un fallo de compilación por sí solo no demuestra la inequivalencia matemática de dos enunciados.

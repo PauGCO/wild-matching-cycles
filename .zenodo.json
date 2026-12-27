@@ -1,0 +1,20 @@
+{
+  "title": "Wild-matching Ramsey numbers for cycles — Lean 4 proof",
+  "creators": [
+    {
+      "name": "Gallego Chacón, Pau"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "description": "Lean 4 formalization of the exact wild-matching Ramsey numbers for cycles of lengths 3 ≤ s ≤ t. The repository includes the proof, a mathematical guide and reproducible verification scripts. Pau Gallego Chacón initiated and directed the project. OpenAI’s ChatGPT and Codex developed the mathematical argument, formalization, documentation and tests. Released for independent review. The MIT License applies to the code and build files. Creative Commons Attribution 4.0 International (CC BY 4.0) applies to the documentation and verification records. See LICENSE for the file-level scope.",
+  "keywords": [
+    "Ramsey theory",
+    "graph theory",
+    "cycles",
+    "wild matching",
+    "Lean 4",
+    "formal verification"
+  ]
+}

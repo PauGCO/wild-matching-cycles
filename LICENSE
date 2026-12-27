@@ -1,12 +1,28 @@
-Review and verification permission, version 1.0
+Wild-matching Ramsey numbers for cycles
+Copyright (c) 2026 Pau Gallego Chacón, to the extent applicable
 
-To the extent that the depositor controls the relevant rights, anyone
-may download, copy, run and modify these files for verification, research
-evaluation and peer review. Please preserve this notice in review copies.
+Different components of this distribution have different licenses.
+The grants cover only rights the licensor can grant.
 
-No other permission is granted by this notice. It does not limit rights
-under applicable law, rights in third-party material, terms applicable
-to the hosting platform, or the use of mathematical ideas and results.
-The files are provided without warranty.
+MIT License (SPDX: MIT)
+    All Lean files, including proofs, scripts and inline comments,
+    all Python, shell and C++ source, and the build and repository
+    configuration files (.gitignore, .zenodo.json, lean-toolchain
+    and lake-manifest.json).
+    Full terms in LICENSES/MIT.txt
+    https://opensource.org/license/mit
 
-Project contact — Pau Gallego Chacón.
+Creative Commons Attribution 4.0 International (SPDX: CC-BY-4.0)
+    Standalone documentation, including the README files, notes,
+    TeX source and PDFs, plus the verification records in records/,
+    audit/counts.csv and SHA256SUMS, to the extent protectable.
+    Full terms in LICENSES/CC-BY-4.0.txt
+    https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution for the documentation
+    Pau Gallego Chacón, Wild-matching Ramsey numbers for cycles,
+    https://github.com/PauGCO/wild-matching-cycles, CC BY 4.0.
+    Identify the version and indicate any changes.
+
+The license texts and any third-party material retain their own terms.
+These notices do not alter any grant made with a previous version.

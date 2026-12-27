@@ -1,0 +1,328 @@
+Wild-matching Ramsey numbers for cycles, v2.0.2
+Source comparison with GitHub v2.0.1 (37df6f827e6860f2d97b2a2a18bbd7fb43bde77e)
+Checked 240 sources. All imports unchanged, all modules reachable.
+236 source files identical. Changed DisjointEndXI, NextPaths, NextWalks and a comment in WMCore.
+Source bytes match v2.0.1 for FormulaXVII, FiniteXVII, ReviewStatement, Statement and FlexibleLower.
+Checked 28,282 physical lines and 1,502,993 bytes in src.
+
+Clean build, regression checks and kernel replay
+REPLAY=1 JOBS=5 bash verify.sh
+Public definitions, active Claim, finite and review file match.
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.024s
+
+OK
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Checking WMCore
+Checking Arcs
+Checking Displace
+Checking NineRules
+Checking OffsetRules
+Checking ReductionXV
+Checking RotationXV
+Checking TagCycle
+Checking OffsetPerm
+Checking FivePairs
+Checking Seed77
+Checking Assembly
+Checking CloseXVI
+Checking Panel
+Checking Turn
+Checking Seed910
+Checking LabelsXVII
+Checking Outside
+Checking PigeonTen
+Checking RodXVI
+Checking SaturatedX
+Checking Selection
+Checking SevenWalks
+Checking FanFive
+Checking Access
+Checking Alternating
+Checking TipXI
+Checking FiniteXVII
+Checking Order
+Checking Seed99
+Checking TieSmallXI
+Checking TransferXVI
+Checking ClosePair
+Checking EndAugmentXI
+Checking EndpointPath
+Checking ExposeXVI
+Checking ForkMateXI
+Checking HeavyXI
+Checking High
+Checking Links
+Checking QuotaXVI
+Checking ReduceIX
+Checking SevenAccess
+Checking SevenCases
+Checking Anchors
+Checking Bound
+Checking ChainXI
+Checking CliqueSum
+Checking Common
+Checking FixedXI
+Checking Middle
+Checking PairSpacing
+Checking PivotXI
+Checking ReversedRingXI
+Checking SavedEdgeXI
+Checking SingleXV
+Checking BlockXI
+Checking FanFour
+Checking DisjointEndXI
+Checking JointAnchors
+Checking OffersXV
+Checking ReassignXI
+Checking WMSmall
+Checking CriticalChoices
+Checking ForestXI
+Checking JamXI
+Checking PortXVI
+Checking BalanceXI
+Checking BoxesXI
+Checking CastXVI
+Checking FirstHeavyXI
+Checking Incoming
+Checking MixedXI
+Checking NearJoinerXI
+Checking PathXI
+Checking PrivateXI
+Checking ReceiveXVI
+Checking StockXVI
+Checking TrioXI
+Checking TurnXI
+Checking ArrestXI
+Checking EqualArmsXI
+Checking ExactAnchorXI
+Checking FlexibleXI
+Checking GuardXI
+Checking LastOfferXI
+Checking LockXI
+Checking EightWalks
+Checking NextWalks
+Checking PairBases
+Checking Seed78
+Checking Seed88
+Checking Seed89
+Checking Shorter
+Checking EightPaths
+Checking Isolated
+Checking Seven
+Checking EightCases
+Checking OpenJoinXI
+Checking ResolveXVI
+Checking RoutesXI
+Checking Results
+Checking TerminalXI
+Checking TicketXI
+Checking Eight
+Checking ExposeXI
+Checking FinishXI
+Checking LastSlotXI
+Checking LowXI
+Checking NearFitXI
+Checking ScreenXI
+Checking StageXVI
+Checking TerminalFitXI
+Checking VarJoinXI
+Checking AdvanceXVI
+Checking AllowXI
+Checking BalancedXI
+Checking EqualityCountXI
+Checking NearPairsXI
+Checking PairedFreshXI
+Checking ReserveXI
+Checking RowEight
+Checking SpokesXI
+Checking TallyXI
+Checking AssistXI
+Checking FirstXVI
+Checking ExtraSpokeXI
+Checking ExtraXI
+Checking FourLowXI
+Checking InnerXI
+Checking LedgerXVII
+Checking LightXVI
+Checking LinkXI
+Checking CircuitXI
+Checking LoneTopXI
+Checking MixedLessXI
+Checking MixedStartXI
+Checking NoSplitXI
+Checking OneMateXI
+Checking Overlap
+Checking Range
+Checking TightXI
+Checking VacantXI
+Checking AnchorXVI
+Checking Decagon
+Checking DistinctXI
+Checking NextPaths
+Checking OneTapXI
+Checking OutsideXI
+Checking LongEndXI
+Checking Splice
+Checking TightLocalXI
+Checking ColdXVI
+Checking CountedXI
+Checking LongSeedXI
+Checking NextCases
+Checking PerfectPeakXI
+Checking RailXVI
+Checking RescueXI
+Checking SecondXVI
+Checking ShortPeakXI
+Checking SingleMiddleXI
+Checking ThreeBonusXI
+Checking ThreeXVI
+Checking TrimEndXI
+Checking BonusXI
+Checking BookXVI
+Checking FirstEndXVI
+Checking EvenArmsXI
+Checking HarvestXVI
+Checking LongCapXI
+Checking Next
+Checking QuotaTurnXI
+Checking TrimArcXI
+Checking AllArmsXI
+Checking CaseIXVI
+Checking IntakeXVII
+Checking LongPeakXI
+Checking RowNine
+Checking ScreenXVI
+Checking SingleBonusXI
+Checking TrimPeakXI
+Checking AssignXVI
+Checking ExtendXVII
+Checking MarkXVII
+Checking PluckXVII
+Checking SingleArmsXI
+Checking MarkEndXVII
+Checking SurplusXVI
+Checking BookingXVII
+Checking CaseIIXVI
+Checking MustXVII
+Checking SpareXVI
+Checking StallXVII
+Checking FifteenXVI
+Checking PunchXVII
+Checking ShortfallXVII
+Checking SettleXVII
+Checking SpaceXVI
+Checking FixedXVII
+Checking SlideXVII
+Checking ReserveXVII
+Checking HalfXVII
+Checking ThirdXVII
+Checking SwingXVII
+Checking AtWidthXVII
+Checking CatchXVII
+Checking ReleaseXVII
+Checking BeforeXVII
+Checking FourthXVII
+Checking EarlyExtensionXVII
+Checking ArmsXI
+Checking FlanksXI
+Checking ChainLinkXI
+Checking GrowthXI
+Checking FirstGapXI
+Checking LiftXI
+Checking NearGapXI
+Checking PoolXI
+Checking SoloGapXI
+Checking TrioGapXI
+Checking FirstThreeXI
+Checking HardXI
+Checking ThirdXI
+Checking SingleRingXI
+Checking NearXI
+Checking EvenManyXI
+Checking TrioRingXI
+Checking CornerRingXI
+Checking EvenHighXI
+Checking PenultimateXI
+Checking RateXI
+Checking SlimXI
+Checking EdgeXI
+Checking FourStepXI
+Checking SoloXI
+Checking FirstTwoXI
+Checking TwoXI
+Checking Direct
+Checking FormulaXVII
+WildCycles.Finish.finite (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  FiniteBoard.Sharp s t
+    (if s = 3 ∧ t = 3 then 5 else if s = t ∧ s % 3 = 0 then 4 * ((s + 2) / 3) else t + (s + 2) / 3 - 1)
+'WildCycles.Finish.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules compiled successfully.
+Public definitions, active Claim, finite and review file match.
+'SevenWitness.witness' depends on axioms: [propext, Quot.sound]
+
+WildCycles.Finish.finite (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  Sharp s t (if s = 3 ∧ t = 3 then 5 else if s = t ∧ s % 3 = 0 then 4 * ((s + 2) / 3) else t + (s + 2) / 3 - 1)
+Review.exact_threshold (s t k : Nat) (hs : 3 ≤ s) (ht : s ≤ t) (lo : 3 * k < s + 3) (hi : s ≤ 3 * k) :
+  have N := if s = 3 ∧ t = 3 then 5 else if s = t ∧ s = 3 * k then 4 * k else t + k - 1;
+  (∀ (R B : Edges N), Colouring R B → Cycle s R ∨ Cycle t B) ∧
+    ∀ (l : Nat), l < N → ∃ R B, Colouring R B ∧ ¬Cycle s R ∧ ¬Cycle t B
+Review.diagonal (m : Nat) (h : 4 ≤ m) : Sharp m m (4 * m / 3)
+Review.inhabited (n : Nat) : ∃ R B, WildCycles.FiniteBoard.Colouring R B
+Review.comparison (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  WildCycles.FiniteBoard.Sharp s t (Review.classicalValue s t) ↔ s = 4 ∧ 6 ≤ t ∨ s = 6 ∧ t = 6
+'Review.inhabited' depends on axioms: [propext, Quot.sound]
+'Review.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'DefinitionAudit.sameMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.final_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'threeLabelThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMatching.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anyMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying FormulaXVII with --fresh
+All boundary checks passed.
+Kernel replay completed successfully.
+
+Separate lower-bound supplement
+bash audit/check-flexible.sh
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+'FlexibleLower.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlexibleLower.bothConstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlexibleLower.edgeDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FlexibleLower with --fresh
+Supplementary lower-bound check passed.
+
+Historical comparison, enumeration and Lean negative controls
+python3 audit/check-source.py <v1.0.0 directory>
+sh audit/run.sh
+python3 audit/negative.py
+Public definitions, conclusion and classical formula match v1.0.0.
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+'DefinitionAudit.sameMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.final_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumericalCheck.coincidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+378 comparisons passed.
+wild 17043735
+ordinary 270566476
+baseline passed
+triangles-excluded rejected in copy_iff
+closure-omitted rejected in copy_iff
+matching-too-small rejected in back
+two-cycles-required rejected in sameMinimum
+
+Proof size
+python3 checks/metrics.py <v1.0.0 directory>
+Modules                              1,002 ->         240     76.05% reduction
+Lines                              961,304 ->      28,282     97.06% reduction
+Lean bytes                      98,674,480 ->   1,502,993     98.48% reduction
+External row-14 tree bytes      29,481,706 ->           0    100.00% reduction

@@ -32,7 +32,7 @@ theorem two_poor (ends : Anchors G A V y z) (common : Common G V 3 y z)
     exact bothDirect R (by omega) ha hb hc hd hv hx hy hz ab ac ad bc bd cd xy xz yz uy (rx _ hb) wz (rx _ hc) vy vz
   · exact oneRight R (by omega) ha hb hc hv hw hx hy hz ab ac bc vw xy xz yz uy bw (rx _ hb) (rx _ hc) vy vz wz
   · exact oneLeft R (by omega) ha hb hc hu hv hx hy hz ab ac bc uv xy xz yz au (rx _ hb) wz (rx _ hc) uy vy vz
-  · exact bothLong R (by omega) rx ha hb hu hv hw hx hy hz ab uv uw vw xy xz yz au (rx _ ha) bw (rx _ hb) uy vy vz wz
+  · exact bothLong R (by omega) rx ha hb hu hv hw hx hy hz ab uv uw vw xy xz yz au (rx _ ha) bw uy vy vz wz
 
 variable (rz : ∀v,A v → G.red v z)
 include rz
@@ -59,7 +59,7 @@ theorem one_indirect (ind : Contact G A V y)
   · have uw : mate a ≠ mate b := fun e => ab (mate_inj e)
     have bw := (G.pair (R.ba _ hb) (R.bv _ hw) (has_mate _)).1
     have wy := G.rsymm _ _ yw
-    exact twoV R (by omega) rx ha hb hc hu hw hx hy hz ab ac bc uw xy xz yz au (rz _ ha) bw (rx _ hb) (rx _ hc) (rz _ hc) uy wy
+    exact twoV R (by omega) rx ha hb hc hu hw hx hy hz ab ac bc uw xy xz yz au (rz _ ha) bw (rx _ hc) (rz _ hc) uy wy
 
 theorem long_direct (big5 : 6≤D)
     (no : ¬Contact G A V y)

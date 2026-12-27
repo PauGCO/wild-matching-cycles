@@ -64,7 +64,7 @@ private theorem other (i : Fin n) (h : i.val/2 < n/2) : ∃ j, pair i j := by
       change i.val = i.val-1 at u
       omega⟩
 
-private theorem extend (H : Maximum M) (hp : Aligned M k p) (_hk : k<n/2)
+private theorem extend (H : Maximum M) (hp : Aligned M k p)
     (a b : Fin n) (ha : a.val/2=k) (hab : pair a b) (h : ∃ z, M (p.f a) z) :
     ∃ q, Aligned M (k+1) q := by
   obtain ⟨z,hz⟩ := h
@@ -114,8 +114,8 @@ theorem normal (H : Maximum M) : ∃ q : Perm n, ∀ i j, M (q.f i) (q.f j) ↔ 
       have hb : b.val/2=k := by change (2*k+1)/2=k;omega
       have ne : a≠b := by simp [a,b]
       rcases H.covers (q.f a) (q.f b) (fun e => ne (q.inj e)) with h|h
-      · exact extend H hq hk a b ha ⟨ha.trans hb.symm,ne⟩ h
-      exact extend H hq hk b a hb ⟨hb.trans ha.symm,ne.symm⟩ h
+      · exact extend H hq a b ha ⟨ha.trans hb.symm,ne⟩ h
+      exact extend H hq b a hb ⟨hb.trans ha.symm,ne.symm⟩ h
   obtain ⟨q,hq⟩ := build (n/2) (Nat.le_refl _)
   refine ⟨q,fun i j => ⟨?_,?_⟩⟩
   · intro h

@@ -4,8 +4,8 @@
 
   Vertices are the natural numbers strictly below n. Wild pairs have labels
   (0,1), (2,3), ... . Relabeling puts any maximum matching in this form.
-  No condition is imposed outside the vertex range or on loops. Cycles use
-  distinct in-range vertices, so those entries cannot affect the statements.
+  Symmetry holds globally. Cover and joint colour are constrained only on
+  distinct in-range vertices. Loops and out-of-range entries do not affect cycles.
 -/
 import Init
 

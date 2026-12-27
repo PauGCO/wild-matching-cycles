@@ -67,7 +67,7 @@ theorem oneLeft (R : Regions G A V X D) (size : 4≤D)
 theorem bothLong (R : Regions G A V X D) (size : 3≤D) (rx : ∀v,A v → G.red v x)
     (ha : A a) (hb : A b) (hu : V u) (hv : V v) (hw : V w) (hx : X x) (hy : X y) (hz : X z)
     (ab : a≠b) (uv : u≠v) (uw : u≠w) (vw : v≠w) (xy : x≠y) (xz : x≠z) (yz : y≠z)
-    (eau : G.red a u) (eax : G.red a x) (ebw : G.red b w) (_ebx : G.red b x) (euy : G.red u y) (evy : G.red v y) (evz : G.red v z) (ewz : G.red w z) :
+    (eau : G.red a u) (eax : G.red a x) (ebw : G.red b w) (euy : G.red u y) (evy : G.red v y) (evz : G.red v z) (ewz : G.red w z) :
     Has n 9 G.red := by
   obtain ⟨f,hf,miss⟩ := has_extra R.size ((one_cover a).add (one_cover b)) (by omega)
   have af : a≠f := fun e => miss (.inl e.symm)
@@ -111,7 +111,7 @@ theorem oneV (R : Regions G A V X D) (size : 5≤D)
 theorem twoV (R : Regions G A V X D) (size : 4≤D) (rx : ∀v,A v → G.red v x)
     (ha : A a) (hb : A b) (hc : A c) (hu : V u) (hw : V w) (hx : X x) (hy : X y) (hz : X z)
     (ab : a≠b) (ac : a≠c) (bc : b≠c) (uw : u≠w) (xy : x≠y) (xz : x≠z) (yz : y≠z)
-    (eau : G.red a u) (eaz : G.red a z) (ebw : G.red b w) (_ebx : G.red b x) (ecx : G.red c x) (ecz : G.red c z) (euy : G.red u y) (ewy : G.red w y) :
+    (eau : G.red a u) (eaz : G.red a z) (ebw : G.red b w) (ecx : G.red c x) (ecz : G.red c z) (euy : G.red u y) (ewy : G.red w y) :
     Has n 9 G.red := by
   obtain ⟨f,hf,miss⟩ := has_extra R.size (((one_cover a).add (one_cover b)).add (one_cover c)) (by omega)
   have af : a≠f := fun e => miss (.inl (.inl e.symm))

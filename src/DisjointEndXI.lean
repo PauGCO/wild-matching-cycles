@@ -9,7 +9,7 @@ variable {P Q X A V U W S T : Nat → Prop} {c : Tour n m G.blue} {f g : Nat →
 variable {F : Nat → Prop} {e : Nat → Nat}
 variable {B N : Nat} {Y Z : Nat → Prop}
 
-theorem two_cliques (R : Regions G A V X D) (large : 4≤D) (xs : Picks D X) (_hx : X x)
+theorem two_cliques (R : Regions G A V X D) (large : 4≤D) (xs : Picks D X)
     (block : RedBlock G T (D-1)) (sub : ∀u,T u → V u)
     (all : ∀u,X u → ∀v,A v → G.red u v)
     (others : ∀u,X u → u≠x → ∀v,T v → G.red u v) : Has n (3*D-1) G.red := by
@@ -86,7 +86,7 @@ theorem separate_start (hx : c.Out x) (no : ¬ Has n (m+1) G.blue) (width : n=m+
     have eq := step_inj hl.1 hi.1 (c.simple _ _ (step_lt hl.1) (step_lt hi.1) e)
     subst l;exact t.2 ⟨⟨_,hi.1,rfl⟩,hl.2⟩
   apply nr
-  apply two_cliques R large xs hx (show RedBlock G (After G c u) (D-1) from ⟨R'.size,R'.ba,only⟩)
+  apply two_cliques (x:=x) R large xs (show RedBlock G (After G c u) (D-1) from ⟨R'.size,R'.ba,only⟩)
     (fun _ h => (sub _ h).1)
   · intro y hy v hv
     by_cases ne : y=x

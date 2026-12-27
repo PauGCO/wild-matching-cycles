@@ -10,8 +10,8 @@
 \definecolor{bcol}{HTML}{285992}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{teal}FORMAL PROOF GUIDE \enspace / \enspace RAMSEY CYCLES}
-\fancyhead[R]{\small\sffamily\color{ink}DIRECT PROOF / v2.0.1}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink}Review copy \enspace / \enspace AI-assisted \enspace / \enspace Awaiting independent review}
+\fancyhead[R]{\small\sffamily\color{ink}DIRECT PROOF / v2.0.2}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} \enspace / \enspace AI-assisted \enspace / \enspace Awaiting independent review}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
 \newcommand{\sect}[2]{\clearpage\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{3pt}
@@ -80,7 +80,7 @@ On four vertices use the three perfect matchings, one wild, one red and one blue
 \sub{Every smaller order and every labelling}
 At odd order delete the unmatched vertex. At even order delete any vertex. The matching stays maximum and deletion creates no cycle, so every smaller order also admits a witness. Conversely, number the pairs of any maximum matching consecutively and put the unmatched vertex last if present. This relabelling preserves both colours and all simple cycles.
 \key{A useful boundary check is \(\RM(C_3,C_4)=4<5=\RM(C_3,C_3)\). On four vertices the ordinary edges form two edge-disjoint perfect matchings. In the \((3,4)\) problem, any two ordinary red edges sharing a vertex complete a red triangle with a wild edge. If there is no red triangle, one whole ordinary matching is blue, giving a blue four-cycle with the wild matching.}
-\file{\fn{WMCore.lean} proves both bounds. See also \fn{audit/FlexibleLower.lean} for the choice inside \(Y\).}
+\file{\fn{WMCore.lean} covers the ordinary and diagonal bounds. See \fn{WMSmall.lean} for \((3,3)\) and \fn{audit/FlexibleLower.lean} for the choice inside \(Y\).}
 
 \sect{02 \enspace / \enspace GLOBAL REDUCTION}{Choosing the cycle and the outsider}
 Induct on \(s+t\), using the small rows for \(s\le9\). For \(10\le s\le t\) put \(n=F(s,t)\), \(m=t-1\). In this part of the proof \(k=n-m\) counts outsiders. It equals \(\lceil s/3\rceil\) except when \(s=t\) is divisible by three, when it is one larger. Set
@@ -483,13 +483,14 @@ Use Lean 4.28.0 and Python 3.10 or later. Run the following commands at the root
 Purpose & Command\\
 \midrule
 Check the archived files & \fn{sha256sum -c SHA256SUMS}\\
-Compile the proof and audit & \fn{JOBS=2 bash verify.sh}\\
+Compile and replay the proof & \fn{REPLAY=1 JOBS=2 bash verify.sh}\\
+Check the lower-bound supplement & \fn{bash audit/check-flexible.sh}\\
 Independent enumeration & \fn{sh audit/run.sh}\\
 Sensitivity to changed definitions & \fn{python3 audit/negative.py}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The main proof has no external proof trees. The audit checks the three-label version with the wild edge count stated explicitly. The arithmetic comparison with the classical formula depends on a separate classical theorem for its interpretation as a comparison of Ramsey numbers.
+The audit checks the active claim and the three-label formulation with an explicit count of wild edges. The arithmetic comparison with the classical formula depends on a separate classical theorem for its interpretation as a comparison of Ramsey numbers.
 
 The listed dependencies of the final result are propositional extensionality, classical choice and quotient soundness. The project was developed with AI. This guide makes no claim of priority or independent peer review.
 \end{document}
