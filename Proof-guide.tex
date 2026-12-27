@@ -10,7 +10,7 @@
 \definecolor{bcol}{HTML}{285992}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{teal}FORMAL PROOF GUIDE \enspace / \enspace RAMSEY CYCLES}
-\fancyhead[R]{\small\sffamily\color{ink}DIRECT PROOF / DEC 2026}
+\fancyhead[R]{\small\sffamily\color{ink}DIRECT PROOF / v2.0.1}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}Review copy \enspace / \enspace AI-assisted \enspace / \enspace Awaiting independent review}
 \fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
@@ -62,12 +62,14 @@ Pages 2--3 explain the lower bounds and induction. Pages 4--14 describe the most
 \file{For a direct statement on finite vertex sets, see \texttt{WildCycles.Finish.finite} in \texttt{FormulaXVII.lean}. Page 15 gives the exact quantifiers and a worked example.}
 
 \sect{01 \enspace / \enspace MODEL AND LOWER BOUNDS}{Why each term is necessary}
-Write \(F(s,t)\) for the value on page 1. We first construct a colouring on \(F(s,t)-1\) vertices in each case.
+For each value \(F(s,t)\) on page 1 we give an avoiding colouring on \(F(s,t)-1\) vertices.
 
 \sub{The ordinary lower bound}
-Use parts \(X,Y\) of sizes \(t-1,k-1\). Pair internally as far as possible, then pair the two leftover vertices if there are two. Colour ordinary edges blue within parts and red between them. There is at most one blue crossing edge. A blue cycle cannot use that edge, so it has length at most \(t-1\).
+Number \(X,Y\) consecutively, with \(|X|=t-1\) and \(|Y|=k-1\). Give each pair \((0,1),(2,3),\ldots\) both colours, omitting any incomplete pair. Colour ordinary edges blue inside \(X\) and red across the cut. \textbf{Ordinary edges within \(Y\) may have either colour.} Crawford et al.\ (Theorem 4.1) and the v2.0.0 guide use blue there. Lean's \fn{splitGame} uses red.
 
-Red edges inside either part form a matching. A red cycle must visit \(Y\), and each visit can be followed by at most two consecutive vertices of \(X\). Its length is at most \(3(k-1)<s\). This proves the lower bound \(t+k-1\), including the case \(Y=\varnothing\).
+At most one matched edge crosses the cut. A blue cycle meeting both parts would need two distinct crossing edges, so every blue cycle lies in one part and has length at most \(t-1\).
+
+Inside \(X\) the red edges form a matching. A red cycle must therefore visit \(Y\). If it visits \(Y\) exactly \(r\) times, each visit is followed by at most two consecutive vertices of \(X\). Its length is at most \(3r\le 3(k-1)<s\). If \(Y\) is empty there is no red cycle. This proves the bound \(t+k-1\).
 \sub{Why equal multiples of three need an extra vertex}
 For \(s=t=3k\), \(k\ge2\), use a blue clique \(X\) of size \(3k-1\) and a set \(Y\) of \(k\) outsiders. Match every member of \(Y\) to a different vertex of \(X\). Match all but one of the remaining \(2k-1\) clique vertices. Make all ordinary edges incident with \(Y\) red. Each outsider has blue degree one, so no blue \(C_{3k}\) exists.
 
@@ -76,9 +78,9 @@ A red \(C_{3k}\) would have to meet the preceding bound of two clique vertices a
 \sub{Two triangles}
 On four vertices use the three perfect matchings, one wild, one red and one blue. Each colour gives a four-cycle. Neither gives a triangle.
 \sub{Every smaller order and every labelling}
-From odd order delete the unmatched vertex. From even order delete any vertex. The restricted matching stays maximum. Repetition proves non-forcing at every smaller order. For the upper bound we can number the matching consecutively. Whenever two or more vertices remain, at most one is unmatched, so a matched pair is available. Removing it preserves this property. The resulting numbering is injective and preserves both colours, so composition carries a simple cycle back to the original board.
+At odd order delete the unmatched vertex. At even order delete any vertex. The matching stays maximum and deletion creates no cycle, so every smaller order also admits a witness. Conversely, number the pairs of any maximum matching consecutively and put the unmatched vertex last if present. This relabelling preserves both colours and all simple cycles.
 \key{A useful boundary check is \(\RM(C_3,C_4)=4<5=\RM(C_3,C_3)\). On four vertices the ordinary edges form two edge-disjoint perfect matchings. In the \((3,4)\) problem, any two ordinary red edges sharing a vertex complete a red triangle with a wild edge. If there is no red triangle, one whole ordinary matching is blue, giving a blue four-cycle with the wild matching.}
-\file{\texttt{WMCore.lean} defines \texttt{Game}, \texttt{Tour} and \texttt{Exact}. See \texttt{all\_lowers} in \texttt{WMSmall.lean}, and \texttt{Labels.least\_iff} in \texttt{LabelsXVII.lean}.}
+\file{\fn{WMCore.lean} proves both bounds. See also \fn{audit/FlexibleLower.lean} for the choice inside \(Y\).}
 
 \sect{02 \enspace / \enspace GLOBAL REDUCTION}{Choosing the cycle and the outsider}
 Induct on \(s+t\), using the small rows for \(s\le9\). For \(10\le s\le t\) put \(n=F(s,t)\), \(m=t-1\). In this part of the proof \(k=n-m\) counts outsiders. It equals \(\lceil s/3\rceil\) except when \(s=t\) is divisible by three, when it is one larger. Set

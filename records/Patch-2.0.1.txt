@@ -1,0 +1,44 @@
+Core kernel replay on the unchanged v2.0.0 proof
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+leanchecker --fresh -v FormulaXVII
+replaying FormulaXVII with --fresh
+Kernel replay completed successfully.
+
+Public statement, witness and matching checks
+Public definitions, finite conclusion and original review file match.
+'SevenWitness.witness' depends on axioms: [propext, Quot.sound]
+
+WildCycles.Finish.finite (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  Sharp s t (if s = 3 ∧ t = 3 then 5 else if s = t ∧ s % 3 = 0 then 4 * ((s + 2) / 3) else t + (s + 2) / 3 - 1)
+Review.exact_threshold (s t k : Nat) (hs : 3 ≤ s) (ht : s ≤ t) (lo : 3 * k < s + 3) (hi : s ≤ 3 * k) :
+  have N := if s = 3 ∧ t = 3 then 5 else if s = t ∧ s = 3 * k then 4 * k else t + k - 1;
+  (∀ (R B : Edges N), Colouring R B → Cycle s R ∨ Cycle t B) ∧
+    ∀ (l : Nat), l < N → ∃ R B, Colouring R B ∧ ¬Cycle s R ∧ ¬Cycle t B
+Review.diagonal (m : Nat) (h : 4 ≤ m) : Sharp m m (4 * m / 3)
+Review.inhabited (n : Nat) : ∃ R B, WildCycles.FiniteBoard.Colouring R B
+Review.comparison (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  WildCycles.FiniteBoard.Sharp s t (Review.classicalValue s t) ↔ s = 4 ∧ 6 ≤ t ∨ s = 6 ∧ t = 6
+'Review.inhabited' depends on axioms: [propext, Quot.sound]
+'Review.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'DefinitionAudit.sameMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.size_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DefinitionAudit.final_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'threeLabelThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedMatching.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'anyMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All boundary checks passed.
+
+Standalone supplement from source
+bash audit/check-flexible.sh
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+'FlexibleLower.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlexibleLower.bothConstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlexibleLower.edgeDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FlexibleLower with --fresh
+Supplementary lower-bound check passed.
