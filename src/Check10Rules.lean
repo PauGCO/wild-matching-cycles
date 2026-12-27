@@ -1,0 +1,8 @@
+import Check10Rules00
+import Check10Rules01
+import Check10Rules02
+import Check10Rules03
+import Check10Rules04
+import Check10Rules05
+import Check10Rules06
+import Check10Rules07

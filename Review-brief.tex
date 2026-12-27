@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,booktabs,xcolor,tikz,microtype,fancyhdr,enumitem}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Wild-matching Ramsey numbers for cycles. Statement and definition audit},pdfauthor={Pau Gallego Chacón (project contact)}}
+\definecolor{ink}{HTML}{112E44}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{wash}{HTML}{EAF5F2}
+\definecolor{rcol}{HTML}{B04036}
+\definecolor{bcol}{HTML}{285992}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}REVIEW BRIEF \enspace / \enspace RAMSEY CYCLES}
+\fancyhead[R]{\small\sffamily\color{ink}DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Review copy \enspace / \enspace AI-assisted \enspace / \enspace Awaiting independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[2]{\clearpage\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{3pt}
+{\LARGE\color{ink}\bfseries #2\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{teal}\sffamily #1}\par\nobreak}
+\newcommand{\RM}{r_M}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\donepf}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\par\endgroup}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.6em}
+\raggedbottom\linespread{1.21}\selectfont
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\newcommand{\file}[1]{\par\medskip{\raggedright\footnotesize\sffamily\color{teal}\textbf{Lean}\enspace\color{ink}#1\par}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\mate}[1]{\overline{#1}}
+\newcommand{\prophead}[1]{\par\medskip\textbf{\color{ink}#1}\enspace}
+{\sffamily\bfseries\color{teal} EXTREMAL COMBINATORICS \enspace / \enspace REVIEW REQUEST \enspace / \enspace v1.0\par}
+\vspace{10pt}
+{\color{ink}\huge\bfseries Wild-matching Ramsey numbers\\[4pt]for cycles\par}
+\vspace{8pt}
+{\large Project initiator and contact \enspace\textbf{Pau Gallego Chacón}\par}
+\vspace{9pt}
+In \(K_N\), colour the edges of a maximum matching wild. Colour every other edge red or blue. A wild edge may be used in either colour. How large must \(N\) be to force a red \(C_s\) or a blue \(C_t\)? This is the two-colour cycle problem in Section 4 of Crawford et al.\ [1].
+
+\key{\textbf{Formal result.} For integers \(3\le s\le t\), put \(k=\lceil s/3\rceil\). The least such \(N\) is
+\[
+  \RM(C_s,C_t)=
+  \begin{cases}
+  5 & (s,t)=(3,3),\\
+  4k & s=t=3k,\quad k\ge 2,\\
+  t+k-1 & \text{otherwise}.
+  \end{cases}
+\]
+The lower bound supplies a legal avoiding colouring at every smaller order.}
+
+\sub{What this adds to the lower bound}
+Theorem 4.1 of [1] gives \(t+\lfloor(s-1)/3\rfloor=t+k-1\) as a lower bound. The formal result proves equality away from the listed exceptions. On equal multiples of three the bound increases by one, apart from the two-triangle case where it increases by two.
+
+\sub{Two consequences}
+\textbf{Diagonal.} For every \(m\ge4\), \(\RM(C_m,C_m)=\lfloor4m/3\rfloor\). For example, the values for \(m=8,9,10\) are \(10,12,13\).
+
+\textbf{Comparison.} For \(3\le s\le t\), the wild and classical cycle Ramsey numbers coincide exactly when \(s=4,\ t\ge6\) or \((s,t)=(6,6)\). This uses the classical formula in Table 1 of [1]. Lean checks the comparison with that numerical expression. The classical theorem itself is a literature input to this corollary.
+
+\sub{Provenance and request}
+Pau Gallego Chacón initiated the project and requested the investigation. OpenAI's ChatGPT and Codex developed the mathematical argument, generated the Lean sources and finite certificates, ran the checks and drafted this material. The contact has not independently checked the full argument. Independent review of the statement and proof is invited. No priority claim is made.
+
+\sect{02 \enspace / \enspace FORMAL STATEMENT}{A five-minute definition audit}
+Begin with the first 28 lines of \fn{src/FiniteXVII.lean}. Then read \fn{WildCycles.Finish.finite} in \fn{src/FormulaXVII.lean}. All graphs are on \(\mathrm{Fin}\,N=\{0,\ldots,N-1\}\).
+\sub{1 \enspace The double-coloured edges form a maximum matching}
+The relations \(R,B\) are symmetric and loopless. Every pair of distinct vertices lies in at least one relation. Put \(M=R\cap B\). The field \fn{matching} gives each vertex at most one neighbour in \(M\). The field \fn{maximum} says that of any two distinct vertices at least one is incident to \(M\). Thus there is at most one uncovered vertex, so \(N-2|M|\in\{0,1\}\) and \(|M|=\lfloor N/2\rfloor\). Conversely, every maximum matching in \(K_N\) has these properties. Each edge outside \(M\) has exactly one colour.
+
+\sub{2 \enspace The target is a simple cycle}
+\fn{Cycle} requires \(m\ge3\) and an injective map \(v:\mathrm{Fin}\,m\to\mathrm{Fin}\,N\). For every \(i\), it requires the edge \(v(i)v((i+1)\bmod m)\) in the given relation. This includes the closing edge. Chords are allowed. A repeated vertex or a short closed walk cannot qualify.
+
+\sub{3 \enspace The quantifiers give the least forcing order}
+\fn{Sharp} requires the target disjunction for every legal colouring at \(N\). For each \(\ell<N\) it requires actual relations witnessing avoidance. The only parameter hypotheses in \fn{Finish.finite} are \(3\le s\le t\). The term \((s+2)/3\) uses natural-number division.
+
+\sub{4 \enspace Independent checks to request}
+\fn{ReviewStatement.lean} proves existence of legal boards at every order, expands both quantifiers using \(s\le3k<s+3\), and checks the two corollaries. Run \fn{JOBS=2 bash verify.sh} for a clean build with Lean 4.28.0 and Python 3.10 or later. The recorded full build uses only the standard axioms \fn{propext}, \fn{Classical.choice} and \fn{Quot.sound} for the main theorem. The 16-page guide explains the closing argument. The full proof, including finite cases, is in the source archive.
+
+\sub{Related work}
+{\small [1] N. Crawford, A. Dawkins, E. Heath, O. Henderschedt and C. Schwieder, \emph{Wild-matching Ramsey numbers}, \href{https://arxiv.org/abs/2612.40025}{arXiv:2612.40025}, 23 December 2026.
+
+[2] H. C. Jung, \href{https://www.transoperability.com/research/1367/}{public abstract, record 1367}, 25 December 2026. The abstract reports overlapping long-cycle results, small cases and a diagonal lower bound. Its full proof has not been reviewed here. Neither source is an assumption of \fn{Finish.finite}.}
+\end{document}

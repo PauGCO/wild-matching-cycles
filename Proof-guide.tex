@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,booktabs,xcolor,tikz,microtype,fancyhdr,enumitem}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Wild-matching Ramsey numbers for cycles. The exact formula for all lengths},pdfauthor={Pau Gallego Chacón (project contact)}}
+\definecolor{ink}{HTML}{112E44}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{wash}{HTML}{EAF5F2}
+\definecolor{rcol}{HTML}{B04036}
+\definecolor{bcol}{HTML}{285992}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}FORMAL PROOF GUIDE \enspace / \enspace RAMSEY CYCLES}
+\fancyhead[R]{\small\sffamily\color{ink}DECEMBER 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Review copy \enspace / \enspace AI-assisted \enspace / \enspace Awaiting independent review}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\sect}[2]{\clearpage\noindent{\color{teal}\sffamily\bfseries #1}\par\vspace{3pt}
+{\LARGE\color{ink}\bfseries #2\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{teal}\sffamily #1}\par\nobreak}
+\newcommand{\RM}{r_M}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\donepf}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\key}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\par\endgroup}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.6em}
+\raggedbottom\linespread{1.21}\selectfont
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\newcommand{\file}[1]{\par\medskip{\raggedright\footnotesize\sffamily\color{teal}\textbf{Lean}\enspace\color{ink}#1\par}}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\newcommand{\mate}[1]{\overline{#1}}
+\newcommand{\prophead}[1]{\par\medskip\textbf{\color{ink}#1}\enspace}
+{\sffamily\bfseries\color{teal} EXTREMAL COMBINATORICS \enspace / \enspace FORMAL PROOF GUIDE\par}
+\vspace{11pt}
+{\color{ink}\huge\bfseries Wild-matching Ramsey numbers\\[4pt]for cycles\par}
+\vspace{5pt}
+{\large\itshape A guide to the Lean proof \enspace / \enspace Project contact: Pau Gallego Chacón\par}
+\vspace{8pt}
+In the complete graph \(K_n\), give every edge of a maximum matching both colours. Give each other edge exactly one colour, red or blue. Let \(\RM(C_s,C_t)\) be the least \(n\) that guarantees a red cycle of length \(s\) or a blue cycle of length \(t\). Cycles are simple and may have chords.
+
+\key{\textbf{Theorem.} Let \(3\le s\le t\), and set \(k=\lceil s/3\rceil\). Then
+\[
+  \boxed{\displaystyle \RM(C_s,C_t)=
+  \begin{cases}
+  5 &(s,t)=(3,3),\\[2pt]
+  4k &s=t=3k,\quad k\ge2,\\[2pt]
+  t+k-1 &\text{otherwise}.
+  \end{cases}}
+\]
+The two lengths can be interchanged by swapping colours. The result holds for every placement of the matching.}
+
+\sub{What completes the proof}
+The earlier reduction left five infinite families. In each, a hypothetical counterexample contains a long blue cycle. The problem is to build the required red cycle from its vertices and the vertices outside it.
+
+Two steps finish that construction. First, count the free ends of red paths, giving even a vertex with no unused red neighbour a place in the count. Second, when an exceptional path needs a new end, temporarily count one ordinary connection as an attachment to the clique. A counting argument forces that connection to remain an attachment after any permitted rearrangement. It can therefore be expanded back into the exceptional path.
+
+\sub{How to read this note}
+Pages 2--7 state the inherited reductions and explain the construction. Pages 8--13 give the uniform argument for the two outstanding cases. The last pages connect the proof to the exact statement and describe how to check it. The full proofs are in Lean. This guide summarises several reductions. See the accompanying review brief for attribution, related work and verification details.
+\file{For a direct statement on finite vertex sets, see \texttt{WildCycles.Finish.finite} in \texttt{FormulaXVII.lean}. Page 15 gives the exact quantifiers and a worked example.}
+
+\sect{01 \enspace / \enspace MODEL AND LOWER BOUNDS}{Why each term is necessary}
+Write \(F(s,t)\) for the value on page 1. We first construct a colouring on \(F(s,t)-1\) vertices in each case.
+
+\sub{The ordinary lower bound}
+Use parts \(X,Y\) of sizes \(t-1,k-1\). Pair internally as far as possible, then pair the two leftover vertices if there are two. Colour ordinary edges blue within parts and red between them. There is at most one blue crossing edge. A blue cycle cannot use that edge, so it has length at most \(t-1\).
+
+Red edges inside either part form a matching. A red cycle must visit \(Y\), and each visit can be followed by at most two consecutive vertices of \(X\). Its length is at most \(3(k-1)<s\). This proves the lower bound \(t+k-1\), including the case \(Y=\varnothing\).
+\sub{Why equal multiples of three need an extra vertex}
+For \(s=t=3k\), \(k\ge2\), use a blue clique \(X\) of size \(3k-1\) and a set \(Y\) of \(k\) outsiders. Match every member of \(Y\) to a different vertex of \(X\). Match all but one of the remaining \(2k-1\) clique vertices. Make all ordinary edges incident with \(Y\) red. Each outsider has blue degree one, so no blue \(C_{3k}\) exists.
+
+A red \(C_{3k}\) would have to meet the preceding bound of two clique vertices after each outsider with equality. This requires \(k\) disjoint red pairs in \(X\). Only \(k-1\) exist. The board has \(4k-1\) vertices.
+
+\sub{Two triangles}
+On four vertices use the three perfect matchings, one wild, one red and one blue. Each colour gives a four-cycle. Neither gives a triangle.
+\sub{Every smaller order and every labelling}
+From odd order delete the unmatched vertex. From even order delete any vertex. The restricted matching stays maximum. Repetition proves non-forcing at every smaller order. For the upper bound we can number the matching consecutively. Whenever two or more vertices remain, at most one is unmatched, so a matched pair is available. Removing it preserves this property. The resulting numbering is injective and preserves both colours, so composition carries a simple cycle back to the original board.
+\key{A useful boundary check is \(\RM(C_3,C_4)=4<5=\RM(C_3,C_3)\). On four vertices the ordinary edges form two edge-disjoint perfect matchings. In the \((3,4)\) problem, any two ordinary red edges sharing a vertex complete a red triangle with a wild edge. If there is no red triangle, one whole ordinary matching is blue, giving a blue four-cycle with the wild matching.}
+\file{\texttt{WMCore.lean} defines \texttt{Game}, \texttt{Tour} and \texttt{Exact}. See \texttt{all\_lowers} in \texttt{WMSmall.lean}, and \texttt{Labels.least\_iff} in \texttt{LabelsXVII.lean}.}
+
+\sect{02 \enspace / \enspace GLOBAL REDUCTION}{The five families and the blue ring}
+\prophead{Reduction used here.} By the earlier global reduction, it suffices to rule out the following obstruction for \(s\ge15\) in the five families listed below. Here \(k=\lceil s/3\rceil\), \(m=t-1\), \(d=s-2k\), \(u=m-k-2d\).
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\((s,t)\)&\((3k,3k+1)\)&\((3k,3k+2)\)&\((3k-1,3k-1)\)&\((3k-1,3k)\)&\((3k-2,3k-2)\)\\
+\midrule
+\((k-d,u)\)&\((0,0)\)&\((0,1)\)&\((1,0)\)&\((1,1)\)&\((2,1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+More precisely, if the full formula fails we may take an obstruction on \(n=m+k\) vertices with a blue cycle \(U\) of length \(m\). Every vertex of \(U\) has a matching partner somewhere on the board. There is no blue \(C_{m+1}\) and no red \(C_{2k+d}\).
+
+Let \(D\) be the largest number of blue neighbours on \(U\) of a vertex outside it, attained by \(x\). The reduction takes a maximiser over eligible rings as well. Put \(g=D-d\) and \(w=m-2D\). The inequalities available in the reduced problem are
+\[
+ \begin{gathered}
+ n=m+k,\quad m=2D+w=k+2d+u,\quad D=d+g,\\
+ k\ge5,\quad k-2\le d\le k,\quad 1\le g<k,\quad u\in\{0,1\},\\
+ D\ge k,\qquad D-w\ge2,\qquad \lfloor m/3\rfloor\le d+u.
+ \end{gathered}
+\]
+The earlier argument used a further degree bound to exclude \(w=0\). We will prove the local extension for every integer \(w\ge0\) under the displayed conditions. This also covers the two cases with \(s=15\) directly.
+
+\key{We shall normally use every outsider, \(D\) vertices of the ring called anchors, and \(e=k-g\) further ring positions. The identities
+\[
+ k+u=w+2g,\qquad e=w+g-u<D,\qquad D+k+e=2k+d
+\]
+explain both the target length and the budget of positions.}
+\sub{Where the reduction is proved}
+The global arguments in the Lean sources include construction of the ring, the small rows and the degree bounds. See \texttt{CaseIXVI.lean} and \texttt{CaseIIXVI.lean} for Cases I and II. The implication from the local extension to the global formula needs no inductive assumption about another unresolved pair.
+\file{\texttt{Track.last\_window} in \texttt{LastBoundXIII.lean}, \texttt{Finish.parameters} and \texttt{Finish.sufficient} in \texttt{ReductionXV.lean}.}
+
+\sect{03 \enspace / \enspace LOCAL GEOMETRY}{What a missing blue cycle forces}
+Orient \(U\), write \(i^+\) for the next vertex, and let \(B_y\) be the blue neighbours on \(U\) of each outsider \(y\). With the maximiser \(x\) on page 3 put
+\[
+ S=B_x,\qquad A=S^+,\qquad H=S^{++},\qquad V=U\setminus A .
+\]
+No \(B_y\) contains consecutive vertices, since \(y\) could be inserted between them. Thus \(H\subseteq V\), \(|A|=|H|=D\) and \(|V|=D+w\). Call members of \(A\) anchors.
+\sub{A red clique and a common red neighbourhood}
+For distinct \(i,j\in S\), delete \(ii^+\) and \(jj^+\) from \(U\), then insert \(i,x,j\). The result is a blue path on \(m+1\) vertices with ends \(i^+,j^+\). Hence \(A\) is a red-only clique.
+
+Let \(Q\) consist of outsiders with a blue neighbour in \(A\). Let \(P\) consist of the remaining outsiders. Write \(q=|Q|\), \(p=|P|=k-q\). We have \(x\in P\). Every member of \(P\) sees all of \(A\) in red. Every member of \(Q\) sees all of \(H\) in red. Indeed, if \(y\in Q\) saw \(i^+\) and \(j^{++}\) in blue for \(i,j\in S\), take
+\[
+      i,\ x,\ j\ \xrightarrow{\ \text{backwards}\ }\ i^+,\ y,\ j^{++}
+         \ \xrightarrow{\ \text{forwards}\ }\ i .
+\]
+The coincident or overlapping end cases give consecutive blue neighbours. Otherwise this walk omits just \(j^+\) and adds \(x,y\), giving the forbidden blue cycle.
+\sub{Matching counts}
+Let \(J\subseteq V\) consist of positions whose mates are anchors. Let \(M\) count matching edges from \(A\) to \(Q\). Every anchor has a mate, necessarily in \(V\) or \(Q\). Positions of \(V\setminus J\) are called \emph{loose}. Then
+\[
+ |J|=D-M,\qquad |V\setminus J|=w+M,\qquad |H\cap J|\ge D-w-M .
+\]
+The set \(A\cup P\) occupies \(D+p\) places in at most \(\lceil n/2\rceil=k+d+u\) matching parts, counting a possible singleton. Only two vertices of \(P\) can share a part. Hence at least \(g-q-u\) pairs lie entirely in \(P\).
+
+Every \(y\in P\) has at least \(w\) red neighbours in \(V\), by maximality of \(D\). Call it \emph{rich} if it has at least \(w+1\). A mate in \(V\) gives the extra unit since the mating edge has both colours. Consequently at most \(q-M+u\) non-rich vertices of \(P\) have no mate in \(P\). Each is either unmatched or paired to a distinct exception outside the \(M\) direct pairs.
+\file{The construction \texttt{prepareQ} supplies \texttt{Prepared}. It uses the entire common red neighbourhood of \(Q\) in \(V\), which contains the set \(H\) used here. The field \texttt{few} is the last count.}
+
+\sect{04 \enspace / \enspace THE PATH COUNT}{Why a stalled construction is rigid}
+Start each active ordinary vertex as a singleton. An end can be attached through an unused position of \(J\) red to it, with that position's anchor placed beyond it. Two different paths can be joined through a fresh loose position red to both chosen ends. Each operation spends one position of \(V\). We may set some ordinary pairs aside for later.
+
+For \(q>0\), plan a path through all \(Q\), with \(q-1\) internal connectors in \(H\) chosen last. Its two sides use distinct anchors. A direct side goes along a matching edge. An indirect side goes through \(H\cap J\) to an anchor. Let \(\alpha\) count positions committed to those sides. Until anchors are restored, an attachment is recorded just by its last position, called its cap.
+\sub{The inequality}
+With \(p_0\) active vertices and \(i\) ordinary operations, write \(a\) for the number of attachments, \(b\) for the number of ordinary paths, \(c\) for the number with two caps. Put
+\[
+ v=w-\alpha-i,\quad L=p_0-i,\quad b=L+a,\quad C=M+\alpha.
+\]
+There are \(L+c\) paths without caps, called bare paths. Exactly \(v+C+a\) loose positions are fresh. Among arrangements with the same spent positions and \(b,a\), minimise \(c\). Suppose no arrangement can advance.
+
+Choose a free end on each of the \(b-c\) paths with at least one free end. Its fresh red neighbours are loose, and these neighbourhoods are disjoint between paths. Otherwise an attachment or join advances the construction. Each has size at least \(v\). If \(c>0\), a free end on a bare path must miss both caps of a fixed doubly attached path. Moving either cap to the bare path would reduce \(c\). This gives two additional fresh contacts per bare path. Therefore
+\[
+ (b-c)v+2(L+c)\ind{c>0}\le v+C+a. \tag{1}
+\]
+For \(L,v\ge1\) it follows that
+\[
+ (L-1)v+3\ind{c>0}+(a-c)(v-1)\le C . \tag{2}
+\]
+\sub{Changing the exposed end}
+When \((L-1)v=C\), equality forces \(c=0\) and every free end sees all spent positions. Either end of a bare path may be selected. To expose \(y\) starting from such an end \(\beta\), cut after \(y\) at a position \(z\) and reverse the prefix, replacing \(\beta\cdots y\,z\cdots\) by \(y\cdots\beta\,z\cdots\). On distinct paths, move the cut segment to \(\beta\)'s path. A bare donor preserves zero doubles. Exposing a rich vertex would contradict equality.
+\file{\texttt{Stage.claim}, \texttt{Lead.expose}, \texttt{growFull}. The path arguments use actual lists of vertices.}
+
+\sect{05 \enspace / \enspace THE RESERVE}{How to spend the last positions}
+\sub{Two nearby positions}
+Let \(y,z\) be ordinary mates. If both are blue to \(i\in U\), then both are red to every position at distance one or two along \(U\). At distance one a blue edge permits insertion. At distance two it permits replacing the intervening vertex by \(y,z\) in a suitable order.
+
+Consequently \(|B_y|+|B_z|\le D+w\). Assign each common blue neighbour's second copy to a position of \(V\) one or two steps ahead. There is one since anchors are nonconsecutive. The assigned positions are distinct and outside both blue sets by the same spacing rule. Since \(D+w<2D\), at least one of \(y,z\) is rich.
+
+\sub{Holding back \(B\) matched pairs}
+A pair \emph{offers} a fresh position if at least one member sees it in red. Any set of more than \(\lfloor m/3\rfloor\) ring positions contains two at distance one or two. Each pair offers at least one of these two. Such positions always exist before a required step since \(|V|-e=d+u\ge\lfloor m/3\rfloor\).
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},dot/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.8mm},live/.style={dot,very thick,draw=teal,fill=wash}]
+\draw[very thick,rcol] (-.34,0)--(2,0);
+\draw[very thick,rcol] (3.15,0)--(5.15,0);
+\draw[very thick,rcol] (7.5,0)--(9.84,0);
+\draw[very thick,rcol] (12.1,0)--(14.1,0);
+\foreach \x/\lab in {0/a,1/t,2/x,3.15/y,4.15/i,7.84/a,8.84/t,12.1/u,13.1/j,14.1/v} \node[dot] at (\x,0) {\(\lab\)};
+\foreach \x/\lab in {5.15/u,6.18/v,9.84/x,10.87/y} \node[live] at (\x,0) {\(\lab\)};
+\node[ink] at (3,.66) {Join across two pairs};
+\node[ink] at (10.91,.66) {Join the new pair internally};
+\node[teal] at (3,-.6) {Keep \(u,v\) available};
+\node[teal] at (10.91,-.6) {Keep \(x,y\) available};
+\end{tikzpicture}
+\end{center}
+For \(B\ge1\), keep one pair available with its members on different paths, one a free end, one a singleton. For each new pair, choose a position offered by the available pair among two nearby ones. If the new pair also offers it, join across and keep the new pair available. Otherwise both new members see the other position in red. Join them internally. This spends \(B-1\) positions.
+\sub{If we need the \(B\)-th position too}
+A position is usable externally if the constructed paths can accept a reserve contact there, possibly after rearrangement. It suffices that at most one position is unusable, or that every offer of some other matched pair is usable. Either condition gives a usable member of the two nearby positions. If the reserve pair misses that one, join its two members internally through the other. The available members are on distinct paths, so the join is safe.
+\file{\texttt{one\_missing}, \texttt{two\_offers}, \texttt{Stock.roll}, \texttt{Stock.plan}, \texttt{Scene.settle}.}
+
+\sect{06 \enspace / \enspace INHERITED CASES}{What remains after the first reductions}
+We use the local arguments in \texttt{CaseIXVI}, \texttt{CaseIIXVI} and \texttt{SpaceXVI}. Here the number \(q\) of exceptions is called \(N\) in the Lean code.
+\sub{Case I \quad \(q=0\)}
+Reserve \(B=g-u\) ordinary pairs. The remaining \(w+u\) vertices can spend \(w\) positions. At an earlier stall, (2) with \(L=v+u\) and \(C=0\) forces \(v=1\), \(u=c=0\). The matching is perfect. An active vertex is either mated in \(V\) or belongs to an active pair. Thus a rich vertex exists, contradicting equality by exposure.
+
+If \(B>0\), one more ordinary step would leave \(B-1\) reserve steps. If it fails, a free end with no fresh neighbour sees all spent positions. When there is an active pair, exposure makes every offer of that pair usable. Otherwise at most \(u\) ends lack a fresh neighbour. There are \(u+a-c\) selected ends and \(a\) fresh loose positions. For \(c>0\), each of the \(u+c\) bare paths gives an extra contact by transfer. All fresh positions are usable. Apply page 6.
+\sub{Case II \quad \(q+u>g\)}
+Put \(v_0=q+u-g\). Book as many direct sides as possible, up to two, and \(\alpha=2-\min(2,M)\) indirect ones. The budget before the late connectors is \(R=w+1-v_0\). If \(R\le\alpha\), use \(p+d+1-\alpha\) anchors and insert the ordinary vertices in distinct gaps on a path between the specified anchors.
+
+Otherwise seek \(R-\alpha\) steps on the \(p\) vertices. Now \(L=g+\alpha+v-v_0\). For \(v>v_0\), (2) gives \((g+\alpha)(v_0+1)\le M+\alpha\le v_0+g-u+\alpha\). This forces \(g=1\), \(\alpha=u=0\), \(M=q\). A rich vertex breaks equality. At \(v=v_0\) switch a direct side to a fresh position of \(H\) if possible. Failure adds at least \(D-w+v\) unseen positions to (1). Thus \((g+\alpha)v+D-w\le M+\alpha\), contradicting \(D-w\ge2\) and \(M\le v+g-u\). When no side is direct, \(M=0\), \(\alpha=2\), and (2) forces \(g=v=1\). Exposure again breaks equality. The detailed switch is in Note XVI, page 6.
+\sub{The two smallest widths when \(q\ge1\) and \(q+u\le g\)}
+Write \(B=g-q-u\). If \(B>0\) and \(w\le1\), reserve \(B\) ordinary pairs and spend \(w\) ordinary steps. At \(w=1\) a stall in (2) forces \(M=q+u\), so a rich active vertex breaks equality. Now choose two indirect assignments and use \(B-1\) reserve steps. If \(B=0,w=1\), just choose the two indirect assignments. If \(i\) ordinary steps precede these assignments, then \(|H\cap J|-i\ge D-w-M-i\ge2\) by \(d\ge3\), \(M\le q\) and \(i\le B\).
+
+If \(B=w=0\), then \(p=g\). Use one direct side when \(M>0\), otherwise two indirect sides. With \(\alpha=1\) or \(2\), the short construction above uses \(p+d+1-\alpha\) anchors, omitting just one in the two-indirect case. This gives the target length.
+\file{\texttt{firstCase}, \texttt{Prepared.second}, \texttt{Prepared.spacious}, \texttt{Prepared.zeroWidth}.}
+
+\sect{07 \enspace / \enspace THE UNIFORM STEP}{Commit the exceptional ends first}
+From now on \(1\le q\), \(q+u\le g\) and \(w\ge2\). To avoid confusion with the answer \(F(s,t)\), write
+\[
+    f=q+u,\qquad r=g-f+1\ge1,\qquad e-(q-1)=w+r .
+\]
+The term \(q-1\) pays for the exceptional path's internal connectors. We must spend \(w+r\) other positions. This is the same budget in both remaining cases.
+\sub{Choosing the two sides}
+If \(M>0\), book one direct side and one indirect side. Otherwise book two indirect sides. Thus
+\[
+ \alpha=\begin{cases}1&M>0,\\2&M=0.\end{cases}
+\]
+Indeed \(D-w-M\ge1\) in the first case since \(M\le q\le g-u\), \(D\ge k\) and \(k=w+2g-u\). In the second case \(D-w\ge2\). The two anchors are distinct. If \(q=1\), both bookings refer to the same exceptional vertex.
+
+Remove the \(\alpha\) booked positions from the working set, protecting their anchors and the direct anchor if present. No loose position has been lost, and no remaining anchor mate conflicts with a protected anchor. Every ordinary vertex still has at least \(w-\alpha\) red neighbours. Write \(j=\alpha+i\) for the total spent so far, excluding the late connectors.
+\sub{The only split needed}
+Choose \(r-1\) ordinary pairs by page 4. If another pair remains among the active ordinary vertices, reserve that one too. The identity \(p=k-q\) gives
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+&Reserved pairs \(B\)&Active vertices \(p_0\)&Goal before reserve\\
+\midrule
+III \quad Exactly \(r-1\) pairs &\(r-1\)&\(w+f\)&\(j=w+1\)\\
+IV \quad At least \(r\) pairs &\(r\)&\(w+f-2\)&\(j=w\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At either goal there are exactly \(B\) positions left before the connectors. If \(B=0\) close immediately. If one further ordinary operation succeeds, use \(B-1\) steps from page 6. Otherwise we must prove availability for the last reserve step.
+
+\key{A fresh position is usable if it is in \(J\), or if it is red to a free end in some permitted arrangement of the ordinary paths. Different positions can use different arrangements. Only one of them will be needed for the final contact.}
+\file{\texttt{Prepared.book}, \texttt{Booking.ports}, \texttt{Booking.finalize}, \texttt{Prepared.general}.}
+
+\sect{08 \enspace / \enspace COUNTING AT THE BOUNDARY}{How to count an end with no contact}
+For \(j=w\) the trivial lower bound \(v=w-j\) in (1) is zero. We need an extra argument. Fix the spent positions and \(b,a\). Minimise \(c\) and suppose no arrangement can take one more ordinary step.
+\sub{The count at \(j=w\)}
+Consider all ordinary vertices that can appear as free ends in a minimising arrangement. An end with no fresh red contact sees all \(w\) spent positions. If there is such an end and an active matched pair, exposure makes either member of that pair available. This gives the second sufficient condition on page 6.
+
+Otherwise at most \(f-M\) distinct such ends have no fresh red contact. Indeed, each is non-rich, and an active vertex with a mate in \(P\) has an active mate since the reserve contains whole pairs. Apply page 4.
+
+Give each of these vertices a private token. For every other free end count the fresh red contacts themselves. For any one arrangement choose a free end per non-double path. Their counted objects are distinct since a shared fresh contact would give a join. If \(c>0\), a bare end misses two spent caps and therefore has at least two fresh contacts. The total is at least
+\[
+     (b-c)+(b+c-a)\ind{c>0}\ \ge\ b\qquad (b\ge a).             \tag{3}
+\]
+\sub{Two consequences of equality}
+With \(c=0\), if there are only \(b\) available objects, all are counted. No selectable end can contribute two. One can start the selection with that particular end and choose one from each remaining path. The same reasoning applies to a capacity of \(b+h\) when \(h\) loose positions are unusable in every arrangement. If \(b>a\), equality in (3) also forces \(c=0\).
+\sub{A stronger count for Case III}
+When all active pairs are absent, we may give a private token to \emph{every} non-rich active vertex, even if it also has fresh contacts. There are at most \(f-M\) tokens. Count all fresh contacts in addition. At \(j=w\) each selectable end contributes at least one object, and an end missing a booked position contributes at least two. This follows from degree \(w+1\) for a rich vertex and degree \(w\) plus the token otherwise. At \(j=w+1\) the same lower count of one holds provided each rich end sees a fresh position. A bare end missing two caps still contributes at least two there.
+\file{\texttt{Stage.coldPay}, \texttt{Stage.tally}, \texttt{Stage.shortfall}, \texttt{Stage.rigid}, \texttt{Stage.seeCap}.}
+
+\sect{09 \enspace / \enspace CASE III}{Exactly the minimum number of pairs}
+Here \(B=r-1\), \(p_0=w+f\). No active vertex has its mate in \(P\). Moreover, \emph{every loose position has an active mate}. To prove this, add one loose position \(z\) to \(A\cup P\). The count on page 4 now forces \(B+1\) full pairs. Since \(z\) is loose it cannot pair with \(A\). The new pair therefore joins it to an ordinary vertex outside the reserve.
+
+\sub{Reaching \(j=w\)}
+For \(v=w-j\ge1\) we have \(L=f+\alpha+v\). By (2) a stall requires
+\[
+           (f+\alpha+v-1)v\le M+\alpha\le f+\alpha.
+\]
+Only \(v=1\), \(M=f\) is possible. There is then no non-rich active vertex, so equality is impossible. We reach \(w\).
+
+\sub{If we can reach \(j=w+1\)}
+The goal is reached. If \(B=0\) we are done. If another ordinary step works we only need \(B-1\) reserve steps. Suppose it fails. Here \(b=f+\alpha-1+a>a\). The number of fresh loose positions plus the tokens for all non-rich active vertices is at most
+\[
+       (M+\alpha-1+a)+(f-M)=b .
+\]
+If a rich free end has no fresh contact, it sees all \(w+1\) spent positions. Expose the active mate of any prescribed fresh loose position, making it usable. Otherwise (3) and the stronger count on page 9 force \(c=0\), and every fresh loose position is counted. Thus any fresh position works for the reserve.
+\sub{If we cannot reach \(w+1\) by ordinary steps}
+Now \(b=f+\alpha+a>a\). The capacity is again \(b\). The stronger count forces \(c=0\) and every selectable end sees every booked position. Take a bare path, give it one booked position and its anchor, and set it aside. This frees one side of the exceptional path.
+
+The remaining \(b-1\) paths still account for at least \(b-1\) objects, so at most one fresh loose position is unavailable. At least \(D-w\ge2\) fresh positions lie in \(H\). Pick a usable one, \(z\), and connect the released side there. If \(z\in J\), use its anchor. Otherwise take a path whose end sees \(z\). Setting that path aside loses one more count, but \(z\) itself has now been spent. With at most one position still unavailable, page 6 finishes the \(B\) reserve steps. In either branch the total is \((w+1)+B=w+r\).\donepf
+\file{\texttt{Prepared.exhaust}, \texttt{Stage.late}, \texttt{Ledger.pluck}, \texttt{Booking.slide}, \texttt{Prepared.minimumPairs}.}
+
+\sect{10 \enspace / \enspace CASE IV}{One further pair can be reserved}
+Here \(B=r\ge1\), \(p_0=w+f-2\). The objective before the reserve is \(j=w\). If \(w=\alpha=2\), it is met at once, so proceed to page 13. Until \(j=w-1\), a stall would have \(v\ge2\) and \(L=f+\alpha+v-2\). Inequality (2) gives
+\[
+ (f+\alpha+v-3)v\le M+\alpha\le f+\alpha.
+\]
+Since \(f+\alpha\ge2\), this forces \(v=2\), \(f=\alpha=M=1\), \(L=2\), \(a=c=0\). There is a rich active vertex. Indeed, \(M=f\) excludes a non-rich vertex without an active mate, and a matched pair has a rich member. Expose that vertex to contradict equality.
+
+\sub{At \(j=w-1\)}
+If an ordinary advance is possible, proceed to page 13. Otherwise choose a minimum-double arrangement. We have
+\[
+ v=1,\quad b=f+\alpha-1+a,\qquad
+ \#\{\text{fresh loose positions}\}=M+\alpha+1+a\le b+2 .
+\]
+If \(c>0\), (1) would require at least \(b-c+2(b-a+c)>b+2\) fresh loose positions, since \(b-a\ge1\). Hence \(c=0\). Each selected end has at least one fresh loose neighbour. At least \(D-w+1\ge3\) fresh positions lie in \(H\).
+\sub{Freeing one exceptional side}
+\textbf{One indirect booking.} Release the direct side. At least \(b\) distinct loose positions are seen, so at most two are missed. Among three fresh positions of \(H\), choose one in \(J\) or seen by a free ordinary end.
+
+\textbf{Two indirect bookings.} Now \(M=0\), so there are at most \(b+1\) fresh loose positions. Some free end sees a booked position. Otherwise all selected ends would have at least three fresh contacts since only \(w-3\) ordinary positions have been spent. That would give \(3b\le b+1\), impossible. Give that end its visible booking, with the corresponding anchor. The other \(b-1\) paths still see at least \(b-1\) distinct loose positions. At most two are missed, so the same choice among three works without involving the path that just took a cap.
+
+\key{In both branches one exceptional side remains booked through \(z\in H\cap J\). The other side can use a fresh position \(v_*\in H\). If it has an anchor mate, both sides are booked again at total \(w\). If it is loose, page 12 handles the change.}
+\file{\texttt{growReserve}, \texttt{Booking.before}, \texttt{Booking.pay}, \texttt{Booking.release}, \texttt{Half.catchAll}.}
+
+\sect{11 \enspace / \enspace A MARKED POSITION}{Why the exceptional path survives}
+Suppose \(v_*\) on page 11 is loose. Its red ordinary contact is a free path end. Attach that end to \(v_*\) and, temporarily, regard \(v_*\) as an allowed cap. Keep the booking through \(z\) fixed. The following argument guarantees that the temporary cap can be replaced by a genuine red path whenever it is needed.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},dot/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=6mm},special/.style={dot,very thick,draw=teal,fill=wash}]
+\draw[very thick,rcol] (-.15,0)--(2.35,0);
+\node[dot] at (.6,0) {\(p\)};
+\node[special] at (2.35,0) {\(v_*\)};
+\node[ink] at (1.1,.69) {Temporary cap};
+\draw[very thick,teal,->] (3.15,0)--(4.35,0);
+\draw[very thick,rcol] (4.95,0)--(8.7,0);
+\draw[very thick,rcol,dashed] (8.7,0)--(11.25,0);
+\draw[very thick,rcol] (11.25,0)--(14.1,0);
+\foreach \x/\lab in {5.4/p,8.7/y_1,11.25/y_q,12.65/z,14.1/A_z} \node[dot] at (\x,0) {\(\lab\)};
+\node[special] at (7.05,0) {\(v_*\)};
+\node[ink] at (9.6,.69) {Actual exceptional path and remaining anchor};
+\node[teal] at (9.97,-.67) {Connectors in \(H\) chosen last};
+\end{tikzpicture}
+\end{center}
+For \(q=1\) the two labelled exceptional vertices are a single vertex and the dashed portion is empty. The anchor \(A_z\) is the mate of \(z\).
+\sub{The cap cannot disappear}
+Work in \(V\setminus\{z\}\), let \(T\) be the ordinary spent set including \(v_*\), and count \(v_*\) among the \(a\) caps. Initially \(|T|=w-1\). The genuine loose set has \(w+M\) elements. After the temporary promotion the fresh loose count is at most
+\[
+                 (w+M-1)+a-|T|.                       \tag{4}
+\]
+This bound persists when rearranging at fixed counts. It also persists after adding one new position and updating the counts by a join or attachment. We require this extra step to keep all of \(T\), in particular \(v_*\).
+
+If all \(a\) caps were genuine, at least \(a\) occupied positions would have anchor mates. At least \(w+M+a-|T|\) genuine loose positions would then be fresh. Since \(v_*\in T\), every one of them is counted in (4), a contradiction. Thus every arrangement under consideration uses \(v_*\) as a cap. Expanding it preserves any other exposed end needed to receive a contact.
+\sub{Finishing the marked case}
+If an extra operation works, expand and spend \(r-1\) reserve steps. Otherwise \(b=f-1+a\ge a\). Adding at most \(f-M\) tokens to (4) gives capacity \(b+1\). By page 9 at most one position is unavailable, or all offers of an active pair are usable. Expand and apply page 6 for \(r\) steps.\donepf
+\file{\texttt{Stage.must}, \texttt{Lead.mark}, \texttt{Crew.marked}, \texttt{Half.expand}, \texttt{Half.finish}.}
+
+\sect{12 \enspace / \enspace THE LAST TWO MISSES}{Moving one exceptional end}
+It remains to consider a genuine two-sided booking at total \(j=w\) in Case IV. This includes the possibility of two indirect bookings obtained after a switch, even when \(M>0\). If an extra operation works, use \(r-1\) reserve steps. Otherwise minimise the number of doubles. Here
+\[
+ b=f+\alpha-2+a\ge a,\qquad
+ \#\{\text{fresh loose positions}\}+(f-M)=b+2 .
+\]
+If page 9 already supplies the last reserve step, we are done. Otherwise there are exactly two unusable positions. We shall temporarily free one exceptional end while retaining a set \(Y\) of ordinary contacts. We need the following properties.
+\begin{enumerate}
+\item Every member of \(Y\) is usable with the original booking.
+\item With one exceptional end free, it can connect through any fresh member of \(H\cap Y\) to another path or a spare anchor.
+\item At most three fresh positions lie outside \(Y\).
+\end{enumerate}
+\sub{Constructing \(Y\)}
+If one side is direct, release it and keep its anchor as a singleton. For \(Y\) take all ordinary usable positions. There were at most two misses.
+
+If both sides are indirect, then \(b>a\). The two misses force equality in (3). Thus \(c=0\), and each selectable end has at most one fresh red contact. Choose a bare path. Either free end sees at least one of the two booked positions, since missing both would give at least two fresh red contacts. Give it such a booking with its anchor and set this path aside.
+
+Let \(Y\) consist of all fresh anchor mates and the fresh contacts available on the remaining paths. Removing one path leaves at least \(b-1\) counted objects against capacity \(b+2\), hence at most three misses. Any arrangement of the remaining paths may be combined with the original bare path to realise the same contact under the original booking. This proves all three properties.
+\sub{The final alternative}
+At least \(D-w\ge2\) fresh positions lie in \(H\). If one belongs to \(Y\), spend it by connecting the freed exceptional end there. This is the extra step and leaves \(r-1\) reserve steps. Otherwise all these positions are among the at most three misses. They can accept the last reserve contact directly through the freed exceptional end. Positions of \(Y\) can instead use the original booking. Thus \(Y\cup H\) misses at most one fresh position. Page 6 spends the required \(r\) positions. This finishes Case IV.\donepf
+\file{\texttt{Stage.shortfall}, \texttt{Booking.swing}, \texttt{Booking.atWidth}, \texttt{Reserve.finish}.}
+
+\sect{13 \enspace / \enspace CLOSURE}{From red paths to the exact formula}
+\sub{The order of choices}
+In Cases III and IV we have now spent \(w+r\) distinct ring positions outside \(A\). All selected paths are disjoint. The \(q-1\) internal exceptional connectors can be chosen from the remaining positions of \(H\), since
+\[
+           |H|-(w+r)=D-e+q-1\ \ge\ q-1 .
+\]
+Each of these positions is red to both exceptions it joins. Each path construction used above works for any such list of connectors. Thus the contacts needed for the reserve can be chosen first.
+
+\sub{Why the pieces close}
+Restore the anchor mates at all genuine caps. Include unused anchors as singleton paths. Each of the two ends of a path belongs to \(A\) or \(P\), counting the sides of a singleton separately. A side in \(A\) can be joined in red to either kind of side on a different path.
+
+Give each path score equal to its number of anchor sides minus one. The scores are \(-1,0,1\). Each used anchor lies at a path end and contributes one side. Each singleton anchor contributes two. If \(S_0\) anchors are singletons and \(L_0\) pieces contain outsiders, total score is
+\[
+             D+S_0-(S_0+L_0)=D-L_0\ge D-k\ge0 .
+\]
+The short constructions on page 7 already close on their chosen anchors. For every other construction, pair paths of opposite score and join across one anchor side. Each combined path has score zero. Orient the remaining paths with an anchor on the left, concatenate them in red and close from the last end to the first. Distinctness follows from disjointness and use of each vertex just once. The result is a red simple cycle of length \(D+k+e=2k+d=s\).
+
+\key{\textbf{The logical conclusion.} Cases III and IV prove \texttt{Prepared.general} for \(w\ge2\). Page 7 supplies widths zero and one, giving \texttt{Prepared.unrestricted}. For any prepared instance with \(1\le q\), \(q+u\le g\) and no blue \(C_{m+1}\), this produces a red \(C_{2k+d}\). Cases I and II remove the two restrictions on \(q\).}
+\sub{Two routes to the exact formula}
+The theorem \texttt{extension} proves the full \texttt{LocalExtension} proposition. Applying \texttt{sufficient} rules out the obstruction on page 3 and combines the upper and lower bounds. As a cross-check, \texttt{solveWindow} also discharges the narrower hypothesis of \texttt{sufficient16}. Both routes give \texttt{FullFormula}. Relabelling and colour exchange give the result for arbitrary matchings in either order.\donepf
+\file{\texttt{Scene.settle}, \texttt{Deck.close}, \texttt{Prepared.unrestricted}, \texttt{extension}, \texttt{verified}, \texttt{viaRestricted}.}
+
+\sect{14 \enspace / \enspace THE EXACT STATEMENT}{A finite graph formulation}
+Use vertices \(\{0,\dots,n-1\}\), denoted by \fn{Fin n}. A colouring is a pair of symmetric loopless relations \(R,B\) on this set. Every pair of distinct vertices belongs to at least one relation. Write \(W=R\cap B\).
+\begin{itemize}
+\item Every vertex has at most one neighbour in \(W\).
+\item For every two distinct vertices, at least one has a neighbour in \(W\).
+\end{itemize}
+Thus \(W\) is a matching leaving at most one vertex uncovered. This is equivalent to maximum size in \(K_n\). The conditions allow any choice of pairs.
+
+For any colour relation \(E\), the assertion \(\mathcal C_m(E)\) means \(m\ge3\) and there exists an injective map \(v:\{0,\ldots,m-1\}\to\{0,\ldots,n-1\}\) satisfying
+\[
+  E\bigl(v(i),v((i+1)\bmod m)\bigr)\qquad(0\le i<m).
+\]
+The closing edge occurs when \(i=m-1\). This definition allows arbitrary chords.
+
+\key{For \(n=F(s,t)\), the theorem \fn{Finish.finite} proves both statements below.
+\begin{enumerate}
+\item Every legal colouring on \(n\) vertices has \(\mathcal C_s(R)\) or \(\mathcal C_t(B)\).
+\item For each \(\ell<n\) there exists a legal colouring on \(\ell\) vertices with neither \(\mathcal C_s(R)\) nor \(\mathcal C_t(B)\).
+\end{enumerate}}
+\sub{A complete block of the former exceptions}
+Taking \(k=7\) in the five families on page 3 shows how the theorem works beyond all earlier finite checks.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\((s,t)\)&\((19,19)\)&\((20,20)\)&\((20,21)\)&\((21,22)\)&\((21,23)\)\\
+\midrule
+Largest avoiding order &24&25&26&27&28\\
+First forcing order &25&26&27&28&29\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at \((20,21)\), use \(20+6=26\) vertices in the first lower construction on page 2. A red cycle has length at most \(18\). A blue cycle has length at most \(20\). On \(27\) vertices the theorem forces the required red \(20\)-cycle or blue \(21\)-cycle. At \((21,21)\), the exceptional diagonal formula gives \(28\).
+\file{The definitions \texttt{Colouring}, \texttt{Cycle} and \texttt{Sharp} occupy the opening of \texttt{FiniteXVII.lean}. Theorem \texttt{FiniteBoard.readout} transports both quantifiers to this formulation.}
+
+\sect{15 \enspace / \enspace VERIFICATION}{What the certificate proves}
+\sub{Inspect the statement first}
+Start with \fn{FiniteXVII.lean} and \fn{FormulaXVII.lean}. The theorem \fn{WildCycles.Finish.finite} has only the numbers \(s,t\) and the inequalities \(3\le s\le t\) as inputs. The intermediate \fn{arbitraryOrder} theorem handles either order of the lengths. Inspect \fn{LabelsXVII.lean} for relabelling and \fn{WMCore.lean} for the internal graph and cycle definitions.
+
+As a separate model check, \fn{checks/examplesXVII.py} enumerates all \(17{,}043{,}735\) colourings on boards of orders zero through eight with a fixed maximum matching. All 189 combinations of board order and target lengths in that test agree with the formula. The theorem does not use this enumeration.
+
+\sub{Reproduce the check}
+From the root of the extracted archive, use Lean 4.28.0 and Python 3.10 or later. The full command regenerates the finite proof data and checks all sources. No external mathematical library is required.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Purpose & Command\\
+\midrule
+Check the archived files & \fn{sha256sum -c SHA256SUMS}\\
+Only the uniform local step & \fn{python3 checks/localXVII.py}\\
+Local step with fresh replay & \fn{python3 checks/localXVII.py --replay}\\
+Complete theorem & \fn{JOBS=2 bash verify.sh}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full run has 1,002 Lean modules. It uses the inherited finite proofs for small lengths. For the large fourteenth-row computation, the decoder submits ordinary proof terms to Lean. The check includes a valid example and a corrupted cycle with one vertex repeated. The latter must be rejected. The separate numerical tests for rows 17 and 18 from Note XVI play no role in this proof.
+
+\sub{Scope of the result}
+The theorem dependencies reported by Lean for the final formula are propositional extensionality, classical choice and quotient soundness. The audit checks 798 distinct dependency reports and the final statements. The short build extracts local declarations and checks the extension argument in isolation. The complete build checks the global reduction, finite bases, both bounds and relabelling together.
+
+A reader should check the model against the intended problem before drawing conclusions beyond it. This note makes no priority claim. The proof was produced with AI. Independent review is pending.
+\file{See \texttt{records/Lean-XVII.txt}, \texttt{records/Uniform-XVII.txt} and the archive's \texttt{README.md}.}
+\end{document}

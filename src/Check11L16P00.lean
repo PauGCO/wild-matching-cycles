@@ -1,0 +1,175 @@
+import Check11L00P00
+import Check11L03P00
+import Check11L15P00
+set_option autoImplicit false
+set_option maxHeartbeats 32000000
+set_option maxRecDepth 8192
+namespace WildCycles.Ring.G11
+variable (P : Panel 11)
+theorem piece1551 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebel : P.b 4 11) (ebfg : P.b 5 6) (ebgh : P.b 6 7) (ebhi : P.b 7 8) (ebij : P.b 8 9) (ebil : P.b 8 11) (ebjk : P.b 9 10) (erbd : P.r 1 3) (erbf : P.r 1 5) (erbh : P.r 1 7) (erbj : P.r 1 9) (erbk : P.r 1 10) (erbl : P.r 1 11) (erbn : P.r 1 13) (erdf : P.r 3 5) (erdh : P.r 3 7) (erdj : P.r 3 9) (erdk : P.r 3 10) (erdl : P.r 3 11) (erfj : P.r 5 9) (ergl : P.r 6 11) (erhk : P.r 7 10) (erjl : P.r 9 11) (erkl : P.r 10 11) : False :=
+  fork6_13 P
+    (fun ergn => cyrbfjdhklgn P erbf erbn erdh erdj erfj ergl ergn erhk erkl)
+    (fun ebgn => fork3_13 P
+    (fun erdn => piece1548 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebel ebfg ebgh ebgn ebhi ebij ebil ebjk erbd erbf erbh erbj erbk erbl erbn erdf erdh erdk erdl erdn erfj ergl erhk erjl erkl)
+    (fun ebdn => cybabcdngfelijk P ebab ebak ebbc ebcd ebdn ebef ebel ebfg ebgn ebij ebil ebjk))
+theorem piece2231 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebel : P.b 4 11) (ebfg : P.b 5 6) (ebgh : P.b 6 7) (ebgl : P.b 6 11) (ebhi : P.b 7 8) (ebij : P.b 8 9) (ebjk : P.b 9 10) (eran : P.r 0 13) (erbd : P.r 1 3) (erbf : P.r 1 5) (erbh : P.r 1 7) (erbk : P.r 1 10) (erbl : P.r 1 11) (erbn : P.r 1 13) (erdf : P.r 3 5) (erdh : P.r 3 7) (erdk : P.r 3 10) (erdl : P.r 3 11) (erdn : P.r 3 13) (erfh : P.r 5 7) (erfk : P.r 5 10) (erfl : P.r 5 11) (erfn : P.r 5 13) (erhl : P.r 7 11) (eril : P.r 8 11) (erjl : P.r 9 11) (erkl : P.r 10 11) (erkn : P.r 10 13) : False :=
+  fork0_9 P
+    (fun eraj => cyrajlkfhdbn P eraj eran erbd erbn erdh erfh erfk erjl erkl)
+    (fun ebaj => fork0_8 P
+    (fun erai => cyrailkfhdbn P erai eran erbd erbn erdh erfh erfk eril erkl)
+    (fun ebai => piece2229 P ebab ebai ebaj ebak ebal ebbc ebcd ebcl ebde ebef ebel ebfg ebgh ebgl ebhi ebij ebjk eran erbd erbf erbh erbk erbl erbn erdf erdh erdk erdl erdn erfh erfk erfl erfn erhl eril erjl erkl erkn))
+theorem piece2879 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebel : P.b 4 11) (ebfg : P.b 5 6) (ebgh : P.b 6 7) (ebgl : P.b 6 11) (ebhi : P.b 7 8) (ebij : P.b 8 9) (ebjk : P.b 9 10) (ebjl : P.b 9 11) (erbd : P.r 1 3) (erbf : P.r 1 5) (erbh : P.r 1 7) (erbi : P.r 1 8) (erbk : P.r 1 10) (erbl : P.r 1 11) (erdf : P.r 3 5) (erdh : P.r 3 7) (erdk : P.r 3 10) (erdl : P.r 3 11) (erfh : P.r 5 7) (erfk : P.r 5 10) (erhk : P.r 7 10) (erhl : P.r 7 11) (erik : P.r 8 10) (eril : P.r 8 11) (erkl : P.r 10 11) : False :=
+  fork3_8 P
+    (fun erdi => fork5_8 P
+    (fun erfi => piece2876 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebel ebfg ebgh ebgl ebhi ebij ebjk ebjl erbd erbf erbh erbi erbk erbl erdf erdh erdi erdk erdl erfh erfi erfk erhk erhl erik eril erkl)
+    (fun ebfi => cybabcdefihgljk P ebab ebak ebbc ebcd ebde ebef ebfi ebgh ebgl ebhi ebjk ebjl))
+    (fun ebdi => cybabcdihgfeljk P ebab ebak ebbc ebcd ebdi ebef ebel ebfg ebgh ebhi ebjk ebjl)
+theorem piece3221 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebel : P.b 4 11) (ebfg : P.b 5 6) (ebgh : P.b 6 7) (ebgl : P.b 6 11) (ebhi : P.b 7 8) (ebij : P.b 8 9) (ebil : P.b 8 11) (ebjk : P.b 9 10) (erbd : P.r 1 3) (erbf : P.r 1 5) (erbh : P.r 1 7) (erbj : P.r 1 9) (erbk : P.r 1 10) (erdf : P.r 3 5) (erdh : P.r 3 7) (erdk : P.r 3 10) (erdl : P.r 3 11) (erfh : P.r 5 7) (erfk : P.r 5 10) (erhk : P.r 7 10) (erhl : P.r 7 11) (erjl : P.r 9 11) (erkl : P.r 10 11) : False :=
+  fork3_9 P
+    (fun erdj => fork5_9 P
+    (fun erfj => piece3219 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebel ebfg ebgh ebgl ebhi ebij ebil ebjk erbd erbf erbh erbj erbk erdf erdh erdj erdk erdl erfh erfj erfk erhk erhl erjl erkl)
+    (fun ebfj => cybabcdelihgfjk P ebab ebak ebbc ebcd ebde ebel ebfg ebfj ebgh ebhi ebil ebjk))
+    (fun ebdj => cybabclihgfedjk P ebab ebak ebbc ebcl ebde ebdj ebef ebfg ebgh ebhi ebil ebjk)
+theorem piece3996 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebfg : P.b 5 6) (ebfl : P.b 5 11) (ebgh : P.b 6 7) (ebhi : P.b 7 8) (ebij : P.b 8 9) (ebjk : P.b 9 10) : False :=
+  fork1_11 P
+    (fun erbl => fork3_11 P
+    (fun erdl => fork4_11 P
+    (fun erel => fork6_11 P
+    (fun ergl => fork10_11 P
+    (fun erkl => fork1_10 P
+    (fun erbk => fork4_10 P
+    (fun erek => fork1_4 P
+    (fun erbe => fork1_6 P
+    (fun erbg => fork1_3 P
+    (fun erbd => fork3_6 P
+    (fun erdg => fork7_11 P
+    (fun erhl => fork8_11 P
+    (fun eril => piece3507 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebfg ebfl ebgh ebhi ebij ebjk erbd erbe erbg erbk erbl erdg erdl erek erel ergl erhl eril erkl)
+    (fun ebil => fork9_11 P
+    (fun erjl => fork7_10 P
+    (fun erhk => fork4_7 P
+    (fun ereh => fork6_9 P
+    (fun ergj => fork1_13 P
+    (fun erbn => piece3511 P ebab ebak ebbc ebcd ebef ebfg ebgh ebhi ebij ebjk erbd erbe erbn erdg ereh ergj erhk erjl erkl)
+    (fun ebbn => piece3514 P ebab ebak ebal ebbc ebbn ebcd ebcl ebef ebfg ebfl ebgh ebhi ebij ebjk erbd erbg ereh ergj erhk erjl erkl))
+    (fun ebgj => cybabcdeflihgjk P ebab ebak ebbc ebcd ebde ebef ebfl ebgh ebgj ebhi ebil ebjk))
+    (fun ebeh => cybabcdehgflijk P ebab ebak ebbc ebcd ebde ebeh ebfg ebfl ebgh ebij ebil ebjk))
+    (fun ebhk => cybabcdefghkjil P ebab ebal ebbc ebcd ebde ebef ebfg ebgh ebhk ebij ebil ebjk))
+    (fun ebjl => cybabcdefghiljk P ebab ebak ebbc ebcd ebde ebef ebfg ebgh ebhi ebil ebjk ebjl)))
+    (fun ebhl => fork8_11 P
+    (fun eril => fork6_10 P
+    (fun ergk => fork4_6 P
+    (fun ereg => fork1_8 P
+    (fun erbi => fork6_8 P
+    (fun ergi => fork3_8 P
+    (fun erdi => piece3969 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebfg ebfl ebgh ebhi ebhl ebij ebjk erbd erbe erbg erbi erbk erbl erdg erdi erdl ereg erek erel ergi ergk ergl eril erkl)
+    (fun ebdi => cybabclhgfedijk P ebab ebak ebbc ebcl ebde ebdi ebef ebfg ebgh ebhl ebij ebjk))
+    (fun ebgi => cybabcdeflhgijk P ebab ebak ebbc ebcd ebde ebef ebfl ebgh ebgi ebhl ebij ebjk))
+    (fun ebbi => cybakjibcdefghl P ebak ebal ebbc ebbi ebcd ebde ebef ebfg ebgh ebhl ebij ebjk))
+    (fun ebeg => cybabcdegflhijk P ebab ebak ebbc ebcd ebde ebeg ebfg ebfl ebhi ebhl ebij ebjk))
+    (fun ebgk => cybabcdefgkjihl P ebab ebal ebbc ebcd ebde ebef ebfg ebgk ebhi ebhl ebij ebjk))
+    (fun ebil => cybabcdefghlijk P ebab ebak ebbc ebcd ebde ebef ebfg ebgh ebhl ebij ebil ebjk)))
+    (fun ebdg => cybabclfedghijk P ebab ebak ebbc ebcl ebde ebdg ebef ebfl ebgh ebhi ebij ebjk))
+    (fun ebbd => cybakjihgfedbcl P ebak ebal ebbc ebbd ebcl ebde ebef ebfg ebgh ebhi ebij ebjk))
+    (fun ebbg => cybakjihgbcdefl P ebak ebal ebbc ebbg ebcd ebde ebef ebfl ebgh ebhi ebij ebjk))
+    (fun ebbe => cybabedclfghijk P ebab ebak ebbe ebcd ebcl ebde ebfg ebfl ebgh ebhi ebij ebjk))
+    (fun ebek => cybabcdekjihgfl P ebab ebal ebbc ebcd ebde ebek ebfg ebfl ebgh ebhi ebij ebjk))
+    (fun ebbk => cybabkjihgfedcl P ebab ebal ebbk ebcd ebcl ebde ebef ebfg ebgh ebhi ebij ebjk))
+    (fun ebkl => cybabcdefghijkl P ebab ebal ebbc ebcd ebde ebef ebfg ebgh ebhi ebij ebjk ebkl))
+    (fun ebgl => cybabcdeflghijk P ebab ebak ebbc ebcd ebde ebef ebfl ebgh ebgl ebhi ebij ebjk))
+    (fun ebel => cybabcdelfghijk P ebab ebak ebbc ebcd ebde ebel ebfg ebfl ebgh ebhi ebij ebjk))
+    (fun ebdl => cybabcldefghijk P ebab ebak ebbc ebcl ebde ebdl ebef ebfg ebgh ebhi ebij ebjk))
+    (fun ebbl => cybablcdefghijk P ebab ebak ebbl ebcd ebcl ebde ebef ebfg ebgh ebhi ebij ebjk)
+theorem piece4305 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebfg : P.b 5 6) (ebgh : P.b 6 7) (ebgl : P.b 6 11) (ebhi : P.b 7 8) (ebij : P.b 8 9) (ebil : P.b 8 11) (ebjk : P.b 9 10) (erbd : P.r 1 3) (erbf : P.r 1 5) (erbh : P.r 1 7) (erbj : P.r 1 9) (erbk : P.r 1 10) (erbl : P.r 1 11) (erdh : P.r 3 7) (erdj : P.r 3 9) (erdl : P.r 3 11) (erel : P.r 4 11) (erfh : P.r 5 7) (erfk : P.r 5 10) (erhj : P.r 7 9) (erhk : P.r 7 10) (erjl : P.r 9 11) (erkl : P.r 10 11) : False :=
+  fork1_13 P
+    (fun erbn => fork4_13 P
+    (fun eren => cyrbdjhfklen P erbd erbn erdj erel eren erfh erfk erhj erkl)
+    (fun eben => piece4300 P ebab ebak ebal ebbc ebcd ebcl ebde ebef eben ebfg ebgh ebgl ebhi ebij ebil ebjk erbd erbf erbh erbj erbk erbl erbn erdh erdj erdl erel erfh erfk erhj erhk erjl erkl))
+    (fun ebbn => piece4304 P ebab ebak ebal ebbn ebcd ebcl ebde ebef ebfg ebgh ebgl ebhi ebij ebjk erbd erbj erdh erel erfh erfk erkl)
+theorem piece4387 (ebab : P.b 0 1) (ebak : P.b 0 10) (ebal : P.b 0 11) (ebbc : P.b 1 2) (ebcd : P.b 2 3) (ebcl : P.b 2 11) (ebde : P.b 3 4) (ebef : P.b 4 5) (ebfg : P.b 5 6) (ebgh : P.b 6 7) (ebhi : P.b 7 8) (ebhl : P.b 7 11) (ebij : P.b 8 9) (ebjk : P.b 9 10) (erbk : P.r 1 10) (erbl : P.r 1 11) (erdl : P.r 3 11) (ergk : P.r 6 10) (ergl : P.r 6 11) (eril : P.r 8 11) (erkl : P.r 10 11) : False :=
+  fork1_6 P
+    (fun erbg => fork1_8 P
+    (fun erbi => fork1_3 P
+    (fun erbd => fork3_8 P
+    (fun erdi => fork4_11 P
+    (fun erel => fork5_11 P
+    (fun erfl => fork1_13 P
+    (fun erbn => fork1_12 P
+    (fun erbm => fork3_13 P
+    (fun erdn => fork6_13 P
+    (fun ergn => fork4_12 P
+    (fun erem => cyrbidngklem P erbi erbm erdi erdn erel erem ergk ergn erkl)
+    (fun ebem => fork5_12 P
+    (fun erfm => cyrbidngklfm P erbi erbm erdi erdn erfl erfm ergk ergn erkl)
+    (fun ebfm => cybabcdemfghijk P ebab ebak ebbc ebcd ebde ebem ebfg ebfm ebgh ebhi ebij ebjk)))
+    (fun ebgn => fork0_13 P
+    (fun eran => fork5_13 P
+    (fun erfn => fork6_12 P
+    (fun ergm => cyrbidnflkgm P erbi erbm erdi erdn erfl erfn ergk ergm erkl)
+    (fun ebgm => fork0_12 P
+    (fun eram => cyrambgklidn P eram eran erbg erbm erdi erdn ergk eril erkl)
+    (fun ebam => cybakjihlcdefgm P ebak ebam ebcd ebcl ebde ebef ebfg ebgm ebhi ebhl ebij ebjk)))
+    (fun ebfn => cybabcdefnghijk P ebab ebak ebbc ebcd ebde ebef ebfn ebgh ebgn ebhi ebij ebjk))
+    (fun eban => cybakjihlcdefgn P ebak eban ebcd ebcl ebde ebef ebfg ebgn ebhi ebhl ebij ebjk)))
+    (fun ebdn => fork2_13 P
+    (fun ercn => fork4_13 P
+    (fun eren => fork9_13 P
+    (fun erjn => fork3_9 P
+    (fun erdj => cyrbidjnelgk P erbi erbk erdi erdj erel eren ergk ergl erjn)
+    (fun ebdj => fork8_10 P
+    (fun erik => fork3_12 P
+    (fun erdm => cyrbmdikglen P erbm erbn erdi erdm erel eren ergk ergl erik)
+    (fun ebdm => fork2_12 P
+    (fun ercm => cyrbdiklencm P erbd erbm ercm ercn erdi erel eren erik erkl)
+    (fun ebcm => cybabcmdefghijk P ebab ebak ebbc ebcm ebde ebdm ebef ebfg ebgh ebhi ebij ebjk)))
+    (fun ebik => cybabclhgfedjik P ebab ebak ebbc ebcl ebde ebdj ebef ebfg ebgh ebhl ebij ebik)))
+    (fun ebjn => cybabclhgfednjk P ebab ebak ebbc ebcl ebde ebdn ebef ebfg ebgh ebhl ebjk ebjn))
+    (fun eben => cybabcdnefghijk P ebab ebak ebbc ebcd ebdn ebef eben ebfg ebgh ebhi ebij ebjk))
+    (fun ebcn => cybabcndefghijk P ebab ebak ebbc ebcn ebde ebdn ebef ebfg ebgh ebhi ebij ebjk)))
+    (fun ebbm => fork4_12 P
+    (fun erem => fork5_12 P
+    (fun erfm => fork4_10 P
+    (fun erek => cyrbdilfmekg P erbd erbg erdi erek erem erfl erfm ergk eril)
+    (fun ebek => fork5_8 P
+    (fun erfi => cyrbdifmelkg P erbd erbg erdi erel erem erfi erfm ergk erkl)
+    (fun ebfi => cybabcdekjifghl P ebab ebal ebbc ebcd ebde ebek ebfg ebfi ebgh ebhl ebij ebjk)))
+    (fun ebfm => cybabmfedclhijk P ebab ebak ebbm ebcd ebcl ebde ebef ebfm ebhi ebhl ebij ebjk))
+    (fun ebem => cybakjihgfembcl P ebak ebal ebbc ebbm ebcl ebef ebem ebfg ebgh ebhi ebij ebjk)))
+    (fun ebbn => fork4_13 P
+    (fun eren => fork5_13 P
+    (fun erfn => fork4_10 P
+    (fun erek => cyrbdilfnekg P erbd erbg erdi erek eren erfl erfn ergk eril)
+    (fun ebek => fork5_8 P
+    (fun erfi => cyrbdifnelkg P erbd erbg erdi erel eren erfi erfn ergk erkl)
+    (fun ebfi => cybabcdekjifghl P ebab ebal ebbc ebcd ebde ebek ebfg ebfi ebgh ebhl ebij ebjk)))
+    (fun ebfn => cybabnfedclhijk P ebab ebak ebbn ebcd ebcl ebde ebef ebfn ebhi ebhl ebij ebjk))
+    (fun eben => cybakjihgfenbcl P ebak ebal ebbc ebbn ebcl ebef eben ebfg ebgh ebhi ebij ebjk)))
+    (fun ebfl => fork6_8 P
+    (fun ergi => fork3_6 P
+    (fun erdg => fork4_6 P
+    (fun ereg => fork1_4 P
+    (fun erbe => fork4_10 P
+    (fun erek => piece3969 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebfg ebfl ebgh ebhi ebhl ebij ebjk erbd erbe erbg erbi erbk erbl erdg erdi erdl ereg erek erel ergi ergk ergl eril erkl)
+    (fun ebek => cybabcdekjihgfl P ebab ebal ebbc ebcd ebde ebek ebfg ebfl ebgh ebhi ebij ebjk))
+    (fun ebbe => cybabedclfghijk P ebab ebak ebbe ebcd ebcl ebde ebfg ebfl ebgh ebhi ebij ebjk))
+    (fun ebeg => cybabcdegflhijk P ebab ebak ebbc ebcd ebde ebeg ebfg ebfl ebhi ebhl ebij ebjk))
+    (fun ebdg => cybabclfedghijk P ebab ebak ebbc ebcl ebde ebdg ebef ebfl ebgh ebhi ebij ebjk))
+    (fun ebgi => cybabcdeflhgijk P ebab ebak ebbc ebcd ebde ebef ebfl ebgh ebgi ebhl ebij ebjk)))
+    (fun ebel => fork5_11 P
+    (fun erfl => fork3_10 P
+    (fun erdk => fork3_6 P
+    (fun erdg => fork1_5 P
+    (fun erbf => fork3_5 P
+    (fun erdf => fork5_8 P
+    (fun erfi => piece2060 P ebab ebak ebal ebbc ebcd ebcl ebde ebef ebel ebfg ebgh ebhi ebhl ebij ebjk erbd erbf erbg erbi erbk erbl erdf erdg erdi erdk erdl erfi erfl ergk ergl eril erkl)
+    (fun ebfi => cybabcdelhgfijk P ebab ebak ebbc ebcd ebde ebel ebfg ebfi ebgh ebhl ebij ebjk))
+    (fun ebdf => cybabcledfghijk P ebab ebak ebbc ebcl ebde ebdf ebel ebfg ebgh ebhi ebij ebjk))
+    (fun ebbf => cybakjihgfbcdel P ebak ebal ebbc ebbf ebcd ebde ebel ebfg ebgh ebhi ebij ebjk))
+    (fun ebdg => cybabcdgfelhijk P ebab ebak ebbc ebcd ebdg ebef ebel ebfg ebhi ebhl ebij ebjk))
+    (fun ebdk => cybabcdkjihgfel P ebab ebal ebbc ebcd ebdk ebef ebel ebfg ebgh ebhi ebij ebjk))
+    (fun ebfl => cybabcdelfghijk P ebab ebak ebbc ebcd ebde ebel ebfg ebfl ebgh ebhi ebij ebjk)))
+    (fun ebdi => cybabclhgfedijk P ebab ebak ebbc ebcl ebde ebdi ebef ebfg ebgh ebhl ebij ebjk))
+    (fun ebbd => cybakjihgfedbcl P ebak ebal ebbc ebbd ebcl ebde ebef ebfg ebgh ebhi ebij ebjk))
+    (fun ebbi => cybakjibcdefghl P ebak ebal ebbc ebbi ebcd ebde ebef ebfg ebgh ebhl ebij ebjk))
+    (fun ebbg => cybabgfedclhijk P ebab ebak ebbg ebcd ebcl ebde ebef ebfg ebhi ebhl ebij ebjk)
+end WildCycles.Ring.G11

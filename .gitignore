@@ -1,0 +1,7 @@
+.lake/
+src/Derived/
+__pycache__/
+*.olean
+*.ilean
+*.pyc
+my-build.txt

@@ -1,0 +1,14 @@
+WildCycles.Finish.finite (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  Sharp s t (if s = 3 ∧ t = 3 then 5 else if s = t ∧ s % 3 = 0 then 4 * ((s + 2) / 3) else t + (s + 2) / 3 - 1)
+Review.exact_threshold (s t k : Nat) (hs : 3 ≤ s) (ht : s ≤ t) (lo : 3 * k < s + 3) (hi : s ≤ 3 * k) :
+  have N := if s = 3 ∧ t = 3 then 5 else if s = t ∧ s = 3 * k then 4 * k else t + k - 1;
+  (∀ (R B : Edges N), Colouring R B → Cycle s R ∨ Cycle t B) ∧
+    ∀ (l : Nat), l < N → ∃ R B, Colouring R B ∧ ¬Cycle s R ∧ ¬Cycle t B
+Review.diagonal (m : Nat) (h : 4 ≤ m) : Sharp m m (4 * m / 3)
+Review.inhabited (n : Nat) : ∃ R B, WildCycles.FiniteBoard.Colouring R B
+Review.comparison (s t : Nat) (hs : 3 ≤ s) (ht : s ≤ t) :
+  WildCycles.FiniteBoard.Sharp s t (Review.classicalValue s t) ↔ s = 4 ∧ 6 ≤ t ∨ s = 6 ∧ t = 6
+'Review.inhabited' depends on axioms: [propext, Quot.sound]
+'Review.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
